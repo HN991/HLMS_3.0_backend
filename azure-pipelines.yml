@@ -23,4 +23,4 @@ steps:
     jdkversion: 'JAVA_HOME_11_X64'
 - task: SonarQubePublish@5
   inputs:
-    pollingTimeoutSec: '3000'
+    pollingTimeoutSec: '300000'
