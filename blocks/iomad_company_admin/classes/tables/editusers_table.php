@@ -175,7 +175,6 @@ class editusers_table extends table_sql {
     }
 
     /**
-    /**
      * Generate the display of the user's departments
      * @param object $user the table row being output.
      * @return string HTML content to go inside the td.
@@ -376,6 +375,7 @@ class editusers_table extends table_sql {
      *      as a key when storing table properties like sort order in the session.
      */
     function __construct($uniqueid) {
+
         global $DB, $companyid, $company, $USER, $CFG;
 
         $context = context_system::instance();

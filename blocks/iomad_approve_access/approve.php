@@ -37,7 +37,7 @@ $context = context_system::instance();
 $PAGE->set_context($context);
 $baseurl = new moodle_url('/blocks/iomad_approve_access/approve.php');
 $PAGE->set_url($baseurl);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 
 // Set up some strings.
 $strmanage = get_string('approveusers', 'block_iomad_approve_access');

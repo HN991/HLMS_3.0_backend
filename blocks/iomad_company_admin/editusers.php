@@ -111,7 +111,7 @@ $linkurl = new moodle_url('/blocks/iomad_company_admin/editusers.php');
 // Print the page header.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 $PAGE->set_other_editing_capability('block/iomad_company_admin:editusers');
 
