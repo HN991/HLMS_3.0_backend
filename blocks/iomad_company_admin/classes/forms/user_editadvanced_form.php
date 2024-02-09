@@ -63,7 +63,7 @@ class user_editadvanced_form extends moodleform {
         $mform->setType('course', PARAM_INT);
 
         // Print the required moodle fields first.
-        $mform->addElement('header', 'moodle', $strgeneral);
+       // $mform->addElement('header', 'moodle', $strgeneral);
 
         $auths = core_component::get_plugin_list('auth');
         $enabled = get_string('pluginenabled', 'core_plugin');
@@ -94,6 +94,9 @@ class user_editadvanced_form extends moodleform {
             }
         }
 
+        $mform->addElement('html', '<div class="container"><div class="row"><div class="col-6">');
+        $mform->addElement('html', ' <div class="form-group">');
+
         $mform->addElement('text', 'username', get_string('username'), 'size="20"');
         $mform->addHelpButton('username', 'username', 'auth');
         $mform->setType('username', PARAM_RAW);
@@ -102,18 +105,18 @@ class user_editadvanced_form extends moodleform {
             $mform->disabledIf('username', 'auth', 'in', $cannotchangeusername);
         }
 
-        $mform->addElement('selectgroups', 'auth', get_string('chooseauthmethod', 'auth'), $authoptions);
-        $mform->addHelpButton('auth', 'chooseauthmethod', 'auth');
+        // $mform->addElement('selectgroups', 'auth', get_string('chooseauthmethod', 'auth'), $authoptions);
+        // $mform->addHelpButton('auth', 'chooseauthmethod', 'auth');
 
-        $mform->addElement('advcheckbox', 'suspended', get_string('suspended', 'auth'));
-        $mform->addHelpButton('suspended', 'suspended', 'auth');
+        // $mform->addElement('advcheckbox', 'suspended', get_string('suspended', 'auth'));
+        // $mform->addHelpButton('suspended', 'suspended', 'auth');
 
-        $mform->addElement('checkbox', 'createpassword', get_string('createpassword', 'auth'));
-        $mform->disabledIf('createpassword', 'auth', 'in', $cannotchangepass);
+        // $mform->addElement('checkbox', 'createpassword', get_string('createpassword', 'auth'));
+        // $mform->disabledIf('createpassword', 'auth', 'in', $cannotchangepass);
 
-        if (!empty($CFG->passwordpolicy)) {
-            $mform->addElement('static', 'passwordpolicyinfo', '', print_password_policy());
-        }
+        // if (!empty($CFG->passwordpolicy)) {
+        //     $mform->addElement('static', 'passwordpolicyinfo', '', print_password_policy());
+        // }
         $mform->addElement('passwordunmask', 'newpassword', get_string('newpassword'), 'size="20"');
         $mform->addHelpButton('newpassword', 'newpassword');
         $mform->setType('newpassword', core_user::get_property_type('password'));
@@ -136,17 +139,22 @@ class user_editadvanced_form extends moodleform {
             }
         }
 
-        $mform->addElement('advcheckbox', 'preference_auth_forcepasswordchange', get_string('forcepasswordchange'));
-        $mform->addHelpButton('preference_auth_forcepasswordchange', 'forcepasswordchange');
-        $mform->disabledIf('preference_auth_forcepasswordchange', 'createpassword', 'checked');
+        // $mform->addElement('advcheckbox', 'preference_auth_forcepasswordchange', get_string('forcepasswordchange'));
+        // $mform->addHelpButton('preference_auth_forcepasswordchange', 'forcepasswordchange');
+        // $mform->disabledIf('preference_auth_forcepasswordchange', 'createpassword', 'checked');
 
-        $mform->addElement('select', 'lang', get_string('preferredlanguage'), get_string_manager()->get_list_of_translations());
+        // $mform->addElement('select', 'lang', get_string('preferredlanguage'), get_string_manager()->get_list_of_translations());
+
+        // $mform->addElement('html', '</div></div>');
+        // $mform->addElement('html', '<div class="col-6"><div class="form-group">');
 
         // Shared fields.
         useredit_shared_definition($mform, $editoroptions, $filemanageroptions, $user);
 
         // Next the customisable profile fields.
         profile_definition($mform, $userid);
+
+        $mform->addElement('html', '</div></div></div></div>');
 
         if ($userid == -1) {
             $btnstring = get_string('createuser');

@@ -1822,7 +1822,7 @@ class flexible_table {
         echo $this->render_reset_button();
 
         // Do we need to print initial bars?
-        $this->print_initials_bar();
+        //$this->print_initials_bar();
 
         // Paging bar
         if ($this->use_pages) {

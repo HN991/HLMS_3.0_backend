@@ -35,7 +35,9 @@ class admin_uploaduser_form1 extends company_moodleform {
 
         $mform =& $this->_form;
 
-        $mform->addElement('filepicker', 'userfile', get_string('file'), null, array('accepted_types' => array('.csv')));
+        $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+        $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
+        $mform->addElement('filepicker', 'userfile', 'file <div  style="color:red;">  &nbsp; *</div>', null, array('accepted_types' => array('.csv')));
         $mform->addRule('userfile', null, 'required');
 
         $choices = csv_import_reader::get_delimiter_list();
@@ -49,18 +51,18 @@ class admin_uploaduser_form1 extends company_moodleform {
         }
 
         $choices = core_text::get_encodings();
-        $mform->addElement('select', 'encoding', get_string('encoding', 'tool_uploaduser'), $choices);
-        $mform->setDefault('encoding', 'UTF-8');
+        // $mform->addElement('select', 'encoding', get_string('encoding', 'tool_uploaduser'), $choices);
+        // $mform->setDefault('encoding', 'UTF-8');
 
         $choices = array('10' => 10, '20' => 20, '100' => 100, '1000' => 1000, '100000' => 100000);
-        $mform->addElement('select', 'previewrows', get_string('rowpreviewnum', 'tool_uploaduser'), $choices);
-        $mform->setType('previewrows', PARAM_INT);
+        // $mform->addElement('select', 'previewrows', get_string('rowpreviewnum', 'tool_uploaduser'), $choices);
+        // $mform->setType('previewrows', PARAM_INT);
 
         $choices = array(UU_ADDNEW    => get_string('uuoptype_addnew', 'tool_uploaduser'),
                          UU_ADDINC    => get_string('uuoptype_addinc', 'tool_uploaduser'),
                          UU_ADD_UPDATE => get_string('uuoptype_addupdate', 'tool_uploaduser'),
                          UU_UPDATE     => get_string('uuoptype_update', 'tool_uploaduser'));
-        $mform->addElement('select', 'uutype', get_string('uuoptype', 'tool_uploaduser'), $choices);
+      //  $mform->addElement('select', 'uutype', get_string('uuoptype', 'tool_uploaduser'), $choices);
 
         $this->add_action_buttons(false, get_string('uploadusers', 'tool_uploaduser'));
     }
