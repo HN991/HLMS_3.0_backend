@@ -1,0 +1,28 @@
+# Maven
+# Build your Java project and run tests with Apache Maven.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/java
+
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: SonarQubePrepare@5
+  inputs:
+    SonarQube: 'LMS_Backend_conn'
+    scannerMode: 'CLI'
+    configMode: 'manual'
+    cliProjectKey: 'LMS_BACKEND_MASTER'
+    cliProjectName: 'LMS_BACKEND_MASTER_V1'
+    cliSources: '.'
+- task: SonarQubeAnalyze@5
+  inputs:
+    jdkversion: 'JAVA_HOME'
+- task: SonarQubePublish@5
+  inputs:
+    pollingTimeoutSec: '300000'
+
+

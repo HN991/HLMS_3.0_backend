@@ -1,0 +1,411 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_boost/drawers
+
+    Boost drawer template.
+
+    Context variables required for this template:
+    * sitename - The name of the site
+    * output - The core renderer for the page
+    * bodyattributes - attributes for the body tag as a string of html attributes
+    * sidepreblocks - HTML for the blocks
+    * hasblocks - true if there are blocks on this page
+    * courseindexopen - true if the nav drawer should be open on page load
+    * regionmainsettingsmenu - HTML for the region main settings menu
+    * hasregionmainsettingsmenu - There is a region main settings menu on this page.
+
+    Example context (json):
+    {
+        "sitename": "Moodle",
+        "output": {
+            "doctype": "<!DOCTYPE html>",
+            "page_title": "Test page",
+            "favicon": "favicon.ico",
+            "main_content": "<h1>Headings make html validators happier</h1>"
+         },
+        "bodyattributes":"",
+        "sidepreblocks": "<h2>Blocks html goes here</h2>",
+        "hasblocks":true,
+        "courseindexopen": true,
+        "navdraweropen": false,
+        "blockdraweropen": true,
+        "regionmainsettingsmenu": "",
+        "hasregionmainsettingsmenu": false,
+        "addblockbutton": ""
+    }
+}}
+{{> theme_boost/head }}
+
+<style>
+
+    .l-navbar {
+        position: fixed;
+        top: 30px;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        background-color:#7F2877;
+        color: #FFF;
+        padding: .5rem 1rem 0 0;
+        transition: .5s;
+        z-index: 1000;
+    }
+
+    .sidebar .text{
+        color: white;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 65px;
+        text-align: center;
+        background: #bc518c;
+        letter-spacing: 1px;
+    }
+
+    .sidebar ul{
+        height: 100%;
+        width: 100%;
+        list-style: none;
+        padding-left: 0px;
+    }
+
+    .sidebar ul li{
+        line-height: 50px;
+        border-top: 1px solid rgba(189, 189, 189, 0.5);
+    }
+
+    .sidebar ul li:last-child{
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar ul li a{
+        position: relative;
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        padding-left: 14px;
+        font-weight: 500;
+        display: block;
+        width: 100%;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar ul li.active a{
+        color: #fff;
+        background: #611c4c91;
+        border-left-color: #611c4c91;
+    }
+
+    .sidebar ul li a:hover{
+        background: #611c4c91; 
+    }
+
+    .feat-show{
+        transition: all 0.5s;
+    }
+
+    .sidebar ul li.active ul{
+        transition: all 0.5s;
+    }
+
+    .sidebar ul ul{
+        position: static;
+        display: none; 
+    }
+
+    .sidebar ul.show{
+        display: block;
+        transition: all 0.5s;
+        backgroud-color:#282d31d9;
+    }
+
+    .sidebar ul ul li{
+        line-height: 42px;
+        border-top: none;
+    }
+    .sidebar ul ul li a{
+        font-size: 12px;
+        color: white;
+    }
+
+    .sidebar ul li.active ul li a{
+        color: #f68d22;
+        background: #1b1b1b;
+        border-left-color: transparent;
+    }
+
+    .sidebar a:hover{
+        color: #fff !important;
+    }
+
+    .sidebar ul ul li a:hover{
+        color: #f68d22 !important;
+        background: #f5f5f5 !important;
+    }
+
+    .sidebar ul li a span{
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        font-size: 15px;
+        transition: transform 0.4s;
+    }
+
+    .sidebar ul li a span.rotate{
+        transform: translateY(-50%) rotate(-180deg);
+    }
+    .burger-icon {
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+}
+
+.burger-icon span {
+    display: block;
+    background-color: white;
+    height: 3px;
+    width: 25px;
+    margin: 5px 0;
+}
+
+
+    @media screen and (min-width: 768px) {
+   
+        .l-navbar {
+            left: 0;
+            padding: 32px 3px 0 0;
+        }
+    }
+
+    @media screen and (max-width: 767px) {
+    .burger-icon {
+        display: block;
+    }
+
+    .l-navbar {
+        left: -250px; /* Start with menu hidden on load */
+    }
+
+    .l-navbar.active {
+        left: 0;
+    }
+
+    /* Hide the menu by default on mobile screens */
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar ul.show {
+        display: block;
+    }
+}
+    
+</style>
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+<div id="page-wrapper" class="d-print-block">
+
+    {{{ output.standard_top_of_body_html }}}
+
+    {{> theme_boost/navbar }}
+ 
+    {{#courseindex}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-courseindex{{/id}}
+            {{$drawerclasses}}drawer drawer-left {{#courseindexopen}}show{{/courseindexopen}}{{/drawerclasses}}
+            {{$drawercontent}}
+                {{{courseindex}}}
+            {{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-index{{/drawerpreferencename}}
+            {{$drawerstate}}show-drawer-left{{/drawerstate}}
+            {{$tooltipplacement}}right{{/tooltipplacement}}
+            {{$closebuttontext}}{{#str}}closecourseindex, core{{/str}}{{/closebuttontext}}
+        {{/ theme_boost/drawer}}
+    {{/courseindex}}
+    {{#hasblocks}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-blocks{{/id}}
+            {{$drawerclasses}}drawer drawer-right{{#blockdraweropen}} show{{/blockdraweropen}}{{/drawerclasses}}
+            {{$drawercontent}}
+                <section class="d-print-none" aria-label="{{#str}}blocks{{/str}}">
+                    {{{ addblockbutton }}}
+                    {{{ sidepreblocks }}}
+                </section>
+            {{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
+            {{$forceopen}}{{#forceblockdraweropen}}1{{/forceblockdraweropen}}{{/forceopen}}
+            {{$drawerstate}}show-drawer-right{{/drawerstate}}
+            {{$tooltipplacement}}left{{/tooltipplacement}}
+            {{$drawercloseonresize}}1{{/drawercloseonresize}}
+            {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
+        {{/ theme_boost/drawer}}
+    {{/hasblocks}}
+    <div class="l-navbar" id="nav-bar">
+        <nav class="sidebar">
+       
+            <ul class="main_side">
+                <li class="active">
+                    <a href="../../my">Dashboard</a>
+                </li>
+                {{#panes}}
+                <li>
+                    <a href="#{{category}}" data-toggle="collapse" data-target="#{{category}}">{{label}}
+                      <span class="fa fa-caret-down"></span>
+                    </a>
+                    <ul id="{{category}}" class="sub-menu collapse">
+                        {{#items}}
+                            <li><a href="{{url}}">{{action}}</a></li>
+                        {{/items}}
+                    </ul>
+                </li>
+                {{/ panes}}
+            </ul>
+        </nav>
+    </div>
+<section>
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers {{#courseindexopen}}show-drawer-left{{/courseindexopen}} {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
+        <div id="topofscroll" class="main-inner">
+            <div class="drawer-toggles d-flex">
+                {{#courseindex}}
+                    <div class="drawer-toggler drawer-left-toggle open-nav d-print-none">
+                        <button
+                            class="btn icon-no-margin"
+                            data-toggler="drawers"
+                            data-action="toggle"
+                            data-target="theme_boost-drawers-courseindex"
+                            data-toggle="tooltip"
+                            data-placement="right"
+                            title="{{#str}}opendrawerindex, core{{/str}}"
+                        >
+                            <span class="sr-only">{{#str}}opendrawerindex, core{{/str}}</span>
+                            {{#pix}} t/index_drawer, moodle {{/pix}}
+                        </button>
+                    </div>
+                {{/courseindex}}
+                {{#hasblocks}}
+                    <div class="drawer-toggler drawer-right-toggle ml-auto d-print-none">
+                        <button
+                            class="btn icon-no-margin"
+                            data-toggler="drawers"
+                            data-action="toggle"
+                            data-target="theme_boost-drawers-blocks"
+                            data-toggle="tooltip"
+                            data-placement="right"
+                            title="{{#str}}opendrawerblocks, core{{/str}}"
+                        >
+                            <span class="sr-only">{{#str}}opendrawerblocks, core{{/str}}</span>
+                            <span class="dir-rtl-hide">{{#pix}}t/blocks_drawer, core{{/pix}}</span>
+                            <span class="dir-ltr-hide">{{#pix}}t/blocks_drawer_rtl, core{{/pix}}</span>
+                        </button>
+                    </div>
+                {{/hasblocks}}
+            </div>
+            {{{ output.full_header }}}
+            {{#secondarymoremenu}}
+                <div class="secondary-navigation d-print-none">
+                    {{> core/moremenu}}
+                </div>
+            {{/secondarymoremenu}}
+            <div id="page-content" class="pb-3 d-print-block">
+                <div id="region-main-box">
+                    {{#hasregionmainsettingsmenu}}
+                    <div id="region-main-settings-menu" class="d-print-none">
+                        <div> {{{ regionmainsettingsmenu }}} </div>
+                    </div>
+                    {{/hasregionmainsettingsmenu}}
+                    <section id="region-main" aria-label="{{#str}}content{{/str}}">
+
+                        {{#hasregionmainsettingsmenu}}
+                            <div class="region_main_settings_menu_proxy"></div>
+                        {{/hasregionmainsettingsmenu}}
+                        {{{ output.course_content_header }}}
+                        {{#headercontent}}
+                            {{> core/activity_header }}
+                        {{/headercontent}}
+                        {{#overflow}}
+                            <div class="container-fluid tertiary-navigation">
+                                <div class="navitem">
+                                    {{> core/url_select}}
+                                </div>
+                            </div>
+                        {{/overflow}}
+                        {{{ output.main_content }}}
+                        {{{ output.activity_navigation }}}
+                        {{{ output.course_content_footer }}}
+
+                    </section>
+                </div>
+            </div>
+        </div>
+              <div class="footer" style="background-color: white; color: #1b1b1b; height: 50px; text-align: right; padding: 5px;border-top:#dee2e6 1px solid">
+        <p>&copy; 2024 developed by <a href="https://headstart.lk" target="_blank">Headstart.</a> All Rights Reserved.</p>
+    </div>
+        {{> theme_boost/footer }}
+    </div>
+    </section>
+    {{{ output.standard_after_main_region_html }}}
+</div>
+
+</body>
+</html>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function (event) {
+        const showNavbar = (toggleId, navId, bodyId, headerId) => {
+            // Your existing showNavbar function...
+        }
+
+        showNavbar('header-toggle', 'nav-bar', 'body-pd', 'header');
+
+        const linkColor = document.querySelectorAll('.nav_link');
+
+        function colorLink() {
+            if (linkColor) {
+                linkColor.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            }
+        }
+
+        linkColor.forEach(l => l.addEventListener('click', colorLink));
+    });
+
+    function toggleSubMenu(submenuId) {
+        var submenu = document.getElementById(submenuId);
+        if (submenu) {
+            submenu.classList.toggle('show');
+        }
+    }
+
+    function toggleSidebar() {
+    var navbar = document.getElementById("nav-bar");
+    navbar.classList.toggle("active");
+}
+</script>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+{{/js}}

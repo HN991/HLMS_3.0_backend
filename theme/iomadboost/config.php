@@ -43,6 +43,11 @@ $THEME->layouts = [
         'file' => 'drawers.php',
         'regions' => array(),
     ),
+    //custom layout with side menu bar
+    'custom' => array(
+        'file' => 'sidemenu.php',
+        'regions' => array(),
+    ),
     // Standard layout with blocks.
     'standard' => array(
         'file' => 'drawers.php',

@@ -83,7 +83,7 @@ $finishedurl = new moodle_url('/local/email/template_list.php', ['manage' => 1, 
 // Print the page header.
 $PAGE->set_context($context);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->requires->jquery();
 
 // get output renderer

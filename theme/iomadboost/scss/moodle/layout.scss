@@ -35,6 +35,7 @@
 
 #page.drawers {
     margin-top: $navbar-height;
+    margin-left:250px;
     @include thin-scrolls($gray-100);
     .main-inner {
         max-width: 100%;
