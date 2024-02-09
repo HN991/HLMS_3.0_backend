@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template theme_moove/drawers
+    @template theme_boost/drawers
 
     Boost drawer template.
 
@@ -49,18 +49,186 @@
         "addblockbutton": ""
     }
 }}
-{{> theme_moove/head }}
+{{> theme_boost/head }}
+
+<style>
+
+    .l-navbar {
+        position: fixed;
+        top: 30px;
+        left: 0;
+        width: 250px;
+        height: 100vh;
+        background-color:#7F2877;
+        color: #FFF;
+        padding: .5rem 1rem 0 0;
+        transition: .5s;
+        z-index: 1000;
+    }
+
+    .sidebar .text{
+        color: white;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 65px;
+        text-align: center;
+        background: #bc518c;
+        letter-spacing: 1px;
+    }
+
+    .sidebar ul{
+        height: 100%;
+        width: 100%;
+        list-style: none;
+        padding-left: 0px;
+    }
+
+    .sidebar ul li{
+        line-height: 50px;
+        border-top: 1px solid rgba(189, 189, 189, 0.5);
+    }
+
+    .sidebar ul li:last-child{
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar ul li a{
+        position: relative;
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        padding-left: 14px;
+        font-weight: 500;
+        display: block;
+        width: 100%;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar ul li.active a{
+        color: #fff;
+        background: #611c4c91;
+        border-left-color: #611c4c91;
+    }
+
+    .sidebar ul li a:hover{
+        background: #611c4c91; 
+    }
+
+    .feat-show{
+        transition: all 0.5s;
+    }
+
+    .sidebar ul li.active ul{
+        transition: all 0.5s;
+    }
+
+    .sidebar ul ul{
+        position: static;
+        display: none; 
+    }
+
+    .sidebar ul.show{
+        display: block;
+        transition: all 0.5s;
+        backgroud-color:#282d31d9;
+    }
+
+    .sidebar ul ul li{
+        line-height: 42px;
+        border-top: none;
+    }
+    .sidebar ul ul li a{
+        font-size: 12px;
+        color: white;
+    }
+
+    .sidebar ul li.active ul li a{
+        color: #f68d22;
+        background: #1b1b1b;
+        border-left-color: transparent;
+    }
+
+    .sidebar a:hover{
+        color: #fff !important;
+    }
+
+    .sidebar ul ul li a:hover{
+        color: #f68d22 !important;
+        background: #f5f5f5 !important;
+    }
+
+    .sidebar ul li a span{
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        font-size: 15px;
+        transition: transform 0.4s;
+    }
+
+    .sidebar ul li a span.rotate{
+        transform: translateY(-50%) rotate(-180deg);
+    }
+    .burger-icon {
+    display: none;
+    cursor: pointer;
+    padding: 10px;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+}
+
+.burger-icon span {
+    display: block;
+    background-color: white;
+    height: 3px;
+    width: 25px;
+    margin: 5px 0;
+}
+
+
+    @media screen and (min-width: 768px) {
+   
+        .l-navbar {
+            left: 0;
+            padding: 32px 3px 0 0;
+        }
+    }
+
+    @media screen and (max-width: 767px) {
+    .burger-icon {
+        display: block;
+    }
+
+    .l-navbar {
+        left: -250px; /* Start with menu hidden on load */
+    }
+
+    .l-navbar.active {
+        left: 0;
+    }
+
+    /* Hide the menu by default on mobile screens */
+    .sidebar {
+        display: none;
+    }
+
+    .sidebar ul.show {
+        display: block;
+    }
+}
+    
+</style>
 
 <body {{{ bodyattributes }}}>
-{{> theme_moove/accessibilitybar }}
-
 {{> core/local/toast/wrapper}}
 <div id="page-wrapper" class="d-print-block">
 
     {{{ output.standard_top_of_body_html }}}
 
-    {{> theme_moove/navbar }}
-
+    {{> theme_boost/navbar }}
+ 
     {{#courseindex}}
         {{< theme_boost/drawer }}
             {{$id}}theme_boost-drawers-courseindex{{/id}}
@@ -92,10 +260,30 @@
             {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
         {{/ theme_boost/drawer}}
     {{/hasblocks}}
+    <div class="l-navbar" id="nav-bar">
+        <nav class="sidebar">
+       
+            <ul class="main_side">
+                <li class="active">
+                    <a href="../../my">Dashboard</a>
+                </li>
+                {{#panes}}
+                <li>
+                    <a href="#{{category}}" data-toggle="collapse" data-target="#{{category}}">{{label}}
+                      <span class="fa fa-caret-down"></span>
+                    </a>
+                    <ul id="{{category}}" class="sub-menu collapse">
+                        {{#items}}
+                            <li><a href="{{url}}">{{action}}</a></li>
+                        {{/items}}
+                    </ul>
+                </li>
+                {{/ panes}}
+            </ul>
+        </nav>
+    </div>
+<section>
     <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers {{#courseindexopen}}show-drawer-left{{/courseindexopen}} {{#blockdraweropen}}show-drawer-right{{/blockdraweropen}} drag-container">
-
-        {{{ output.full_header }}}
-
         <div id="topofscroll" class="main-inner">
             <div class="drawer-toggles d-flex">
                 {{#courseindex}}
@@ -132,8 +320,13 @@
                     </div>
                 {{/hasblocks}}
             </div>
-
-            <div id="page-content" class="d-print-block">
+            {{{ output.full_header }}}
+            {{#secondarymoremenu}}
+                <div class="secondary-navigation d-print-none">
+                    {{> core/moremenu}}
+                </div>
+            {{/secondarymoremenu}}
+            <div id="page-content" class="pb-3 d-print-block">
                 <div id="region-main-box">
                     {{#hasregionmainsettingsmenu}}
                     <div id="region-main-settings-menu" class="d-print-none">
@@ -164,14 +357,51 @@
                 </div>
             </div>
         </div>
-
-        {{> theme_moove/footer }}
+              <div class="footer" style="background-color: white; color: #1b1b1b; height: 50px; text-align: right; padding: 5px;border-top:#dee2e6 1px solid">
+        <p>&copy; 2024 developed by <a href="https://headstart.lk" target="_blank">Headstart.</a> All Rights Reserved.</p>
     </div>
+        {{> theme_boost/footer }}
+    </div>
+    </section>
     {{{ output.standard_after_main_region_html }}}
 </div>
 
 </body>
 </html>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function (event) {
+        const showNavbar = (toggleId, navId, bodyId, headerId) => {
+            // Your existing showNavbar function...
+        }
+
+        showNavbar('header-toggle', 'nav-bar', 'body-pd', 'header');
+
+        const linkColor = document.querySelectorAll('.nav_link');
+
+        function colorLink() {
+            if (linkColor) {
+                linkColor.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            }
+        }
+
+        linkColor.forEach(l => l.addEventListener('click', colorLink));
+    });
+
+    function toggleSubMenu(submenuId) {
+        var submenu = document.getElementById(submenuId);
+        if (submenu) {
+            submenu.classList.toggle('show');
+        }
+    }
+
+    function toggleSidebar() {
+    var navbar = document.getElementById("nav-bar");
+    navbar.classList.toggle("active");
+}
+</script>
 {{#js}}
 M.util.js_pending('theme_boost/loader');
 require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
