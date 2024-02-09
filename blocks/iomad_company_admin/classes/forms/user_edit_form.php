@@ -81,29 +81,42 @@ class user_edit_form extends \moodleform {
         $systemcontext = \context_system::instance();
 
         $mform =& $this->_form;
-
+        $mform->addElement('html', '<style>.page-context-header{padding-left: 289px;}</style>');
+        $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+        $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
+        $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+        //============add Thilina=============================================================================
+        $mform->addElement('html', '<div class="container"><div class="row"><div class="col-6">');
+        $mform->addElement('html', ' <div class="form-group">');
+        $mform->addElement('html', '<br>');
         $mform->addElement('hidden', 'companyid', $this->selectedcompany);
         $mform->setType('companyid', PARAM_INT);
 
         /* copied from /user/editlib.php */
         $strrequired = get_string('required');
 
+
+
         // Deal with the name order sorting and required fields.
         $necessarynames = useredit_get_required_name_fields();
+        
+
         foreach ($necessarynames as $necessaryname) {
-            $mform->addElement('text', $necessaryname, get_string($necessaryname), 'maxlength="100" size="30"');
+
+            $mform->addElement('text', $necessaryname, '<p  style="color:red;">'.get_string($necessaryname).'&nbsp;*</p>',  'maxlength="100" size="30"');
             $mform->addRule($necessaryname, $strrequired, 'required', null, 'client');
             $mform->setType($necessaryname, PARAM_NOTAGS);
-        }
 
+        }
+        
         // Do not show email field if change confirmation is pending.
         if (!empty($CFG->emailchangeconfirmation) and !empty($user->preference_newemail)) {
             $notice = get_string('auth_emailchangepending', 'auth_email', $user);
             $notice .= '<br /><a href="edit.php?cancelemailchange=1&amp;id='.$user->id.'">'
                     . get_string('auth_emailchangecancel', 'auth_email') . '</a>';
-            $mform->addElement('static', 'emailpending', get_string('email'), $notice);
+            $mform->addElement('static', 'emailpending', '<p  style="color:red;">'.get_string('email').'&nbsp; *</p>', $notice);
         } else {
-            $mform->addElement('text', 'email', get_string('email'), 'maxlength="100" size="30"');
+            $mform->addElement('text', 'email', '<p  style="color:red;">'.get_string('email').'&nbsp; *</p>', 'maxlength="100" size="30"');
             $mform->addRule('email', $strrequired, 'required', null, 'client');
             $mform->setType('email', PARAM_EMAIL);
         }
@@ -130,27 +143,35 @@ class user_edit_form extends \moodleform {
         $mform->addElement('passwordunmask', 'newpassword', get_string('newpassword'), 'size="20"');
         $mform->addHelpButton('newpassword', 'newpassword');
         $mform->setType('newpassword', PARAM_RAW);
-        $mform->addElement('static', 'generatepassword', '',
-                            get_string('leavepasswordemptytogenerate', 'block_iomad_company_admin'));
+        
+        // $mform->addElement('static', 'generatepassword', '',
+        //                     get_string('leavepasswordemptytogenerate', 'block_iomad_company_admin'));
 
-        $mform->addElement('advcheckbox', 'preference_auth_forcepasswordchange', get_string('forcepasswordchange'));
-        $mform->addHelpButton('preference_auth_forcepasswordchange', 'forcepasswordchange');
-        $mform->setDefault('preference_auth_forcepasswordchange', 1);
+        // $mform->addElement('advcheckbox', 'preference_auth_forcepasswordchange', get_string('forcepasswordchange'));
+        // $mform->addHelpButton('preference_auth_forcepasswordchange', 'forcepasswordchange');
+        // $mform->setDefault('preference_auth_forcepasswordchange', 1);
 
-        $mform->addElement('selectyesno', 'sendnewpasswordemails',
-                            get_string('sendnewpasswordemails', 'block_iomad_company_admin'));
-        $mform->setDefault('sendnewpasswordemails', 1);
-        $mform->disabledIf('sendnewpasswordemails', 'newpassword', 'eq', '');
+        // $mform->addElement('selectyesno', 'sendnewpasswordemails',
+        //                     get_string('sendnewpasswordemails', 'block_iomad_company_admin'));
+        // $mform->setDefault('sendnewpasswordemails', 1);
+        // $mform->disabledIf('sendnewpasswordemails', 'newpassword', 'eq', '');
 
-        $mform->addElement('date_time_selector', 'due', get_string('senddate', 'block_iomad_company_admin'));
-        $mform->disabledIf('due', 'sendnewpasswordemails', 'eq', '0');
-        $mform->addHelpButton('due', 'senddate', 'block_iomad_company_admin');
+        // $mform->addElement('date_time_selector', 'due', get_string('senddate', 'block_iomad_company_admin'));
+        // $mform->disabledIf('due', 'sendnewpasswordemails', 'eq', '0');
+        // $mform->addHelpButton('due', 'senddate', 'block_iomad_company_admin');
 
 
+
+        $mform->addElement('html', '</div></div>');
+        $mform->addElement('html', '<div class="col"><div class="form-group">');
+        
         // Deal with company optional fields.
-        $mform->addElement('header', 'category_id', get_string('advanced'));
-        $mform->addElement('static', 'departmenttext', get_string('department', 'block_iomad_company_admin'));
-        $output->display_tree_selector_form($this->company, $mform);
+        //$mform->addElement('header', 'category_id', get_string('advanced'));
+
+        
+
+        //$mform->addElement('static', 'departmenttext', get_string('department', 'block_iomad_company_admin'));
+        $output->display_tree_selector_form_department_list($this->company, $mform);
 
         // Add in company/department manager checkboxes.
         $managerarray = array();
@@ -214,68 +235,69 @@ class user_edit_form extends \moodleform {
         }
 
         // Deal with licenses.
-        if (\iomad::has_capability('block/iomad_company_admin:allocate_licenses', $systemcontext)) {
-            $mform->addElement('header', 'licenses', get_string('assignlicenses', 'block_iomad_company_admin'));
-            $foundlicenses = $DB->get_records_sql_menu("SELECT id, name FROM {companylicense}
-                                                   WHERE expirydate >= :timestamp
-                                                   AND companyid = :companyid
-                                                   AND used < allocation",
-                                                   array('timestamp' => time(),
-                                                         'companyid' => $this->selectedcompany));
-            $licenses = array('0' => get_string('nolicense', 'block_iomad_company_admin')) + $foundlicenses;
-            $licensecourses = array();
-            if (count($foundlicenses) == 0) {
-                // No valid licenses.
-                $mform->addElement('html', '<div id="licensedetails"><b>' . get_string('nolicenses', 'block_iomad_company_admin') . '</b></div>');
-            } else {
-                $mform->addElement('html', "<div class='fitem'><div class='fitemtitle'>" .
-                                            get_string('selectlicensecourse', 'block_iomad_company_admin') .
-                                            "</div><div class='felement'>");
-                $mform->addElement('select', 'licenseid', get_string('select_license', 'block_iomad_company_admin'), $licenses, array('id' => 'licenseidselector'));
-                $mylicenseid = $this->licenseid;
-                if (empty($this->licenseid)) {
-                    $mform->addElement('html', '<div id="licensedetails"></div>');
-                } else {
-                    $mylicensedetails = $DB->get_record('companylicense', array('id' => $this->licenseid));
-                    $licensestring = get_string('licensedetails', 'block_iomad_company_admin', $mylicensedetails);
-                    $licensestring2 = get_string('licensedetails2', 'block_iomad_company_admin', $mylicensedetails);
-                    $licensestring3 = get_string('licensedetails3', 'block_iomad_company_admin', $mylicensedetails);
-                    $mform->addElement('html', '<div id="    "><b>You have ' . ((intval($licensestring3, 0)) - (intval($licensestring2, 0))) . ' courses left to allocate on this license </b></div>');
-                }
+        // if (\iomad::has_capability('block/iomad_company_admin:allocate_licenses', $systemcontext)) {
+        //     $mform->addElement('header', 'licenses', get_string('assignlicenses', 'block_iomad_company_admin'));
+        //     $foundlicenses = $DB->get_records_sql_menu("SELECT id, name FROM {companylicense}
+        //                                            WHERE expirydate >= :timestamp
+        //                                            AND companyid = :companyid
+        //                                            AND used < allocation",
+        //                                            array('timestamp' => time(),
+        //                                                  'companyid' => $this->selectedcompany));
+        //     $licenses = array('0' => get_string('nolicense', 'block_iomad_company_admin')) + $foundlicenses;
+        //     $licensecourses = array();
+        //     if (count($foundlicenses) == 0) {
+        //         // No valid licenses.
+        //         $mform->addElement('html', '<div id="licensedetails"><b>' . get_string('nolicenses', 'block_iomad_company_admin') . '</b></div>');
+        //     } else {
+        //         $mform->addElement('html', "<div class='fitem'><div class='fitemtitle'>" .
+        //                                     get_string('selectlicensecourse', 'block_iomad_company_admin') .
+        //                                     "</div><div class='felement'>");
+        //         $mform->addElement('select', 'licenseid', get_string('select_license', 'block_iomad_company_admin'), $licenses, array('id' => 'licenseidselector'));
+        //         $mylicenseid = $this->licenseid;
+        //         if (empty($this->licenseid)) {
+        //             $mform->addElement('html', '<div id="licensedetails"></div>');
+        //         } else {
+        //             $mylicensedetails = $DB->get_record('companylicense', array('id' => $this->licenseid));
+        //             $licensestring = get_string('licensedetails', 'block_iomad_company_admin', $mylicensedetails);
+        //             $licensestring2 = get_string('licensedetails2', 'block_iomad_company_admin', $mylicensedetails);
+        //             $licensestring3 = get_string('licensedetails3', 'block_iomad_company_admin', $mylicensedetails);
+        //             $mform->addElement('html', '<div id="    "><b>You have ' . ((intval($licensestring3, 0)) - (intval($licensestring2, 0))) . ' courses left to allocate on this license </b></div>');
+        //         }
 
-                // Is this a program of courses?
-                if (!empty($mylicensedetails->program)) {
-                     $mform->addElement('html', "<div style='display:none'>");
-                }
-                if (!$licensecourses = $DB->get_records_sql_menu("SELECT c.id, c.fullname FROM {companylicense_courses} clc
-                                                             JOIN {course} c ON (clc.courseid = c.id
-                                                             AND clc.licenseid = :licenseid)
-                                                             ORDER BY c.fullname",
-                                                             array('licenseid' => $mylicenseid))) {
-                    $licensecourses = array();
-                }
-            }
+        //         // Is this a program of courses?
+        //         if (!empty($mylicensedetails->program)) {
+        //              $mform->addElement('html', "<div style='display:none'>");
+        //         }
+        //         if (!$licensecourses = $DB->get_records_sql_menu("SELECT c.id, c.fullname FROM {companylicense_courses} clc
+        //                                                      JOIN {course} c ON (clc.courseid = c.id
+        //                                                      AND clc.licenseid = :licenseid)
+        //                                                      ORDER BY c.fullname",
+        //                                                      array('licenseid' => $mylicenseid))) {
+        //             $licensecourses = array();
+        //         }
+        //     }
 
-            $mform->addElement('html', '<div id="licensecoursescontainer" class="invisible">');
-            $licensecourseselect = $mform->addElement('select', 'licensecourses',
-                                                      get_string('select_license_courses', 'block_iomad_company_admin'),
-                                                      $licensecourses, array('id' => 'licensecourseselector'));
-            $licensecourseselect->setMultiple(true);
-            $mform->addElement('html', '</div>');
-            if (!empty($mylicensedetails->program)) {
-                $licensecourseselect->setSelected($licensecourses);
-            } else {
-                $licensecourseselect->setSelected(array());
-            }
-        }
+        //     $mform->addElement('html', '<div id="licensecoursescontainer" class="invisible">');
+        //     $licensecourseselect = $mform->addElement('select', 'licensecourses',
+        //                                               get_string('select_license_courses', 'block_iomad_company_admin'),
+        //                                               $licensecourses, array('id' => 'licensecourseselector'));
+        //     $licensecourseselect->setMultiple(true);
+        //     $mform->addElement('html', '</div>');
+        //     if (!empty($mylicensedetails->program)) {
+        //         $licensecourseselect->setSelected($licensecourses);
+        //     } else {
+        //         $licensecourseselect->setSelected(array());
+        //     }
+        // }
 
-        if (iomad::has_capability('block/iomad_company_admin:company_course_users', $systemcontext)) {
-            $mform->addElement('header', 'courses', get_string('assigncourses', 'block_iomad_company_admin'));
-            $autooptions = array('multiple' => true,
-                                 'noselectionstring' => get_string('none'));
-            $mform->addElement('autocomplete', 'currentcourses', get_string('selectenrolmentcourse', 'block_iomad_company_admin'), $this->companycourses, $autooptions);
-        }
+        // if (iomad::has_capability('block/iomad_company_admin:company_course_users', $systemcontext)) {
+        //     $mform->addElement('header', 'courses', get_string('assigncourses', 'block_iomad_company_admin'));
+        //     $autooptions = array('multiple' => true,
+        //                          'noselectionstring' => get_string('none'));
+        //     $mform->addElement('autocomplete', 'currentcourses', get_string('selectenrolmentcourse', 'block_iomad_company_admin'), $this->companycourses, $autooptions);
+        // }
 
+        $mform->addElement('html', '</div></div></div></div>');
         // add action buttons
         $buttonarray = array();
         $buttonarray[] = &$mform->createElement('submit', 'submitbutton',

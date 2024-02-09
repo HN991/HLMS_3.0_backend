@@ -1127,10 +1127,57 @@ class iomad_user_filter_form extends moodleform {
 
         $mform =& $this->_form;
         $filtergroup = array();
-        $mform->addElement('header', 'usersearchfields', format_string(get_string('usersearchfields', 'local_iomad')));
-        $mform->addElement('text', 'firstname', get_string('firstnamefilter', 'local_iomad'), 'size="20"');
-        $mform->addElement('text', 'lastname', get_string('lastnamefilter', 'local_iomad'), 'size="20"');
-        $mform->addElement('text', 'email', get_string('emailfilter', 'local_iomad'), 'size="20"');
+
+
+
+        
+        $mform->addElement('html', '<br>');
+        $mform->addElement('html', '<h4><b>Search by</b></h4>');
+        $mform->addElement('html', '<br>');
+         $mform->addElement('html', '<div class="row"><div class="col-sm-3">');
+    
+
+        //$mform->addElement('header', 'usersearchfields', format_string(get_string('usersearchfields', 'local_iomad')));
+
+        $mform->addElement('text', 'firstname', 'First name', 'size="20"');
+
+        if (!$useshowall) {
+            $mform->addElement('hidden', 'showall');
+            $mform->setType('showall', PARAM_BOOL);
+        } else {
+            $mform->addElement('checkbox', 'showall', get_string('show_all_company_users', 'block_iomad_company_admin'));
+        }
+
+        $buttonarray=array();
+        $buttonarray[] = $mform->createElement('submit', 'submitbutton', get_string('userfilter', 'local_iomad'));
+        if (!empty($this->_customdata['adddodownload'])) {
+            $buttonarray[] = $mform->createElement('submit', 'dodownload', get_string("downloadcsv", 'local_report_completion'));
+        }
+        $mform->addGroup($buttonarray, 'buttonar', '', ' ', false);
+        $mform->closeHeaderBefore('buttonar');
+
+        $mform->addElement('html', '</div><div class="col-sm-3">');
+
+        $mform->addElement('text', 'lastname', 'Last name', 'size="20"');
+
+        if (iomad::has_capability('block/iomad_company_admin:viewsuspendedusers', context_system::instance())) {
+            $mform->addElement('checkbox', 'showsuspended', get_string('show_suspended_users', 'local_iomad'));
+        } else {
+            $mform->addElement('hidden', 'showsuspended');
+        }
+        $mform->setType('showsuspended', PARAM_INT);
+
+        if ($this->validonly) {
+            $mform->addElement('checkbox', 'validonly', get_string('hidevalidcourses', 'block_iomad_company_admin'));
+        }
+
+
+        $mform->addElement('html', '</div><div class="col-sm-3">');
+
+        $mform->addElement('text', 'email', 'Email address', 'size="20"');
+
+        $mform->addElement('html', '</div><div class="col-sm-3">');
+
         $mform->addElement('hidden', 'departmentid');
         $mform->addElement('hidden', 'completiontype');
         $mform->addElement('hidden', 'eventid');
@@ -1199,23 +1246,11 @@ class iomad_user_filter_form extends moodleform {
             $mform->addElement('select', 'usertype', get_string('usertype', 'block_iomad_company_admin'), $usertypearray);
         }
 
-        if (iomad::has_capability('block/iomad_company_admin:viewsuspendedusers', context_system::instance())) {
-            $mform->addElement('checkbox', 'showsuspended', get_string('show_suspended_users', 'local_iomad'));
-        } else {
-            $mform->addElement('hidden', 'showsuspended');
-        }
-        $mform->setType('showsuspended', PARAM_INT);
+     
 
-        if ($this->validonly) {
-            $mform->addElement('checkbox', 'validonly', get_string('hidevalidcourses', 'block_iomad_company_admin'));
-        }
 
-        if (!$useshowall) {
-            $mform->addElement('hidden', 'showall');
-            $mform->setType('showall', PARAM_BOOL);
-        } else {
-            $mform->addElement('checkbox', 'showall', get_string('show_all_company_users', 'block_iomad_company_admin'));
-        }
+
+        $mform->addElement('html', '</div></div>');
 
         if (!$showhistoric) {
             $mform->addElement('hidden', 'showhistoric');
@@ -1254,13 +1289,7 @@ class iomad_user_filter_form extends moodleform {
             $mform->addElement('select', 'licenseusage', get_string('licenseuseage', 'block_iomad_company_admin'), $licenseusagearray);
         }
 
-        $buttonarray=array();
-        $buttonarray[] = $mform->createElement('submit', 'submitbutton', get_string('userfilter', 'local_iomad'));
-        if (!empty($this->_customdata['adddodownload'])) {
-            $buttonarray[] = $mform->createElement('submit', 'dodownload', get_string("downloadcsv", 'local_report_completion'));
-        }
-        $mform->addGroup($buttonarray, 'buttonar', '', ' ', false);
-        $mform->closeHeaderBefore('buttonar');
+        
     }
 
     public function validation($data, $files) {
