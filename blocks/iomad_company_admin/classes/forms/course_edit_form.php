@@ -56,13 +56,25 @@ class course_edit_form extends moodleform {
 
         $mform =& $this->_form;
 
-        $mform->addElement('text', 'fullname', get_string('fullnamecourse'),
+        
+       $mform->addElement('html', '<style>.page-context-header{padding-left: 289px;}</style>');
+       $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+       $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
+       $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+
+        $mform->addElement('html', '<div class="container"><div class="row"><div class="col-6">');
+        $mform->addElement('html', ' <div class="form-group">');
+
+        $mform->addElement('html', '<br>');
+
+
+        $mform->addElement('text', 'fullname',  '<p style="color:red;">'.get_string('fullnamecourse').'&nbsp;*</p>',
                             'maxlength="254" size="50"');
         $mform->addHelpButton('fullname', 'fullnamecourse');
         $mform->addRule('fullname', get_string('missingfullname'), 'required', null, 'client');
         $mform->setType('fullname', PARAM_MULTILANG);
 
-        $mform->addElement('text', 'shortname', get_string('shortnamecourse'),
+        $mform->addElement('text', 'shortname', '<p style="color:red;">'.get_string('shortnamecourse').'&nbsp;*</p>',
                             'maxlength="100" size="20"');
         $mform->addHelpButton('shortname', 'shortnamecourse');
         $mform->addRule('shortname', get_string('missingshortname'), 'required', null, 'client');
@@ -90,6 +102,9 @@ class course_edit_form extends moodleform {
         $mform->addHelpButton('summary_editor', 'coursesummary');
         $mform->setType('summary_editor', PARAM_RAW);
 
+        $mform->addElement('html', '</div></div>');
+        $mform->addElement('html', '<div class="col"><div class="form-group">');
+
         $mform->addElement('date_time_selector', 'startdate', get_string('startdate'));
         $mform->addHelpButton('startdate', 'startdate');
         $date = (new DateTime())->setTimestamp(usergetmidnight(time()));
@@ -104,6 +119,8 @@ class course_edit_form extends moodleform {
         $handler->set_parent_context(context_coursecat::instance($this->companyrec->category)); // For course handler only.
         $handler->instance_form_definition($mform, 0);
 
+        $mform->addElement('html', '</div></div></div></div>');
+
         // Add action buttons.
         $buttonarray = array();
         $buttonarray[] = &$mform->createElement('submit', 'submitbutton',
@@ -114,6 +131,7 @@ class course_edit_form extends moodleform {
         $mform->addGroup($buttonarray, 'buttonar', '', array(' '), false);
         $mform->closeHeaderBefore('buttonar');
 
+       
     }
 
     public function get_data() {
