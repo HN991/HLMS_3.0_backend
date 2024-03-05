@@ -82,7 +82,7 @@ $linktext = get_string('iomad_courses_title', 'block_iomad_company_admin');
 // Print the page header.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 $PAGE->set_other_editing_capability('local/report_users:redocertificates');
 $PAGE->set_other_editing_capability('block/iomad_company_admin:managecourses');
@@ -190,6 +190,7 @@ $mform->set_data($params);
 echo $OUTPUT->header();
 
 // Get the list of companies and display it as a drop down select..
+if(is_siteadmin()){
 $companyids = company::get_companies_select(false);
 if ($caneditall) {
     $companyids = [
@@ -209,6 +210,7 @@ $mform->display();
 echo html_writer::end_tag('div');
 echo html_writer::end_tag('div');
 echo html_writer::start_tag('div', array('class' => 'iomadclear'));
+}
 
 $table = new \block_iomad_company_admin\tables\iomad_courses_table('iomad_courses_table');
 
