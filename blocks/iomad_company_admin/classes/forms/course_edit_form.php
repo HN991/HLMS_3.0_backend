@@ -55,81 +55,233 @@ class course_edit_form extends moodleform {
         global $CFG;
 
         $mform =& $this->_form;
-
-        
-       $mform->addElement('html', '<style>.page-context-header{padding-left: 289px;}</style>');
-       $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+           $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
        $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
        $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+       $mform->addElement('html', '<style>.btn-primary {
+        color: #fff;
+        background-color: #7F2877 !important;
+        border-color: #7F2877 !important;
+    }</style>');
+        $mform->addElement('html', '<section class="content">
+        <div class="container-fluid">
+         
+            
+            <div class="col-md-11">
+              <div class="card card-warning">
+                <div class="card-header"  style="background-color: #ced4da">
+                  <h3 class="card-title">Create a course</h3>
+                </div>
+                <div class="card-body">
+                  <form>');
 
-        $mform->addElement('html', '<div class="container"><div class="row"><div class="col-6">');
-        $mform->addElement('html', ' <div class="form-group">');
+                  $mform->addElement('html',  '<div class="row"><div class="col-sm-6"><div class="form-group">');
 
-        $mform->addElement('html', '<br>');
+                                $mform->addElement('html', '<label>'.get_string('fullnamecourse').'</label>');
+                                $mform->addElement('html', '<input type="text" name ="fullname" class="form-control" required placeholder="fullname">');
+                                $mform->addHelpButton('fullname', 'fullnamecourse');
+                                $mform->addRule('fullname', get_string('missingfullname'), 'required', null, 'client');
+                                $mform->setType('fullname', PARAM_MULTILANG);
+                               
+                        $mform->addElement('html', '</div>');
+                        $mform->addElement('html', '<div class="form-group">');
 
 
-        $mform->addElement('text', 'fullname',  '<p style="color:red;">'.get_string('fullnamecourse').'&nbsp;*</p>',
-                            'maxlength="254" size="50"');
-        $mform->addHelpButton('fullname', 'fullnamecourse');
-        $mform->addRule('fullname', get_string('missingfullname'), 'required', null, 'client');
-        $mform->setType('fullname', PARAM_MULTILANG);
+                                $mform->addElement('html', '<label>'.get_string('shortnamecourse').'</label>');
+                                $mform->addElement('html', '<input type="text" name ="shortname" class="form-control" required placeholder="shortname">');                
+                                $mform->addHelpButton('shortname', 'shortnamecourse');
+                                $mform->addRule('shortname', get_string('missingshortname'), 'required', null, 'client');
+                                $mform->setType('shortname', PARAM_MULTILANG);
 
-        $mform->addElement('text', 'shortname', '<p style="color:red;">'.get_string('shortnamecourse').'&nbsp;*</p>',
-                            'maxlength="100" size="20"');
-        $mform->addHelpButton('shortname', 'shortnamecourse');
-        $mform->addRule('shortname', get_string('missingshortname'), 'required', null, 'client');
-        $mform->setType('shortname', PARAM_MULTILANG);
+                        $mform->addElement('html', '</div>');
+                        $mform->addElement('html', '<div class="form-group">');
+                        
+                                $selectarray = array();
+                                $plugins = enrol_get_plugins(true);
+                                if (!empty($plugins['self'])) {
+                                    $selectarray[0] = get_string('selfenrolled', 'block_iomad_company_admin');
+                                }
+                                $selectarray[1] = get_string('enrolled', 'block_iomad_company_admin');
+                                // Create course as self enrolable.
+                                if (iomad::has_capability('block/iomad_company_admin:edit_licenses', context_system::instance())) {
+                                    $selectarray[2] = get_string('licensedcourse', 'block_iomad_company_admin');
+                                }
+                                // $select = &$mform->addElement('select', 'selfenrol',
+                                //                     get_string('enrolcoursetype', 'block_iomad_company_admin'),
+                                //                     $selectarray);
 
-        $selectarray = array();
-        $plugins = enrol_get_plugins(true);
-        if (!empty($plugins['self'])) {
-            $selectarray[0] = get_string('selfenrolled', 'block_iomad_company_admin');
-        }
-        $selectarray[1] = get_string('enrolled', 'block_iomad_company_admin');
+                                $mform->addElement('html','<label>'. get_string('enrolcoursetype', 'block_iomad_company_admin').'</label>');
+                                $mform->addElement('html','<select class="form-control" name="selfenrol" id="id_selfenrol">');
+                                    foreach ($selectarray as $key => $value){
+                                        $mform->addElement('html','<option value="'.$key.'">'.$value.'</option>');
+                                    }
+                                $mform->addElement('html','</select>');
+                        
+                                $mform->addHelpButton('selfenrol', 'enrolcourse', 'block_iomad_company_admin');
+                                // $select->setSelected('no');
 
-        // Create course as self enrolable.
-        if (iomad::has_capability('block/iomad_company_admin:edit_licenses', context_system::instance())) {
-            $selectarray[2] = get_string('licensedcourse', 'block_iomad_company_admin');
-        }
-        $select = &$mform->addElement('select', 'selfenrol',
-                            get_string('enrolcoursetype', 'block_iomad_company_admin'),
-                            $selectarray);
-        $mform->addHelpButton('selfenrol', 'enrolcourse', 'block_iomad_company_admin');
-        $select->setSelected('no');
+                        $mform->addElement('html', '</div>');
+                        $mform->addElement('html', '<div class="form-group">');
+                        
+                                $mform->addElement('html','<label>'. get_string('coursesummary').'</label>');
+                                $mform->addElement('editor', 'summary_editor',
+                                get_string('coursesummary'), null, $this->editoroptions) ;
+                                $mform->addHelpButton('summary_editor', 'coursesummary');
+                                $mform->setType('summary_editor', PARAM_RAW);
+                        //$mform->addElement('html', '</div>');
+                       
+                        $mform->addElement('html', '</div></div>');
 
-        $mform->addElement('editor', 'summary_editor',
-                            get_string('coursesummary'), null, $this->editoroptions);
-        $mform->addHelpButton('summary_editor', 'coursesummary');
-        $mform->setType('summary_editor', PARAM_RAW);
 
-        $mform->addElement('html', '</div></div>');
-        $mform->addElement('html', '<div class="col"><div class="form-group">');
+                        $mform->addElement('html',  '<div class="col-sm-6"><div class="form-group">');
 
-        $mform->addElement('date_time_selector', 'startdate', get_string('startdate'));
-        $mform->addHelpButton('startdate', 'startdate');
-        $date = (new DateTime())->setTimestamp(usergetmidnight(time()));
-        $date->modify('+1 day');
-        $mform->setDefault('startdate', $date->getTimestamp());
+                            $mform->addElement('html','<label>'. get_string('startdate').'</label>');
+                            $mform->addElement('date_time_selector', 'startdate', get_string('startdate'));
+                            $mform->addHelpButton('startdate', 'startdate');
+                            $date = (new DateTime())->setTimestamp(usergetmidnight(time()));
+                            $date->modify('+1 day');
+                            $mform->setDefault('startdate', $date->getTimestamp());
 
-        $mform->addElement('date_time_selector', 'enddate', get_string('enddate'), array('optional' => true));
-        $mform->addHelpButton('enddate', 'enddate');
 
-        // Add custom fields to the form.
-        $handler = core_course\customfield\course_handler::create();
-        $handler->set_parent_context(context_coursecat::instance($this->companyrec->category)); // For course handler only.
-        $handler->instance_form_definition($mform, 0);
+                        $mform->addElement('html', '</div>');
+                        $mform->addElement('html',  '<div class="form-group">');
 
-        $mform->addElement('html', '</div></div></div></div>');
+                        $mform->addElement('html','<label>'. get_string('enddate').'</label>');
 
-        // Add action buttons.
-        $buttonarray = array();
-        $buttonarray[] = &$mform->createElement('submit', 'submitbutton',
-                            get_string('createcourse', 'block_iomad_company_admin'));
-        $buttonarray[] = &$mform->createElement('submit', 'submitandviewbutton',
-                            get_string('createandvisitcourse', 'block_iomad_company_admin'));
-        $buttonarray[] = &$mform->createElement('cancel');
-        $mform->addGroup($buttonarray, 'buttonar', '', array(' '), false);
-        $mform->closeHeaderBefore('buttonar');
+                          $mform->addElement('date_time_selector', 'enddate', get_string('enddate'), array('optional' => true));
+                          $mform->addHelpButton('enddate', 'enddate');
+
+                            // Add custom fields to the form.
+                            $handler = core_course\customfield\course_handler::create();
+                            $handler->set_parent_context(context_coursecat::instance($this->companyrec->category)); // For course handler only.
+                            $handler->instance_form_definition($mform, 0);
+
+
+                        $mform->addElement('html', '</div>');
+
+
+
+                          if ($overviewfilesoptions = course_overviewfiles_options($course)) {
+                                $mform->addElement('filemanager', 'overviewfiles_filemanager', get_string('courseoverviewfiles'), null, $overviewfilesoptions);
+                                $mform->addHelpButton('overviewfiles_filemanager', 'courseoverviewfiles');
+                                $summaryfields .= ',overviewfiles_filemanager';
+                            }
+
+                            if (!empty($course->id) and !has_capability('moodle/course:changesummary', $coursecontext)) {
+                                // Remove the description header it does not contain anything any more.
+                                $mform->removeElement('descriptionhdr');
+                                $mform->hardFreeze($summaryfields);
+                            }
+
+
+                        $mform->addElement('html', '</div></div>');
+                        $mform->addElement('html', '<div class="col-sm-12"><div class="form-group">');    
+                        $mform->addElement('html', '<div class="card-footer">');
+
+                        $buttonarray = array();
+
+                        
+                        $buttonarray[] = &$mform->createElement('submit', 'submitbutton',
+                                            get_string('createcourse', 'block_iomad_company_admin'));
+                        $buttonarray[] = &$mform->createElement('submit', 'submitandviewbutton',
+                                            get_string('createandvisitcourse', 'block_iomad_company_admin'));
+                        $buttonarray[] = &$mform->createElement('cancel');
+                        $mform->addGroup($buttonarray, 'buttonar', '', array(' '), false);
+                        $mform->closeHeaderBefore('buttonar');
+                        $mform->addElement('html', '</div></div>');
+                        $mform->addElement('html', ' </div>');
+
+                       
+                                $mform->addElement('html', ' </div>');
+                                $mform->addElement('html', '</div>
+                                </form>
+                              </div>
+                            </div>
+                            </div>
+                          
+                            </div>
+                            </div>');
+        
+    //    $mform->addElement('html', '<style>.page-context-header{padding-left: 289px;}</style>');
+    //    $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+    //    $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
+    //    $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+
+    //     $mform->addElement('html', '<div class="container"><div class="row"><div class="col-6">');
+    //     $mform->addElement('html', ' <div class="form-group">');
+
+    //     $mform->addElement('html', '<br>');
+
+    
+
+    //     $mform->addElement('text', 'fullname',  '<p style="color:red;">'.get_string('fullnamecourse').'&nbsp;*</p>',
+    //                         'maxlength="254" size="50"');
+    //     $mform->addHelpButton('fullname', 'fullnamecourse');
+    //     $mform->addRule('fullname', get_string('missingfullname'), 'required', null, 'client');
+    //     $mform->setType('fullname', PARAM_MULTILANG);
+
+    //     $mform->addElement('text', 'shortname', '<p style="color:red;">'.get_string('shortnamecourse').'&nbsp;*</p>',
+    //                         'maxlength="100" size="20"');
+    //     $mform->addHelpButton('shortname', 'shortnamecourse');
+    //     $mform->addRule('shortname', get_string('missingshortname'), 'required', null, 'client');
+    //     $mform->setType('shortname', PARAM_MULTILANG);
+
+
+
+    //     $selectarray = array();
+    //     $plugins = enrol_get_plugins(true);
+    //     if (!empty($plugins['self'])) {
+    //         $selectarray[0] = get_string('selfenrolled', 'block_iomad_company_admin');
+    //     }
+    //     $selectarray[1] = get_string('enrolled', 'block_iomad_company_admin');
+
+    //     // Create course as self enrolable.
+    //     if (iomad::has_capability('block/iomad_company_admin:edit_licenses', context_system::instance())) {
+    //         $selectarray[2] = get_string('licensedcourse', 'block_iomad_company_admin');
+    //     }
+    //     $select = &$mform->addElement('select', 'selfenrol',
+    //                         get_string('enrolcoursetype', 'block_iomad_company_admin'),
+    //                         $selectarray);
+
+    //     $mform->addHelpButton('selfenrol', 'enrolcourse', 'block_iomad_company_admin');
+    //     $select->setSelected('no');
+
+
+
+
+    //     // $mform->addElement('editor', 'summary_editor',
+    //     //                     get_string('coursesummary'), null, $this->editoroptions);
+    //     // $mform->addHelpButton('summary_editor', 'coursesummary');
+    //     // $mform->setType('summary_editor', PARAM_RAW);
+
+    //     $mform->addElement('html', '</div></div>');
+    //     $mform->addElement('html', '<div class="col"><div class="form-group">');
+
+    //     $mform->addElement('date_time_selector', 'startdate', get_string('startdate'));
+    //     $mform->addHelpButton('startdate', 'startdate');
+    //     $date = (new DateTime())->setTimestamp(usergetmidnight(time()));
+    //     $date->modify('+1 day');
+    //     $mform->setDefault('startdate', $date->getTimestamp());
+
+    //     $mform->addElement('date_time_selector', 'enddate', get_string('enddate'), array('optional' => true));
+    //     $mform->addHelpButton('enddate', 'enddate');
+
+    //     // Add custom fields to the form.
+    //     $handler = core_course\customfield\course_handler::create();
+    //     $handler->set_parent_context(context_coursecat::instance($this->companyrec->category)); // For course handler only.
+    //     $handler->instance_form_definition($mform, 0);
+
+    //     $mform->addElement('html', '</div></div></div></div>');
+
+    //     // Add action buttons.
+    //     $buttonarray = array();
+    //     $buttonarray[] = &$mform->createElement('submit', 'submitbutton',
+    //                         get_string('createcourse', 'block_iomad_company_admin'));
+    //     $buttonarray[] = &$mform->createElement('submit', 'submitandviewbutton',
+    //                         get_string('createandvisitcourse', 'block_iomad_company_admin'));
+    //     $buttonarray[] = &$mform->createElement('cancel');
+    //     $mform->addGroup($buttonarray, 'buttonar', '', array(' '), false);
+    //     $mform->closeHeaderBefore('buttonar');
 
        
     }
