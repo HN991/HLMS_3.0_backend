@@ -1,3 +1,8 @@
+<style>
+.no-overflow {
+  display: none;
+}
+</style>
 <?php
 // This file is part of Moodle - http://moodle.org/
 //
@@ -25,6 +30,8 @@ require_once(dirname(__FILE__) . '/../../config.php'); // Creates $PAGE.
 require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/user/filters/lib.php');
 require_once('lib.php');
+require_once('boostraplib.php');
+//require_once('boostraplib.php');
 
 $delete       = optional_param('delete', 0, PARAM_INT);
 $password      = optional_param('password', 0, PARAM_INT);
@@ -477,7 +484,7 @@ if (!$showall) {
 }
 
 // Display the user filter form.
-$mform->display();
+//$mform->display();
 
 // Build the table.
 // Do we have any additional reporting fields?
@@ -655,14 +662,70 @@ echo $output->heading(get_string('totalusers', 'block_iomad_company_admin', $use
 // Actually create and display the table.
 $table = new \block_iomad_company_admin\tables\editusers_table('block_iomad_company_admin_editusers_table');
 $table->set_sql($selectsql, $fromsql, $wheresql, $sqlparams);
-$table->set_count_sql($countsql, $sqlparams);
-$table->define_baseurl($baseurl);
-$table->define_columns($columns);
-$table->define_headers($headers);
-$table->no_sorting('actions');
-$table->sort_default_column = 'fullname DESC';
+ $table->set_count_sql($countsql, $sqlparams);
+ $table->define_baseurl($baseurl);
+ $table->define_columns($columns);
+ $table->define_headers($headers);
 
-$table->out($CFG->iomad_max_list_users, true);
+ $table->no_sorting('actions');
+ $table->sort_default_column = 'fullname DESC';
 
+ $table->out($CFG->iomad_max_list_users, true);
+
+?>
+  <div class="card">
+              <div class="card-header" style ="background-color: #fbe8cd">
+                <h3 class="card-title" >Manage Users</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                  <?php  //foreach ($headers as $val) {  ?>
+                    <th>Full name</th>
+                    <th>Email address</th>
+                    <th>Role</th>               
+                    <th>Department</th>  
+                    <th>Last access</th>
+                    <th>Option</th>        
+                    
+                    <?php //} ?>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <?php  foreach ($table->rawdata as $data) { ?>
+                  <tr>
+                   
+                    <td><?php echo $data->firstname.' '.$data->lastname;?></td>
+                    <td><?php echo $data->email;?></td>
+                    <td><?php echo $data->firstname;?></td>
+                    <td><?php echo $data->department;?></td>
+                    <td><?php echo $data->lastaccess;?></td>
+                    <td>User controls</td>
+                       
+                  </tr>
+                  <?php } ?>
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                  <th>Full name</th>
+                    <th>Email address</th>
+                    <th>Role</th>               
+                    <th>Department</th>  
+                    <th>Last access</th>
+                    <th>Option</th>     
+                  </tr>
+                  </tfoot>
+                </table>
+                </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+
+<?php
 // Finish the display
 echo $output->footer();

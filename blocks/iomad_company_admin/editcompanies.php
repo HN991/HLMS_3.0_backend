@@ -25,6 +25,8 @@ require_once(dirname(__FILE__) . '/../../config.php'); // Creates $PAGE.
 require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/user/filters/lib.php');
 require_once('lib.php');
+require_once('boostraplib.php');
+
 
 $delete = optional_param('delete', 0, PARAM_INT);
 $suspend = optional_param('suspend', 0, PARAM_INT);
@@ -344,6 +346,119 @@ if (!empty($companylist)) {
 
 $baseurl = new moodle_url('editcompanies.php', $params);
 
+// if ($companies) {
+
+//     // set up the table.
+//     $table = new html_table();
+//     $table->head = array ($name, $city, $country, "");
+//     $table->align = array ("left", "left", "left", "left");
+//     $table->width = "95%";
+
+//     foreach ($companies as $company) {
+//         $primary = true;
+//         $suspendurl = '';
+//         $suspendbutton = '';
+//         $manageurl = '';
+//         $managebutton = '';
+//         $ecommerceurl = '';
+//         $ecommercebutton = '';
+//         $childurl = '';
+//         $childbutton = '';
+//         $linkparams = $params;
+//         $linkparams['sesskey'] = sesskey();
+//         if (iomad::has_capability('block/iomad_company_admin:company_add', $context)) {
+//             $primary = false;
+//         } else if ($DB->get_records_sql("SELECT * FROM {company} c
+//                                   JOIN {company_users} cu
+//                                   ON (c.id = cu.companyid)
+//                                   WHERE c.id = :companyid
+//                                   AND c.parentid IN (". implode(',', array_keys($companies)) . ")
+//                                   AND cu.userid = :userid",
+//                                   array('companyid' => $company->id, 'userid' => $USER->id))) {
+//             // primary company is either only company you are in or its any company in the list
+//             // which doesn't have a parent in the list.
+//             $primary = false;
+//         }
+//         if (!empty($company->suspended)) {
+//             if (!$primary) {
+//                 // is the parent suspended?
+//                 if (empty($company->parentid) || $DB->get_record('company', array('id' => $company->parentid, 'suspended' => 0))) {
+//                     $linkparams['unsuspend'] = $company->id;
+//                     $suspendurl = new moodle_url($CFG->wwwroot . "/blocks/iomad_company_admin/editcompanies.php",
+//                                                 $linkparams);
+//                     $suspendbutton = "<a class='btn btn-sm btn-warning' href='$suspendurl'>$strunsuspend</a>";
+//                 }
+//             }
+//         } else {
+//             if (!$primary) {
+//                 $linkparams['suspend'] = $company->id;
+//                 $suspendurl = new moodle_url($CFG->wwwroot . "/blocks/iomad_company_admin/editcompanies.php",
+//                                             $linkparams);
+//                 $suspendbutton = "<a class='btn btn-sm btn-warning' href='$suspendurl'>$strsuspend</a>";
+//             }
+//             $manageurl = new moodle_url('/my', array('company' => $company->id));
+//             $managebutton = "<a class='btn btn-sm btn-primary' href='$manageurl'>$strmanage</a>";
+
+//             if (iomad::has_capability('block/iomad_company_admin:company_add_child', $context)) {
+//                 $childurl = new moodle_url($CFG->wwwroot . "/blocks/iomad_company_admin/company_edit_form.php",
+//                                            array('createnew' => 1, 'parentid' => $company->id));
+//                 $childbutton = "<a class='btn btn-sm btn-primary' href='$childurl'>$strcreatechild</a>";
+//             }
+//         }
+
+//         unset($linkparams['suspend']);
+//         unset($linkparams['unsuspend']);
+
+//         if (empty($CFG->commerce_admin_enableall) && iomad::has_capability('block/iomad_company_admin:company_add', $context)) {
+//             if (!empty($company->ecommerce)) {
+//                 unset($linkparams['suspend']);
+//                 $linkparams['disableecommerce'] = $company->id;
+
+//                 $ecommerceurl = new moodle_url($CFG->wwwroot . "/blocks/iomad_company_admin/editcompanies.php",
+//                                             $linkparams);
+//                 $ecommercebutton = "<a class='btn btn-sm btn-primary' href='$ecommerceurl'>$strdisableecommerce</a>";
+//             } else {
+//                 $linkparams['enableecommerce'] = $company->id;
+//                 $ecommerceurl = new moodle_url($CFG->wwwroot . "/blocks/iomad_company_admin/editcompanies.php",
+//                                            $linkparams);
+//                 $ecommercebutton = "<a class='btn btn-sm btn-primary' href='$ecommerceurl'>$strenableecommerce</a>";
+//             }
+//         }
+
+//         $overviewurl = new moodle_url($CFG->wwwroot . "/local/report_companies/index.php",
+//                                     array('companyid' => $company->id));
+//         $overviewurl = "<a class='btn btn-sm btn-primary' href='$overviewurl'>$stroverview</a>";
+
+//         // Is the company suspended?
+//         if (!empty($company->suspended)) {
+//             $fullname = $company->name . ' (S)';
+//             $table->rowclasses[] = 'table-dark';
+//         } else {
+//             $fullname = $company->name;
+//             $table->rowclasses[] = '';
+//         }
+
+//         // Indent child companies
+//         if ($company->depth == 0) {
+//             $fullname = "<b>$fullname</b>";
+//         } else {
+//             $fullname = str_repeat('&emsp;&emsp;', $company->depth) . $fullname;
+//         }
+
+//         $table->data[] = array ("$fullname",
+//                             "$company->city",
+//                             "$company->country",
+//                             $overviewurl . ' ' .
+//                             $managebutton . ' ' .
+//                             $childbutton . ' ' .
+//                             $suspendbutton . ' ' .
+//                             $ecommercebutton);
+//     }
+// } else {
+//     $table = null;
+//     $match = [];
+// }
+
 if ($companies) {
 
     // set up the table.
@@ -457,15 +572,62 @@ if ($companies) {
     $match = [];
 }
 
+
 // Render template
-$editcompanies = new block_iomad_company_admin\output\editcompanies([
-    'form' => $mform->render(),
-    'table' => empty($table) ? null : html_writer::table($table),
-    'pagingbar' => $output->paging_bar($companycount, $page, $perpage, $linkurl),
-    'companycount' => $companycount,
-    'companycountplural' => $companycount != 1,
-]);
+// $editcompanies = new block_iomad_company_admin\output\editcompanies([
+//     'form' => $mform->render(),
+//     'table' => empty($table) ? null : html_writer::table($table),
+//     'pagingbar' => $output->paging_bar($companycount, $page, $perpage, $linkurl),
+//     'companycount' => $companycount,
+//     'companycountplural' => $companycount != 1,
+// ]);
 
 echo $OUTPUT->header();
-echo $output->render_editcompanies($editcompanies);
+//echo $output->render_editcompanies($editcompanies);
+?>
+
+  <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Manage companies</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                    <th><?php echo $name; ?></th>
+                    <th><?php echo $city; ?></th>
+                    <th><?php echo $country; ?></th>
+                    <th>Option</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <?php  foreach ($table->data as $val) { ?>
+                  <tr>
+                   
+                    <td><?php echo $val[0];?></td>
+                    <td><?php echo $val[1];?></td>
+                    <td><?php echo $val[2];?></td>
+                    <td><?php echo $val[3];?></td>
+                       
+                  </tr>
+                  <?php } ?>
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                  <th><?php echo $name; ?></th>
+                    <th><?php echo $city; ?></th>
+                    <th><?php echo $country; ?></th>
+                    <th>Option</th>
+                  </tr>
+                  </tfoot>
+                </table>
+                </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+<?php
 echo $OUTPUT->footer();

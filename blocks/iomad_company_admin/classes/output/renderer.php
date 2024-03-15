@@ -388,4 +388,45 @@ class renderer extends plugin_renderer_base {
         $mform->disabledIf('deptid', 'action', 'eq', 1);
         $mform->addElement('html', '</div>');
     }
+
+    public function display_tree_selector_form_department_select($company, &$mform, $parentid = 0, $before = '') {
+        global $USER;
+
+        // Get the available departments.
+        $parentlevel = \company::get_company_parentnode($company->id);
+        if (\iomad::has_capability('block/iomad_company_admin:edit_all_departments', \context_system::instance())) {
+            $userlevels = array($parentlevel->id => $parentlevel->id);
+        } else {
+            $userlevels = $company->get_userlevel($USER);
+        }
+
+        // Put them into a big list.
+        $subhierarchieslist = array();
+        $departmenttree = array();
+        foreach ($userlevels as $userlevelid => $userlevel) {
+            $subhierarchieslist = $subhierarchieslist + \company::get_all_subdepartments($userlevelid);
+            $departmenttree[] = \company::get_all_subdepartments_raw($userlevelid);
+        }
+
+        // Set up the tree HTML.        
+        if (empty($parentid)) {
+            $initialdepartment = optional_param('deptid', 0, PARAM_INT);
+        } else {
+            $initialdepartment = $parentid;
+        }
+        $treehtml = $this->department_tree($departmenttree, $initialdepartment);
+
+    
+        $mform->addElement('html','<label>'.get_string('department', 'block_iomad_company_admin').'</label>');
+        $mform->addElement('html','<select class="form-control" name="deptid" id="id_managertype">');
+            foreach ($subhierarchieslist as $key => $value){
+                $mform->addElement('html','<option value="'.$key.'">'.$value.'</option>');
+            }
+        $mform->addElement('html','</select>');
+      //  $mform->addElement('html', '<div class="display:none;">');
+      //  $mform->addElement('select', 'deptid', get_string('department', 'block_iomad_company_admin'),
+               //             $subhierarchieslist, array('class' => 'iomad_department_select', 'onchange' => 'this.form.submit()'));
+        $mform->disabledIf('deptid', 'action', 'eq', 1);
+        $mform->addElement('html', '</div>');
+    }
 }
