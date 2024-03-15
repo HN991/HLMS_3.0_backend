@@ -256,7 +256,7 @@ $templatecontext = [
     'headercontent' => $headercontent,
     'addblockbutton' => $addblockbutton,
     'panes' => array_values($panes),
+    'siteadmin' => is_siteadmin(),
     
 ];
-//var_dump($panes);
 echo $OUTPUT->render_from_template('theme_iomadboost/sidemenu', $templatecontext);

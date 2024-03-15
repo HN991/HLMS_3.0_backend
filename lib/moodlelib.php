@@ -527,7 +527,7 @@ defined('HUB_STATSPUBLICKEY') || define('HUB_STATSPUBLICKEY', 'https://moodle.or
 /**
  * Moodle mobile app service name
  */
-define('MOODLE_OFFICIAL_MOBILE_SERVICE', 'moodle_mobile_app');
+define('MOODLE_OFFICIAL_MOBILE_SERVICE', 'app_API');
 
 /**
  * Indicates the user has the capabilities required to ignore activity and course file size restrictions

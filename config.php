@@ -7,9 +7,9 @@ $CFG = new stdClass();
 $CFG->dbtype    = 'mysqli';
 $CFG->dblibrary = 'native';
 $CFG->dbhost    = 'localhost';
-$CFG->dbname    = 'iomad_new';
-$CFG->dbuser    = 'sys_user';
-$CFG->dbpass    = '19880624';
+$CFG->dbname    = 'lms_headstart';
+$CFG->dbuser    = 'root';
+$CFG->dbpass    = 'Nuw@789qwer';
 $CFG->prefix    = 'mdl_';
 $CFG->dboptions = array (
   'dbpersist' => 0,
@@ -19,10 +19,20 @@ $CFG->dboptions = array (
 );
 
 // $CFG->wwwroot   = 'http://146.190.96.85/iomad-IOMAD';
-$CFG->wwwroot   = 'http://localhost/LMS_3.0_backend';
-$CFG->dataroot  = '/var/www/html/iomad';
+$CFG->wwwroot   = 'https://hslmsnew.headstartcloud.com';
+//$CFG->wwwroot   = 'https://jatnew.headstartcloud.com';
+
+$CFG->dataroot  = '/var/www/moodledata';
 $CFG->admin     = 'admin';
-//$CFG->sslproxy = true;
+$CFG->sslproxy = true;
 $CFG->directorypermissions = 0777;
 
 require_once(__DIR__ . '/lib/setup.php');
+
+// There is no php closing tag in this file,
+// it is intentional because it prevents trailing whitespace problems!
+
+// @error_reporting(E_ALL | E_STRICT); 
+// @ini_set('display_errors', '1');    
+// $CFG->debug = (E_ALL | E_STRICT);   
+// $CFG->debugdisplay = 1;           

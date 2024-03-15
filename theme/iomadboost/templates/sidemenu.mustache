@@ -227,7 +227,7 @@
 
     {{{ output.standard_top_of_body_html }}}
 
-    {{> theme_boost/navbar }}
+    {{> theme_iomadboost/navbar }}
  
     {{#courseindex}}
         {{< theme_boost/drawer }}
@@ -279,6 +279,9 @@
                     </ul>
                 </li>
                 {{/ panes}}
+                {{#siteadmin}}
+                    <li><a href="../admin/search.php">Site Administration</a></li>
+                {{/siteadmin}}
             </ul>
         </nav>
     </div>
@@ -357,10 +360,11 @@
                 </div>
             </div>
         </div>
-              <div class="footer" style="background-color: white; color: #1b1b1b; height: 50px; text-align: right; padding: 5px;border-top:#dee2e6 1px solid">
-        <p>&copy; 2024 developed by <a href="https://headstart.lk" target="_blank">Headstart.</a> All Rights Reserved.</p>
-    </div>
-        {{> theme_boost/footer }}
+        <div class="footer" style="background-color: white; color: #1b1b1b; height: 50px; text-align: right; padding: 5px;border-top:#dee2e6 1px solid">
+         <div style="float: left;">{{{ output.debug_footer_html }}}</div>
+            <p>&copy; 2024 developed by <a href="https://headstart.lk" target="_blank">Headstart.</a> All Rights Reserved.</p>
+        </div>
+        {{> theme_iomadboost/footer }}
     </div>
     </section>
     {{{ output.standard_after_main_region_html }}}
