@@ -82,7 +82,7 @@ class core_webservice_external extends external_api {
         $userpicture = new user_picture($USER);
         $userpicture->size = 1; // Size f1.
         $profileimageurl = $userpicture->get_url($PAGE);
-
+        $company = company::by_userid($USER->id, true);
         // Site information.
         $siteinfo =  array(
             'sitename' => external_format_string($SITE->fullname, $systemcontext),
@@ -94,6 +94,7 @@ class core_webservice_external extends external_api {
             'lang' => clean_param(current_language(), PARAM_LANG),
             'userid' => $USER->id,
             'userpictureurl' => $profileimageurl->out(false),
+            'companyid' =>$company->id,
             'siteid' => SITEID
         );
 
@@ -246,6 +247,7 @@ class core_webservice_external extends external_api {
                     "webservice/pluginfile.php?token=WSTOKEN&file="
                     Of course the user can only see profile picture depending
                     on his/her permissions. Moreover it is recommended to use HTTPS too.'),
+                'companyid' => new external_value(PARAM_INT, 'company id'),
                 'functions'      => new external_multiple_structure(
                     new external_single_structure(
                         array(
