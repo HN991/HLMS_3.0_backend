@@ -131,25 +131,7 @@ $mform->addElement('html', '<section class="content">
                             $mform->addRule('email', $strrequired, 'required', null, 'client');
                             $mform->setType('email', PARAM_EMAIL);
                         }
-                        //if (!empty($CFG->iomad_allow_username)) {
-                          //  $mform->addElement('text', 'username', get_string('username'), 'size="20"');
-
-                           // $mform->addElement('html', '<label>'.get_string('username').'</label>');
-                           // $mform->addElement('html', '<input type="text" class="form-control " name="username" id="id_username" value="" size="20">');
-
-                          //  $mform->addElement('html', '<input type="text" name ="username" class="form-control" required placeholder="username">');
-
-                            // $mform->addHelpButton('username', 'username', 'auth');
-                            // $mform->setType('username', PARAM_RAW);
-                            // $mform->disabledif('username', 'use_email_as_username', 'eq', 1);
-                       // }
                         $mform->addElement('static', 'blankline', '', '');
-                        // $mform->addElement('advcheckbox', 'use_email_as_username', get_string('iomad_use_email_as_username', 'local_iomad_settings'));
-                        //     if (!empty($CFG->iomad_use_email_as_username)) {
-                        //         $mform->setDefault('use_email_as_username', 1);
-                        //     } else {
-                        //         $mform->setDefault('use_email_as_username', 0);
-                        //     }
                         $mform->addElement('html', '</div></div>');
                        // $mform->addElement('static', 'blankline', '', '');
         $mform->addElement('html', '<div class="col-sm-6"><div class="form-group">'); 
@@ -160,12 +142,12 @@ $mform->addElement('html', '<section class="content">
 
           <div class="info-box-content">
           ');  
-    //if (!empty($CFG->iomad_allow_username)) {
+
                     $mform->addElement('text', 'username', get_string('username'), 'size="20"');
                     $mform->addHelpButton('username', 'username', 'auth');
                     $mform->setType('username', PARAM_RAW);
                     $mform->disabledif('username', 'use_email_as_username', 'eq', 1);
-    // }
+
 
                 if (!empty($CFG->passwordpolicy)) {
                     $mform->addElement('static', 'passwordpolicyinfo', '', print_password_policy());
