@@ -565,6 +565,7 @@ $string['iomad_company_courses_title'] = 'Manage IOMAD course settings';
 $string['iomad_company_frameworks_title'] = 'Manage IOMAD competency framework settings';
 $string['iomad_company_templates_title'] = 'Manage IOMAD competency template settings';
 $string['iomad_courses_title'] = 'Manage IOMAD course settings';
+$string['coursecategory'] = 'Create Category';
 $string['iomadreports'] = 'Company reports';
 $string['parentcompany'] = 'Parent company';
 $string['parentcompany_help'] = 'Select the parent company for this company.  Company managers in the parent company will automatically be assigned as company managers in this company and licenses can be split from a parent company to a child company.';

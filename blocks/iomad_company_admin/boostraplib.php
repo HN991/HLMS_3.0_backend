@@ -9,7 +9,7 @@
 
 
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/jquery/jquery.min.js"; ?>'></script>
-<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/bootstrap/js/bootstrap.bundle.min.js"; ?>'></script>
+<!-- <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/bootstrap/js/bootstrap.bundle.min.js"; ?>'></script> -->
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables/jquery.dataTables.min.js"; ?>'></script>
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"; ?>'></script>
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-responsive/js/dataTables.responsive.min.js"; ?>'></script>
