@@ -29,7 +29,7 @@ require_once(dirname(__FILE__) . '/../../config.php');
 require_once($CFG->libdir . '/formslib.php');
 require_once(dirname(__FILE__) . '/includes/colourpicker.php');
 require_once('lib.php');
-require_once('boostraplib.php');
+
 
 \MoodleQuickForm::registerElementType('iomad_colourpicker',
     $CFG->dirroot . '/blocks/iomad_company_admin/includes/colourpicker.php', 'MoodleQuickForm_iomad_colourpicker');
