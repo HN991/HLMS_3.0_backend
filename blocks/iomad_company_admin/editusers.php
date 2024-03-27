@@ -1,6 +1,6 @@
 <style>
 .no-overflow {
-  display: none;
+   display: none; 
 }
 </style>
 <?php
@@ -27,11 +27,10 @@
  */
 
 require_once(dirname(__FILE__) . '/../../config.php'); // Creates $PAGE.
-require_once($CFG->libdir.'/adminlib.php');
-require_once($CFG->dirroot.'/user/filters/lib.php');
-require_once('lib.php');
+// require_once($CFG->libdir.'/adminlib.php');
+// require_once($CFG->dirroot.'/user/filters/lib.php');
+// require_once('lib.php');
 require_once('boostraplib.php');
-//require_once('boostraplib.php');
 
 $delete       = optional_param('delete', 0, PARAM_INT);
 $password      = optional_param('password', 0, PARAM_INT);
@@ -661,6 +660,9 @@ echo $output->heading(get_string('totalusers', 'block_iomad_company_admin', $use
 
 // Actually create and display the table.
 $table = new \block_iomad_company_admin\tables\editusers_table('block_iomad_company_admin_editusers_table');
+
+
+
 $table->set_sql($selectsql, $fromsql, $wheresql, $sqlparams);
  $table->set_count_sql($countsql, $sqlparams);
  $table->define_baseurl($baseurl);
@@ -699,10 +701,10 @@ $table->set_sql($selectsql, $fromsql, $wheresql, $sqlparams);
                    
                     <td><?php echo $data->firstname.' '.$data->lastname;?></td>
                     <td><?php echo $data->email;?></td>
-                    <td><?php echo $data->firstname;?></td>
-                    <td><?php echo $data->department;?></td>
+                    <td><?php echo $table->col_managertype($data);?></td>
+                    <td><?php echo $table->col_department($data);?></td>
                     <td><?php echo $data->lastaccess;?></td>
-                    <td>User controls</td>
+                    <td><?php echo $table->col_actions($data);?></td>
                        
                   </tr>
                   <?php } ?>

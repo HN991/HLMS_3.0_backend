@@ -63,6 +63,31 @@ class core_course_editcategory_form extends moodleform {
             $strsubmit = get_string('createcategory');
         }
 
+        $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+        // $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
+        $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+        $mform->addElement('html', '<style>.btn-primary {
+         color: #fff;
+         background-color: #7F2877 !important;
+         border-color: #7F2877 !important;
+     }</style>');
+         $mform->addElement('html', '<section class="content">
+         <div class="container-fluid">
+          
+             
+             <div class="col-md-12">
+               <div class="card card-warning">
+                 <div class="card-header"  style="background-color: #ced4da">
+                   <h3 class="card-title">Add new category
+                   </h3>
+                 </div>
+                 <div class="card-body">
+                   <form>');
+ 
+                   $mform->addElement('html',  '<div class="row"><div class="col-sm-12"><div class="form-group">');
+
+
+
         $mform->addElement('autocomplete', 'parent', get_string('parentcategory'), $options);
         $mform->addRule('parent', null, 'required', null, 'client');
 
@@ -94,6 +119,20 @@ class core_course_editcategory_form extends moodleform {
         $mform->setDefault('id', $categoryid);
 
         $this->add_action_buttons(true, $strsubmit);
+
+        $mform->addElement('html', '</div></div>');
+        $mform->addElement('html', ' </div>');
+
+       
+                $mform->addElement('html', ' </div>');
+                $mform->addElement('html', '</div>
+                </form>
+              </div>
+            </div>
+            </div>
+          
+            </div>
+            </div>');
     }
 
     /**
