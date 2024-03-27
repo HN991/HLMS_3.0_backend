@@ -537,6 +537,7 @@ $string['licensehelp'] = 'On this screen you are able to change the Kurszuordnun
 $string['headingcolor'] = 'Heading Colour';
 $string['maincolor'] = 'Main Colour';
 $string['linkcolor'] = 'Link Colour';
+$string['coursecategory'] = 'Create Category';
 
 $string['ecommerce_help'] ='ecommerce help text  ';
 $string['ecommerce'] ='ecommerce';

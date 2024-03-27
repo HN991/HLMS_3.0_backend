@@ -170,6 +170,17 @@ function block_iomad_company_admin_menu() {
                 'icon' => 'fa-file-text',
                 'iconsmall' => 'fa-plus-square',
             ),
+            'category' => array(
+                'category' => 'CourseAdmin',
+                'tab' => 3,
+                'name' => 'Create Category',
+                'url' => 'course_category.php',
+                'cap' => 'block/iomad_company_admin:createcourse',
+                'icondefault' => 'category',
+                'style' => 'category',
+                'icon' => 'fa-file-text',
+                'iconsmall' => 'fa-plus-square',
+            ),
             'enroluser' => array(
                 'category' => 'UserAdmin',
                 'tab' => 3,

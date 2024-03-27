@@ -61,7 +61,7 @@ $PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
-$PAGE->set_heading($linktext);
+// $PAGE->set_heading($linktext);
 $output = $PAGE->get_renderer('block_iomad_company_admin');
 
 // Javascript for fancy select.

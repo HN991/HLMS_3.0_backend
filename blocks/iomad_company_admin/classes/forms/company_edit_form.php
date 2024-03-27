@@ -63,6 +63,7 @@ class company_edit_form extends \company_moodleform {
 
     public function definition() {
         global $CFG, $PAGE, $DB;
+
         $context = \context_system::instance();
 
         $mform = & $this->_form;
@@ -76,6 +77,28 @@ class company_edit_form extends \company_moodleform {
         $mform->addElement('hidden', 'companyterminated');
         $mform->setType('companyterminated', PARAM_INT);
         $mform->setDefault('companyterminated', 0);
+        $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+
+        $mform->addElement('html', '<section class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-1">
+            </div>
+            <div class="col-md-11">
+              <div class="card card-warning">
+                <div class="card-header" style="background-color: #ced4da">
+                  <h3 class="card-title">Add a new company</h3>
+                </div>
+                <div class="card-body">
+                  <form>
+                    <div class="row">
+                      <div class="col-sm-10">
+                        <div class="form-group">');
+                        $mform->addElement('html', '<style>.btn-primary {
+    color: #fff;
+    background-color: #7F2877 !important;
+    border-color: #7F2877 !important;
+}</style>');
 
         // If this is the first company then some extra help is displayed.
         if ($this->firstcompany) {
@@ -87,6 +110,9 @@ class company_edit_form extends \company_moodleform {
                             'maxlength="50" size="50"');
         $mform->setType('name', PARAM_NOTAGS);
         $mform->addRule('name', $strrequired, 'required', null, 'client');
+
+
+        
 
         $mform->addElement('text', 'shortname',
                             get_string('companyshortname', 'block_iomad_company_admin'),
@@ -137,8 +163,35 @@ class company_edit_form extends \company_moodleform {
             $mform->setDefault('country', $CFG->country);
         }
 
+
+        $mform->addElement('html', '</div></div>');
+        $mform->addElement('html', ' </div>');
+                $mform->addElement('html', '</div>
+                </form>
+              </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>');
+
+            $mform->addElement('html', '
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-1">
+                </div>
+                <div class="col-md-11">
+                  <div class="card card-warning">
+                    <div class="card-header" style="background-color: #ced4da">
+                      <h3 class="card-title">'.get_string('manageremails', 'block_iomad_company_admin').'</h3>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="row">
+                          <div class="col-sm-10">
+                            <div class="form-group">');
         /* === Company email notifications === */
-         $mform->addElement('header', 'manageremails', get_string('manageremails', 'block_iomad_company_admin'));
+        // $mform->addElement('header', 'manageremails', get_string('manageremails', 'block_iomad_company_admin'));
 
         $emailchoices = array('0' => get_string('none'),
                               '1' => get_string('reminderemails', 'block_iomad_company_admin'),
@@ -194,9 +247,34 @@ class company_edit_form extends \company_moodleform {
         $mform->addElement('select', 'emailprofileid', get_string('emailprofileid', 'block_iomad_company_admin'), $profilefields);
         $mform->setDefault('emailprofileid', 0);
         $mform->addHelpButton('emailprofileid', 'emailprofileid', 'block_iomad_company_admin');
+        $mform->addElement('html', '</div></div>');
+        $mform->addElement('html', ' </div>');
+                $mform->addElement('html', '</div>
+                </form>
+              </div>
+            </div>
+            </div>
+            </div>
+            </div>');
 
+
+            $mform->addElement('html', '<section class="content">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-1">
+                </div>
+                <div class="col-md-11">
+                  <div class="card card-warning">
+                    <div class="card-header" style="background-color: #ced4da">
+                      <h3 class="card-title">'.get_string('companyadvanced', 'block_iomad_company_admin').'</h3>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="row">
+                          <div class="col-sm-10">
+                            <div class="form-group">');
         /* === end company email notifications === */
-         $mform->addElement('header', 'companyadvanced', get_string('companyadvanced', 'block_iomad_company_admin'));
+         //$mform->addElement('header', 'companyadvanced', get_string('companyadvanced', 'block_iomad_company_admin'));
 
         $mform->addElement('textarea', 'companydomains', get_string('companydomains', 'block_iomad_company_admin'), array('display' => 'noofficial'));
         $mform->setType('companydomains', PARAM_NOTAGS);
@@ -320,9 +398,32 @@ class company_edit_form extends \company_moodleform {
             $mform->addHelpButton('departmentprofileid', 'departmentprofileid', 'block_iomad_company_admin');
         }
 
+        $mform->addElement('html', '</div>
+        </form>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>');
+
+    $mform->addElement('html', '
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-1">
+        </div>
+        <div class="col-md-11">
+          <div class="card card-warning">
+            <div class="card-header" style="background-color: #ced4da">
+              <h3 class="card-title">'.get_string('userdefaults', 'block_iomad_company_admin').'</h3>
+            </div>
+            <div class="card-body">
+              <form>
+                <div class="row">
+                  <div class="col-sm-10">
+                    <div class="form-group">');
         /* === User defaults === */
-        $mform->addElement('header', 'userdefaults',
-                            get_string('userdefaults', 'block_iomad_company_admin'));
+        //$mform->addElement('header', 'userdefaults',
+                           // get_string('userdefaults', 'block_iomad_company_admin'));
 
         $choices = array();
         $choices['0'] = get_string('emaildisplayno');
@@ -385,205 +486,8 @@ class company_edit_form extends \company_moodleform {
                                              get_string_manager()->get_list_of_translations());
         $mform->setDefault('lang', $CFG->lang);
 
-        /* === end user defaults === */
-        $companytheme = $this->companyrecord->theme;
-        $ischild = false;
-        try {
-            $theme = \theme_config::load($companytheme);
-            $iomadthemes = array('iomad', 'iomadboost', 'iomadbootstrap');
-            foreach ($theme->parents as $parentstheme) {
-                if (in_array($parentstheme, $iomadthemes)){
-                    $ischild = true;
-                    break;
-                }
-            }
-        } catch (Exception $e) {
-            // Bad theme
-        }
-        // Only show the Appearence section if the theme is iomad or you have abilities
-        // to change that.
-        if (iomad::has_capability('block/iomad_company_admin:company_edit_appearance', $context) ||
-             preg_match('/iomad/', $this->companyrecord->theme) || $ischild) {
-
-            $mform->addElement('header', 'appearance',
-                                    get_string('appearance', 'block_iomad_company_admin'));
-
-            // If has the edit all companies capability we want to add a theme selector.
-            if (iomad::has_capability('block/iomad_company_admin:company_add', $context)) {
-
-                // Get the list of themes.
-                $themes = get_plugin_list('theme');
-                $themeselectarray = array();
-                foreach ($themes as $themename => $themedir) {
-
-                    // Load the theme config.
-                    try {
-                        $theme = \theme_config::load($themename);
-                    } catch (Exception $e) {
-                        // Bad theme, just skip it for now.
-                        continue;
-                    }
-                    if ($themename !== $theme->name) {
-                        // Obsoleted or broken theme, just skip for now.
-                        continue;
-                    }
-                    if (!$CFG->themedesignermode && $theme->hidefromselector) {
-                        // The theme doesn't want to be shown in the theme selector and as theme
-                        // designer mode is switched off we will respect that decision.
-                        continue;
-                    }
-
-                    // Build the theme selection list.
-                    $themeselectarray[$themename] = get_string('pluginname', 'theme_'.$themename);
-                }
-                $mform->addElement('select', 'theme',
-                                    get_string('selectatheme', 'block_iomad_company_admin'),
-                                    $themeselectarray);
-                $mform->getElement('theme')->setSelected($companytheme);
-            } else {
-                $mform->addElement('hidden', 'theme', $this->companyrecord->theme);
-                $mform->setType('theme', PARAM_TEXT);
-            }
-
-            // If theme is already set to a real theme, dont show this.
-            if ( preg_match('/iomad/', $this->companyrecord->theme) || $ischild) {
-                $mform->addElement('HTML', get_string('theoptionsbelow',
-                                                      'block_iomad_company_admin'));
-                $mform->addElement('filemanager', 'companylogo',
-                                    get_string('companylogo', 'block_iomad_company_admin'), null,
-                                    ['maxfiles' => 1,
-                                     'accepted_types' => ['.jpg', '.png']]);
-
-                $mform->addElement('filemanager', 'companylogocompact',
-                                    get_string('companylogocompact', 'block_iomad_company_admin'), null,
-                                    ['subdirs' => 0,
-                                     'maxbytes' => 150 * 1024,
-                                     'maxfiles' => 1,
-                                     'accepted_types' => ['.jpg', '.png']]);
-
-                $mform->addElement('filemanager', 'companyfavicon',
-                                    get_string('companyfavicon', 'block_iomad_company_admin'), null,
-                                    ['maxfiles' => 1,
-                                     'accepted_types' => ['image']]);
-
-                $mform->addElement('textarea', 'customcss',
-                                    get_string('customcss', 'block_iomad_company_admin'),
-                                    'wrap="virtual" rows="20" cols="75"');
-                $mform->setType('customcss', PARAM_RAW);
-                $mform->addElement('iomad_colourpicker', 'headingcolor', get_string('headingcolor', 'block_iomad_company_admin'), 'size="20"');
-                $mform->setType('headingcolor', PARAM_CLEAN);
-                $mform->addElement('iomad_colourpicker', 'maincolor', get_string('maincolor', 'block_iomad_company_admin'), 'size="20"');
-                $mform->setType('maincolor', PARAM_CLEAN);
-                $mform->addElement('iomad_colourpicker', 'linkcolor', get_string('linkcolor', 'block_iomad_company_admin'), 'size="20"');
-                $mform->setType('linkcolor', PARAM_CLEAN);
-            } else {
-                $mform->addElement('hidden', 'id_companylogo', $this->companyrecord->companylogo);
-                $mform->addElement('hidden', 'companylogo', $this->companyrecord->companylogo);
-                $mform->setType('companylogo', PARAM_CLEAN);
-                $mform->setType('id_companylogo', PARAM_CLEAN);
-                $mform->addElement('hidden', 'customcss');
-                $mform->setType('customcss', PARAM_RAW);
-                $mform->addElement('hidden', 'headingcolor');
-                $mform->setType('headingcolor', PARAM_CLEAN);
-                $mform->addElement('hidden', 'maincolor');
-                $mform->setType('maincolor', PARAM_CLEAN);
-                $mform->addElement('hidden', 'linkcolor');
-                $mform->setType('linkcolor', PARAM_CLEAN);
-            }
-
-            // Company custom menu items.
-            $mform->addElement('textarea', 'custommenuitems',
-                                get_string('custommenuitems', 'admin'),
-                                'wrap="virtual" rows="20" cols="75"');
-            $mform->setType('customcss', PARAM_RAW);
-            $mform->addElement('HTML', get_string('configcustommenuitems', 'admin'));
-        } else {
-                $mform->addElement('hidden', 'theme', $this->companyrecord->theme);
-                $mform->setType('theme', PARAM_TEXT);
-                $mform->addElement('hidden', 'companylogo', $this->companyrecord->companylogo);
-                $mform->setType('companylogo', PARAM_CLEAN);
-                $mform->addElement('hidden', 'customcss');
-                $mform->setType('customcss', PARAM_RAW);
-        }
-
-        // Only show the certificate section if you have capability.
-        if (iomad::has_capability('block/iomad_company_admin:company_edit_certificateinfo', $context)) {
-            $mform->addElement('header', 'certificatedesign', get_string('certificatedesign', 'block_iomad_company_admin'));
-
-            $mform->addElement('advcheckbox', 'uselogo', get_string('company_uselogo', 'block_iomad_company_admin'), null, null, array(0,1));
-            $mform->addElement('filemanager', 'companycertificateseal',
-                                get_string('companycertificateseal', 'block_iomad_company_admin'), null,
-                                array('subdirs' => 0,
-                                      'maxbytes' => 150 * 1024,
-                                      'maxfiles' => 1,
-                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-            $mform->disabledIf('companycertificateseal', 'uselogo');
-
-            $mform->addElement('advcheckbox', 'usesignature', get_string('company_usesignature', 'block_iomad_company_admin'), null, null, array(0,1));
-            $mform->addElement('filemanager', 'companycertificatesignature',
-                                get_string('companycertificatesignature', 'block_iomad_company_admin'), null,
-                                array('subdirs' => 0,
-                                      'maxbytes' => 150 * 1024,
-                                      'maxfiles' => 1,
-                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-            $mform->disabledIf('companycertificatesignature', 'usesignature');
-
-            $mform->addElement('advcheckbox', 'useborder', get_string('company_useborder', 'block_iomad_company_admin'), null, null, array(0,1));
-            $mform->addElement('filemanager', 'companycertificateborder',
-                                get_string('companycertificateborder', 'block_iomad_company_admin'), null,
-                                array('subdirs' => 0,
-                                      'maxbytes' => 150 * 1024,
-                                      'maxfiles' => 1,
-                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-            $mform->disabledIf('companycertificateborder', 'useborder');
-
-            $mform->addElement('advcheckbox', 'usewatermark', get_string('company_usewatermark', 'block_iomad_company_admin'), null, null, array(0,1));
-            $mform->addElement('filemanager', 'companycertificatewatermark',
-                                get_string('companycertificatewatermark', 'block_iomad_company_admin'), null,
-                                array('subdirs' => 0,
-                                      'maxbytes' => 150 * 1024,
-                                      'maxfiles' => 1,
-                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-            $mform->disabledIf('companycertificatewatermark', 'usewatermark');
-
-            $mform->addElement('advcheckbox', 'showgrade', get_string('company_showgrade', 'block_iomad_company_admin'), null, null, array(0,1));
-
-            $mform->addHelpButton('companycertificateseal', 'companycertificateseal', 'block_iomad_company_admin');
-            $mform->addHelpButton('companycertificatesignature', 'companycertificatesignature', 'block_iomad_company_admin');
-            $mform->addHelpButton('companycertificateborder', 'companycertificateborder', 'block_iomad_company_admin');
-            $mform->addHelpButton('companycertificatewatermark', 'companycertificatewatermark', 'block_iomad_company_admin');
-            $mform->addHelpButton('uselogo', 'company_uselogo', 'block_iomad_company_admin');
-            $mform->addHelpButton('usesignature', 'company_usesignature', 'block_iomad_company_admin');
-            $mform->addHelpButton('useborder', 'company_useborder', 'block_iomad_company_admin');
-            $mform->addHelpButton('usewatermark', 'company_usewatermark', 'block_iomad_company_admin');
-            $mform->addHelpButton('showgrade', 'company_showgrade', 'block_iomad_company_admin');
-            $mform->setDefault('uselogo', 1);
-            $mform->setDefault('usesignature', 1);
-            $mform->setDefault('useborder', 1);
-            $mform->setDefault('usewatermark', 1);
-            $mform->setDefault('showgrade', 1);
-
-        } else {
-            $mform->addElement('hidden', 'companycertificateseal', $this->companyrecord->companycertificateseal);
-            $mform->setType('companycertificateseal', PARAM_CLEAN);
-            $mform->addElement('hidden', 'companycertificatesignature', $this->companyrecord->companycertificatesignature);
-            $mform->setType('companycertificatesignature', PARAM_CLEAN);
-            $mform->addElement('hidden', 'companycertificateborder', $this->companyrecord->companycertificateborder);
-            $mform->setType('companycertificateborder', PARAM_CLEAN);
-            $mform->addElement('hidden', 'companycertificatewatermark', $this->companyrecord->companycertificatewatermark);
-            $mform->setType('companycertificatewatermark', PARAM_CLEAN);
-            $mform->addElement('hidden', 'uselogo', $this->companyrecord->uselogo);
-            $mform->setType('uselogo', PARAM_INT);
-            $mform->addElement('hidden', 'usesignature', $this->companyrecord->usesignature);
-            $mform->setType('usesignature', PARAM_INT);
-            $mform->addElement('hidden', 'useborder', $this->companyrecord->useborder);
-            $mform->setType('useborder', PARAM_INT);
-            $mform->addElement('hidden', 'usewatermark', $this->companyrecord->usewatermark);
-            $mform->setType('usewatermark', PARAM_INT);
-            $mform->addElement('hidden', 'showgrade', $this->companyrecord->showgrade);
-            $mform->setType('showgrade', PARAM_INT);
-        }
         $submitlabel = null; // Default.
+
         if ($this->isadding) {
             $submitlabel = get_string('saveasnewcompany', 'block_iomad_company_admin');
             $mform->addElement('hidden', 'createnew', 1);
@@ -594,6 +498,276 @@ class company_edit_form extends \company_moodleform {
         $mform->disable_form_change_checker();
 
         $this->add_action_buttons(true, $submitlabel);
+
+        $mform->addElement('html', '</div>
+        
+        </form>
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>');
+        /* === end user defaults === */
+
+    //     $mform->addElement('html', '
+    //     <div class="container-fluid">
+    //       <div class="row">
+    //         <div class="col-md-1">
+    //         </div>
+    //         <div class="col-md-11">
+    //           <div class="card card-warning">
+    //             <div class="card-header">
+    //               <h3 class="card-title">'.get_string('appearance', 'block_iomad_company_admin').'</h3>
+    //             </div>
+    //             <div class="card-body">
+    //               <form>
+    //                 <div class="row">
+    //                   <div class="col-sm-10">
+    //                     <div class="form-group">');
+
+    //     $companytheme = $this->companyrecord->theme;
+    //     $ischild = false;
+    //     try {
+    //         $theme = \theme_config::load($companytheme);
+    //         $iomadthemes = array('iomad', 'iomadboost', 'iomadbootstrap');
+    //         foreach ($theme->parents as $parentstheme) {
+    //             if (in_array($parentstheme, $iomadthemes)){
+    //                 $ischild = true;
+    //                 break;
+    //             }
+    //         }
+    //     } catch (Exception $e) {
+    //         // Bad theme
+    //     }
+    //     // Only show the Appearence section if the theme is iomad or you have abilities
+    //     // to change that.
+    //     if (iomad::has_capability('block/iomad_company_admin:company_edit_appearance', $context) ||
+    //          preg_match('/iomad/', $this->companyrecord->theme) || $ischild) {
+
+    //         $mform->addElement('header', 'appearance',
+    //                                 get_string('appearance', 'block_iomad_company_admin'));
+
+    //         // If has the edit all companies capability we want to add a theme selector.
+    //         if (iomad::has_capability('block/iomad_company_admin:company_add', $context)) {
+
+    //             // Get the list of themes.
+    //             $themes = get_plugin_list('theme');
+    //             $themeselectarray = array();
+    //             foreach ($themes as $themename => $themedir) {
+
+    //                 // Load the theme config.
+    //                 try {
+    //                     $theme = \theme_config::load($themename);
+    //                 } catch (Exception $e) {
+    //                     // Bad theme, just skip it for now.
+    //                     continue;
+    //                 }
+    //                 if ($themename !== $theme->name) {
+    //                     // Obsoleted or broken theme, just skip for now.
+    //                     continue;
+    //                 }
+    //                 if (!$CFG->themedesignermode && $theme->hidefromselector) {
+    //                     // The theme doesn't want to be shown in the theme selector and as theme
+    //                     // designer mode is switched off we will respect that decision.
+    //                     continue;
+    //                 }
+
+    //                 // Build the theme selection list.
+    //                 $themeselectarray[$themename] = get_string('pluginname', 'theme_'.$themename);
+    //             }
+    //             $mform->addElement('select', 'theme',
+    //                                 get_string('selectatheme', 'block_iomad_company_admin'),
+    //                                 $themeselectarray);
+    //             $mform->getElement('theme')->setSelected($companytheme);
+    //         } else {
+    //             $mform->addElement('hidden', 'theme', $this->companyrecord->theme);
+    //             $mform->setType('theme', PARAM_TEXT);
+    //         }
+
+    //         // If theme is already set to a real theme, dont show this.
+    //         if ( preg_match('/iomad/', $this->companyrecord->theme) || $ischild) {
+    //             $mform->addElement('HTML', get_string('theoptionsbelow',
+    //                                                   'block_iomad_company_admin'));
+    //             $mform->addElement('filemanager', 'companylogo',
+    //                                 get_string('companylogo', 'block_iomad_company_admin'), null,
+    //                                 ['maxfiles' => 1,
+    //                                  'accepted_types' => ['.jpg', '.png']]);
+
+    //             $mform->addElement('filemanager', 'companylogocompact',
+    //                                 get_string('companylogocompact', 'block_iomad_company_admin'), null,
+    //                                 ['subdirs' => 0,
+    //                                  'maxbytes' => 150 * 1024,
+    //                                  'maxfiles' => 1,
+    //                                  'accepted_types' => ['.jpg', '.png']]);
+
+    //             $mform->addElement('filemanager', 'companyfavicon',
+    //                                 get_string('companyfavicon', 'block_iomad_company_admin'), null,
+    //                                 ['maxfiles' => 1,
+    //                                  'accepted_types' => ['image']]);
+
+    //             $mform->addElement('textarea', 'customcss',
+    //                                 get_string('customcss', 'block_iomad_company_admin'),
+    //                                 'wrap="virtual" rows="20" cols="75"');
+    //             $mform->setType('customcss', PARAM_RAW);
+    //             $mform->addElement('iomad_colourpicker', 'headingcolor', get_string('headingcolor', 'block_iomad_company_admin'), 'size="20"');
+    //             $mform->setType('headingcolor', PARAM_CLEAN);
+    //             $mform->addElement('iomad_colourpicker', 'maincolor', get_string('maincolor', 'block_iomad_company_admin'), 'size="20"');
+    //             $mform->setType('maincolor', PARAM_CLEAN);
+    //             $mform->addElement('iomad_colourpicker', 'linkcolor', get_string('linkcolor', 'block_iomad_company_admin'), 'size="20"');
+    //             $mform->setType('linkcolor', PARAM_CLEAN);
+    //         } else {
+    //             $mform->addElement('hidden', 'id_companylogo', $this->companyrecord->companylogo);
+    //             $mform->addElement('hidden', 'companylogo', $this->companyrecord->companylogo);
+    //             $mform->setType('companylogo', PARAM_CLEAN);
+    //             $mform->setType('id_companylogo', PARAM_CLEAN);
+    //             $mform->addElement('hidden', 'customcss');
+    //             $mform->setType('customcss', PARAM_RAW);
+    //             $mform->addElement('hidden', 'headingcolor');
+    //             $mform->setType('headingcolor', PARAM_CLEAN);
+    //             $mform->addElement('hidden', 'maincolor');
+    //             $mform->setType('maincolor', PARAM_CLEAN);
+    //             $mform->addElement('hidden', 'linkcolor');
+    //             $mform->setType('linkcolor', PARAM_CLEAN);
+    //         }
+
+    //         // Company custom menu items.
+    //         $mform->addElement('textarea', 'custommenuitems',
+    //                             get_string('custommenuitems', 'admin'),
+    //                             'wrap="virtual" rows="20" cols="75"');
+    //         $mform->setType('customcss', PARAM_RAW);
+    //         $mform->addElement('HTML', get_string('configcustommenuitems', 'admin'));
+    //     } else {
+    //             $mform->addElement('hidden', 'theme', $this->companyrecord->theme);
+    //             $mform->setType('theme', PARAM_TEXT);
+    //             $mform->addElement('hidden', 'companylogo', $this->companyrecord->companylogo);
+    //             $mform->setType('companylogo', PARAM_CLEAN);
+    //             $mform->addElement('hidden', 'customcss');
+    //             $mform->setType('customcss', PARAM_RAW);
+    //     }
+
+    //     $mform->addElement('html', '</div>
+    //     </form>
+    //   </div>
+    // </div>
+    // </div>
+    // </div>
+    // </div>');
+
+    // $mform->addElement('html', '
+    //     <div class="container-fluid">
+    //       <div class="row">
+    //         <div class="col-md-1">
+    //         </div>
+    //         <div class="col-md-11">
+    //           <div class="card card-warning">
+    //             <div class="card-header">
+    //               <h3 class="card-title">'.get_string('appearance', 'block_iomad_company_admin').'</h3>
+    //             </div>
+    //             <div class="card-body">
+    //               <form>
+    //                 <div class="row">
+    //                   <div class="col-sm-10">
+    //                     <div class="form-group">');
+    //     // Only show the certificate section if you have capability.
+    //     if (iomad::has_capability('block/iomad_company_admin:company_edit_certificateinfo', $context)) {
+    //         $mform->addElement('header', 'certificatedesign', get_string('certificatedesign', 'block_iomad_company_admin'));
+
+    //         $mform->addElement('advcheckbox', 'uselogo', get_string('company_uselogo', 'block_iomad_company_admin'), null, null, array(0,1));
+    //         $mform->addElement('filemanager', 'companycertificateseal',
+    //                             get_string('companycertificateseal', 'block_iomad_company_admin'), null,
+    //                             array('subdirs' => 0,
+    //                                   'maxbytes' => 150 * 1024,
+    //                                   'maxfiles' => 1,
+    //                                   'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+    //         $mform->disabledIf('companycertificateseal', 'uselogo');
+
+    //         $mform->addElement('advcheckbox', 'usesignature', get_string('company_usesignature', 'block_iomad_company_admin'), null, null, array(0,1));
+    //         $mform->addElement('filemanager', 'companycertificatesignature',
+    //                             get_string('companycertificatesignature', 'block_iomad_company_admin'), null,
+    //                             array('subdirs' => 0,
+    //                                   'maxbytes' => 150 * 1024,
+    //                                   'maxfiles' => 1,
+    //                                   'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+    //         $mform->disabledIf('companycertificatesignature', 'usesignature');
+
+    //         $mform->addElement('advcheckbox', 'useborder', get_string('company_useborder', 'block_iomad_company_admin'), null, null, array(0,1));
+    //         $mform->addElement('filemanager', 'companycertificateborder',
+    //                             get_string('companycertificateborder', 'block_iomad_company_admin'), null,
+    //                             array('subdirs' => 0,
+    //                                   'maxbytes' => 150 * 1024,
+    //                                   'maxfiles' => 1,
+    //                                   'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+    //         $mform->disabledIf('companycertificateborder', 'useborder');
+
+    //         $mform->addElement('advcheckbox', 'usewatermark', get_string('company_usewatermark', 'block_iomad_company_admin'), null, null, array(0,1));
+    //         $mform->addElement('filemanager', 'companycertificatewatermark',
+    //                             get_string('companycertificatewatermark', 'block_iomad_company_admin'), null,
+    //                             array('subdirs' => 0,
+    //                                   'maxbytes' => 150 * 1024,
+    //                                   'maxfiles' => 1,
+    //                                   'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+    //         $mform->disabledIf('companycertificatewatermark', 'usewatermark');
+
+    //         $mform->addElement('advcheckbox', 'showgrade', get_string('company_showgrade', 'block_iomad_company_admin'), null, null, array(0,1));
+
+    //         $mform->addHelpButton('companycertificateseal', 'companycertificateseal', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('companycertificatesignature', 'companycertificatesignature', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('companycertificateborder', 'companycertificateborder', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('companycertificatewatermark', 'companycertificatewatermark', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('uselogo', 'company_uselogo', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('usesignature', 'company_usesignature', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('useborder', 'company_useborder', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('usewatermark', 'company_usewatermark', 'block_iomad_company_admin');
+    //         $mform->addHelpButton('showgrade', 'company_showgrade', 'block_iomad_company_admin');
+    //         $mform->setDefault('uselogo', 1);
+    //         $mform->setDefault('usesignature', 1);
+    //         $mform->setDefault('useborder', 1);
+    //         $mform->setDefault('usewatermark', 1);
+    //         $mform->setDefault('showgrade', 1);
+
+    //     } else {
+    //         $mform->addElement('hidden', 'companycertificateseal', $this->companyrecord->companycertificateseal);
+    //         $mform->setType('companycertificateseal', PARAM_CLEAN);
+    //         $mform->addElement('hidden', 'companycertificatesignature', $this->companyrecord->companycertificatesignature);
+    //         $mform->setType('companycertificatesignature', PARAM_CLEAN);
+    //         $mform->addElement('hidden', 'companycertificateborder', $this->companyrecord->companycertificateborder);
+    //         $mform->setType('companycertificateborder', PARAM_CLEAN);
+    //         $mform->addElement('hidden', 'companycertificatewatermark', $this->companyrecord->companycertificatewatermark);
+    //         $mform->setType('companycertificatewatermark', PARAM_CLEAN);
+    //         $mform->addElement('hidden', 'uselogo', $this->companyrecord->uselogo);
+    //         $mform->setType('uselogo', PARAM_INT);
+    //         $mform->addElement('hidden', 'usesignature', $this->companyrecord->usesignature);
+    //         $mform->setType('usesignature', PARAM_INT);
+    //         $mform->addElement('hidden', 'useborder', $this->companyrecord->useborder);
+    //         $mform->setType('useborder', PARAM_INT);
+    //         $mform->addElement('hidden', 'usewatermark', $this->companyrecord->usewatermark);
+    //         $mform->setType('usewatermark', PARAM_INT);
+    //         $mform->addElement('hidden', 'showgrade', $this->companyrecord->showgrade);
+    //         $mform->setType('showgrade', PARAM_INT);
+    //     }
+
+    //     $mform->addElement('html', '</div>
+    //     </form>
+    //   </div>
+    // </div>
+    // </div>
+    // </div>
+    // </div>');
+
+    
+        // $submitlabel = null; // Default.
+
+        // if ($this->isadding) {
+        //     $submitlabel = get_string('saveasnewcompany', 'block_iomad_company_admin');
+        //     $mform->addElement('hidden', 'createnew', 1);
+        //     $mform->setType('createnew', PARAM_INT);
+        // }
+
+        // // Disable the onchange popup.
+        // $mform->disable_form_change_checker();
+
+        // $this->add_action_buttons(true, $submitlabel);
+       
     }
 
     public function get_data() {

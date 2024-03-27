@@ -29,6 +29,7 @@ require_once(dirname(__FILE__) . '/../../config.php');
 require_once($CFG->libdir . '/formslib.php');
 require_once('lib.php');
 require_once(dirname(__FILE__) . '/../../course/lib.php');
+//require_once('boostraplib.php');
 
 $returnurl = optional_param('returnurl', '', PARAM_LOCALURL);
 $companyid = optional_param('companyid', 0, PARAM_INTEGER);
@@ -53,7 +54,7 @@ $PAGE->set_pagelayout('popup');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
-$PAGE->set_heading($linktext);
+//$PAGE->set_heading($linktext);
 
 // Set the companyid
 $companyid = iomad::get_my_companyid($context);
@@ -173,3 +174,26 @@ if ($mform->is_cancelled()) {
     echo $OUTPUT->footer();
 }
 
+?>
+<style>
+#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label         
+{
+    display: none !important;
+}
+
+#fitem_id_summary_editor{
+    margin-left: -228px !important;
+}
+#fitem_id_startdate{
+    margin-left: -228px !important;
+}
+#fitem_id_enddate{
+    margin-left: -228px !important;
+}
+#fitem_id_enddate{
+    margin-left: -228px !important;
+}
+#fitem_id_overviewfiles_filemanager{
+    margin-left: -228px !important;
+}
+</style>
