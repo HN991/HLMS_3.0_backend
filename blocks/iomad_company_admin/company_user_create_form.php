@@ -29,7 +29,6 @@ require_once(dirname(__FILE__) . '/../../config.php');
 require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot . '/user/editlib.php');
 require_once('lib.php');
-require_once('boostraplib.php');
 
 $returnurl = optional_param('returnurl', '', PARAM_LOCALURL);
 $companyid = optional_param('companyid', company_user::companyid(), PARAM_INTEGER);

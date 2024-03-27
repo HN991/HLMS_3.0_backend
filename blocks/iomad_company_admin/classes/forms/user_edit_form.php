@@ -149,12 +149,9 @@ $mform->addElement('html', '<section class="content">
                        // $mform->addElement('static', 'blankline', '', '');
         $mform->addElement('html', '<div class="col-sm-6"><div class="form-group">'); 
         
-        $mform->addElement('html', '
-        <div class="info-box">
-          <span class="info-box-icon bg-info"><i class="fa fa-sign-in" aria-hidden="true"></i></span>
-
-          <div class="info-box-content">
-          ');  
+       
+       
+          $mform->addElement('html', '<div class="card-footer">');
     //if (!empty($CFG->iomad_allow_username)) {
                     $mform->addElement('text', 'username', get_string('username'), 'size="20"');
                     $mform->addHelpButton('username', 'username', 'auth');
@@ -169,7 +166,9 @@ $mform->addElement('html', '<section class="content">
                 $mform->addHelpButton('newpassword', 'newpassword');
                 $mform->setType('newpassword', PARAM_RAW);
 
-        $mform->addElement('html', '</div></div></div></div>');
+        $mform->addElement('html', '</div></div></div>');
+
+
         $mform->addElement('html', '<div class="col-sm-6"><div class="form-group">');    
         $output->display_tree_selector_form_department_select($this->company, $mform);
         $managerarray = array();

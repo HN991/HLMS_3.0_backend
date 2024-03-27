@@ -25,7 +25,6 @@ require_once(dirname(__FILE__) . '/../../config.php'); // Creates $PAGE.
 require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/user/filters/lib.php');
 require_once('lib.php');
-require_once('boostraplib.php');
 
 
 $delete = optional_param('delete', 0, PARAM_INT);
@@ -90,7 +89,7 @@ $linkurl = new moodle_url('/blocks/iomad_company_admin/editcompanies.php', $para
 // Print the page header.
 $PAGE->set_context($context);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 $output = $PAGE->get_renderer('block_iomad_company_admin');
 
