@@ -388,6 +388,7 @@ $string['iomad_company_courses_title'] = 'Manage LLL-Kurs settings';
 $string['iomad_company_frameworks_title'] = 'Manage LLL-competency framework settings';
 $string['iomad_company_templates_title'] = 'Manage LLL-competency vorlagen settings';
 $string['iomad_courses_title'] = 'Manage LLL-Kurs settings';
+$string['coursecategory'] = 'Create Category';
 $string['iomadreports'] = 'Organisation reports';
 $string['parentcompany'] = 'Dachorganisation';
 $string['parentcompany_help'] = 'Wählen Sie eine Dachorganisation als übergeordnete Organisation. Dadurch wird diese Organisation zur Tochterorganisation. Organisationsmanager der Dachorganisation haben Rechte für die Tochterorganisation.';
@@ -537,7 +538,6 @@ $string['licensehelp'] = 'On this screen you are able to change the Kurszuordnun
 $string['headingcolor'] = 'Heading Colour';
 $string['maincolor'] = 'Main Colour';
 $string['linkcolor'] = 'Link Colour';
-$string['coursecategory'] = 'Create Category';
 
 $string['ecommerce_help'] ='ecommerce help text  ';
 $string['ecommerce'] ='ecommerce';
