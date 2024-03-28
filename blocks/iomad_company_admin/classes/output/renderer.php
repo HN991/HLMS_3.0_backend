@@ -384,7 +384,7 @@ class renderer extends plugin_renderer_base {
       //  $mform->addElement('static', 'departmenttext', get_string('department', 'block_iomad_company_admin'));
         $mform->addElement('html', '<div class="display:none;">');
         $mform->addElement('select', 'deptid', get_string('department', 'block_iomad_company_admin'),
-                            $subhierarchieslist, array('class' => 'iomad_department_select', 'onchange' => 'this.form.submit()'));
+                            $subhierarchieslist, array('class' => 'iomad_department_select'));
         $mform->disabledIf('deptid', 'action', 'eq', 1);
         $mform->addElement('html', '</div>');
     }
