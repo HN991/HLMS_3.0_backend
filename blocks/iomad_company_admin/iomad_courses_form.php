@@ -267,9 +267,9 @@ $buttonStyles = 'background-color: #751d7a; color: white; border-radius: 2px; he
     $courseid = $_POST['courseid'];
 
     $pStyles = 'color: white; margin-bottom: 5px';
-    $courseview = "../course/view.php";
+    $courseview = "../iomad_company_admin/course_view.php";
     $courseViewUrl = new moodle_url($courseview, ['id' =>  22]);
-    $courseedit = "../course/edit.php";
+    $courseedit = "../iomad_company_admin/course_edit.php";
     $courseEditUrl = new moodle_url($courseedit, ['id' =>  22]);
     $imageUrl = \cache::make('core', 'course_image')->get(24);
   
