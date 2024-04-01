@@ -412,7 +412,7 @@ class company_edit_form extends \company_moodleform {
 
 
         /* === end user defaults === */
-        if ($isadmin) {
+        if(!is_siteadmin()){
         $companytheme = $this->companyrecord->theme;
         $ischild = false;
         try {

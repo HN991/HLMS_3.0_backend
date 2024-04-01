@@ -185,12 +185,12 @@ $mform->addElement('html', '<section class="content">
             $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
             $managerarray['2'] = get_string('departmentmanager', 'block_iomad_company_admin');
         }
-        if (iomad::has_capability('block/iomad_company_admin:assign_company_manager', $systemcontext)) {
-            if (empty($managearray)) {
-                $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
-            }
-            $managerarray['1'] = get_string('companymanager', 'block_iomad_company_admin');
-        }
+        // if (iomad::has_capability('block/iomad_company_admin:assign_company_manager', $systemcontext)) {
+        //     if (empty($managearray)) {
+        //         $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
+        //     }
+        //     $managerarray['1'] = get_string('companymanager', 'block_iomad_company_admin');
+        // }
         if (iomad::has_capability('block/iomad_company_admin:assign_company_reporter', $systemcontext)) {
             if (empty($managearray)) {
                 $managerarray['0'] = get_string('user', 'block_iomad_company_admin');

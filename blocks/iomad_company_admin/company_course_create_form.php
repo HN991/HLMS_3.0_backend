@@ -77,7 +77,6 @@ if ($mform->is_cancelled()) {
     redirect($dashboardurl);
 
 } else if ($data = $mform->get_data()) {
-
     $data->userid = $USER->id;
 
     // Merge data with course defaults.
@@ -176,7 +175,7 @@ if ($mform->is_cancelled()) {
 
 ?>
 <style>
-#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label         
+#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label,#id_fullname_label,#id_shortname_label,#id_selfenrol_label     
 {
     display: none !important;
 }
@@ -194,6 +193,15 @@ if ($mform->is_cancelled()) {
     margin-left: -228px !important;
 }
 #fitem_id_overviewfiles_filemanager{
+    margin-left: -228px !important;
+}
+#fitem_id_fullname{
+    margin-left: -228px !important;
+}
+#fitem_id_shortname{
+    margin-left: -228px !important;
+}
+#fitem_id_selfenrol{
     margin-left: -228px !important;
 }
 </style>
