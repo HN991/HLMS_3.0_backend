@@ -67,7 +67,7 @@ if (empty($SESSION->currenteditingcompany)) {
 // Page setup stuff.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url(new moodle_url('/blocks/iomad_company_admin/index.php'));
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title(get_string('dashboard', 'block_iomad_company_admin'));
 $PAGE->requires->js_call_amd('block_iomad_company_admin/admin', 'init');
 // Renderer

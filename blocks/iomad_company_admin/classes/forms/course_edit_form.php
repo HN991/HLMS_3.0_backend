@@ -57,7 +57,9 @@ class course_edit_form extends moodleform {
         $mform =& $this->_form;
            $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
        $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
-       $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+   $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+    
+        $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
        $mform->addElement('html', '<style>.btn-primary {
         color: #fff;
         background-color: #7F2877 !important;
@@ -77,8 +79,11 @@ class course_edit_form extends moodleform {
 
                   $mform->addElement('html',  '<div class="row"><div class="col-sm-6"><div class="form-group">');
 
-                                $mform->addElement('html', '<label>'.get_string('fullnamecourse').'</label>');
-                                $mform->addElement('html', '<input type="text" name ="fullname" class="form-control" required placeholder="fullname">');
+                  $mform->addElement('html','<label>'. get_string('fullnamecourse').'&nbsp;<span style="color: red;">*</span>
+                  </label>');
+
+                                $mform->addElement('text', 'fullname', get_string('fullnamecourse'),
+                                'maxlength="100" size="50"');
                                 $mform->addHelpButton('fullname', 'fullnamecourse');
                                 $mform->addRule('fullname', get_string('missingfullname'), 'required', null, 'client');
                                 $mform->setType('fullname', PARAM_MULTILANG);
@@ -86,9 +91,10 @@ class course_edit_form extends moodleform {
                         $mform->addElement('html', '</div>');
                         $mform->addElement('html', '<div class="form-group">');
 
+                        $mform->addElement('html','<label>'. get_string('shortnamecourse').'&nbsp;<span style="color: red;">*</span></label>');
 
-                                $mform->addElement('html', '<label>'.get_string('shortnamecourse').'</label>');
-                                $mform->addElement('html', '<input type="text" name ="shortname" class="form-control" required placeholder="shortname">');                
+                                $mform->addElement('text', 'shortname', get_string('shortnamecourse'),
+                                'maxlength="100" size="50"');
                                 $mform->addHelpButton('shortname', 'shortnamecourse');
                                 $mform->addRule('shortname', get_string('missingshortname'), 'required', null, 'client');
                                 $mform->setType('shortname', PARAM_MULTILANG);
@@ -106,16 +112,20 @@ class course_edit_form extends moodleform {
                                 if (iomad::has_capability('block/iomad_company_admin:edit_licenses', context_system::instance())) {
                                     $selectarray[2] = get_string('licensedcourse', 'block_iomad_company_admin');
                                 }
-                                // $select = &$mform->addElement('select', 'selfenrol',
-                                //                     get_string('enrolcoursetype', 'block_iomad_company_admin'),
-                                //                     $selectarray);
 
                                 $mform->addElement('html','<label>'. get_string('enrolcoursetype', 'block_iomad_company_admin').'</label>');
-                                $mform->addElement('html','<select class="form-control" name="selfenrol" id="id_selfenrol">');
-                                    foreach ($selectarray as $key => $value){
-                                        $mform->addElement('html','<option value="'.$key.'">'.$value.'</option>');
-                                    }
-                                $mform->addElement('html','</select>');
+
+
+                                $select = &$mform->addElement('select', 'selfenrol',
+                                                    get_string('enrolcoursetype', 'block_iomad_company_admin'),
+                                                    $selectarray);
+
+                                // $mform->addElement('html','<label>'. get_string('enrolcoursetype', 'block_iomad_company_admin').'</label>');
+                                // $mform->addElement('html','<select class="form-control" name="selfenrol" id="id_selfenrol">');
+                                //     foreach ($selectarray as $key => $value){
+                                //         $mform->addElement('html','<option value="'.$key.'">'.$value.'</option>');
+                                //     }
+                                // $mform->addElement('html','</select>');
                         
                                 $mform->addHelpButton('selfenrol', 'enrolcourse', 'block_iomad_company_admin');
                                 // $select->setSelected('no');

@@ -46,11 +46,11 @@ $linktext = get_string('createcourse_title', 'block_iomad_company_admin');
 
 // Set the url.
 $linkurl = new moodle_url('/blocks/iomad_company_admin/company_course_create_form.php');
-
 // Print the page header.
 $PAGE->set_context($context);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('popup');
+//$PAGE->set_pagelayout('popup');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
@@ -77,7 +77,6 @@ if ($mform->is_cancelled()) {
     redirect($dashboardurl);
 
 } else if ($data = $mform->get_data()) {
-
     $data->userid = $USER->id;
 
     // Merge data with course defaults.
@@ -176,7 +175,7 @@ if ($mform->is_cancelled()) {
 
 ?>
 <style>
-#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label         
+#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label,#id_fullname_label,#id_shortname_label,#id_selfenrol_label     
 {
     display: none !important;
 }
@@ -194,6 +193,15 @@ if ($mform->is_cancelled()) {
     margin-left: -228px !important;
 }
 #fitem_id_overviewfiles_filemanager{
+    margin-left: -228px !important;
+}
+#fitem_id_fullname{
+    margin-left: -228px !important;
+}
+#fitem_id_shortname{
+    margin-left: -228px !important;
+}
+#fitem_id_selfenrol{
     margin-left: -228px !important;
 }
 </style>
