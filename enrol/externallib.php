@@ -395,7 +395,7 @@ class core_enrol_external extends external_api {
             $sql1 = "SELECT FROM_UNIXTIME(ue.timeend) as deadline
             FROM {user_enrolments} ue
             LEFT JOIN {enrol} e ON ue.enrolid = e.id
-            WHERE ue.userid = '35' AND e.courseid = '24'
+            WHERE ue.userid = $userid AND e.courseid = $course->id
             ORDER BY ue.id ASC";
 
             $deadline = $DB->get_record_sql($sql1);
