@@ -168,10 +168,10 @@ class core_enrol_external extends external_api {
                 $enrolledparams['courseid'] = $courseid;
 
                 $sql = "SELECT u.*, COALESCE(ul.timeaccess, 0) AS lastcourseaccess
-                          FROM {user} u
-                     LEFT JOIN {user_lastaccess} ul ON (ul.userid = u.id AND ul.courseid = :courseid)
-                         WHERE u.id IN ($enrolledsql)
-                      ORDER BY u.id ASC";
+                        FROM {user} u
+                        LEFT JOIN {user_lastaccess} ul ON (ul.userid = u.id AND ul.courseid = :courseid)
+                        WHERE u.id IN ($enrolledsql)
+                        ORDER BY u.id ASC";
 
                 $enrolledusers = $DB->get_recordset_sql($sql, $enrolledparams, $limitfrom, $limitnumber);
                 $users = array();
@@ -391,6 +391,15 @@ class core_enrol_external extends external_api {
                 $hidden = boolval(get_user_preferences('block_myoverview_hidden_course_' . $course->id, 0));
             }
 
+
+            $sql1 = "SELECT FROM_UNIXTIME(ue.timeend) as deadline
+            FROM {user_enrolments} ue
+            LEFT JOIN {enrol} e ON ue.enrolid = e.id
+            WHERE ue.userid = '35' AND e.courseid = '24'
+            ORDER BY ue.id ASC";
+
+            $deadline = $DB->get_record_sql($sql1);
+
             // Retrieve course overview used files.
             $courselist = new core_course_list_element($course);
             $overviewfiles = array();
@@ -428,6 +437,7 @@ class core_enrol_external extends external_api {
                 'completed' => $completed,
                 'startdate' => $course->startdate,
                 'enddate' => $course->enddate,
+                'deadline' =>$deadline->deadline,
                 'marker' => $course->marker,
                 'lastaccess' => $lastaccess,
                 'isfavourite' => isset($favouritecourseids[$course->id]),
@@ -477,6 +487,7 @@ class core_enrol_external extends external_api {
                     'completed' => new external_value(PARAM_BOOL, 'Whether the course is completed.', VALUE_OPTIONAL),
                     'startdate' => new external_value(PARAM_INT, 'Timestamp when the course start', VALUE_OPTIONAL),
                     'enddate' => new external_value(PARAM_INT, 'Timestamp when the course end', VALUE_OPTIONAL),
+                    'deadline' => new external_value(PARAM_RAW, 'course deadline', VALUE_OPTIONAL),
                     'marker' => new external_value(PARAM_INT, 'Course section marker.', VALUE_OPTIONAL),
                     'lastaccess' => new external_value(PARAM_INT, 'Last access to the course (timestamp).', VALUE_OPTIONAL),
                     'isfavourite' => new external_value(PARAM_BOOL, 'If the user marked this course a favourite.', VALUE_OPTIONAL),
@@ -851,7 +862,7 @@ class core_enrol_external extends external_api {
         $ctxselect = ', ' . context_helper::get_preload_record_columns_sql('ctx');
         $ctxjoin = "LEFT JOIN {context} ctx ON (ctx.instanceid = u.id AND ctx.contextlevel = :contextlevel)";
         $enrolledparams['contextlevel'] = CONTEXT_USER;
-
+               
         $groupjoin = '';
         if (empty($groupid) && groups_get_course_groupmode($course) == SEPARATEGROUPS &&
                 !has_capability('moodle/site:accessallgroups', $coursecontext)) {
