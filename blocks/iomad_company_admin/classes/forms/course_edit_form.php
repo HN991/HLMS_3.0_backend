@@ -91,7 +91,7 @@ class course_edit_form extends moodleform {
                         $mform->addElement('html', '</div>');
                         $mform->addElement('html', '<div class="form-group">');
 
-                        $mform->addElement('html','<label>'. get_string('shortnamecourse').'</label>');
+                        $mform->addElement('html','<label>'. get_string('shortnamecourse').'&nbsp;<span style="color: red;">*</span></label>');
 
                                 $mform->addElement('text', 'shortname', get_string('shortnamecourse'),
                                 'maxlength="100" size="50"');

@@ -46,7 +46,6 @@ $linktext = get_string('createcourse_title', 'block_iomad_company_admin');
 
 // Set the url.
 $linkurl = new moodle_url('/blocks/iomad_company_admin/company_course_create_form.php');
-
 // Print the page header.
 $PAGE->set_context($context);
 $PAGE->set_url($linkurl);
