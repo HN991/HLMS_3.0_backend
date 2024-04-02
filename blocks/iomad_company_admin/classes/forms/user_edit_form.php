@@ -179,35 +179,24 @@ $mform->addElement('html', '<section class="content">
 
         $mform->addElement('html', '<div class="col-sm-6"><div class="form-group">');    
         $output->display_tree_selector_form_department_list($this->company, $mform);
+
         $managerarray = array();
         if (iomad::has_capability('block/iomad_company_admin:assign_department_manager', $systemcontext)) {
             $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
             $managerarray['2'] = get_string('departmentmanager', 'block_iomad_company_admin');
         }
-        if (iomad::has_capability('block/iomad_company_admin:assign_company_manager', $systemcontext)) {
-            if (empty($managearray)) {
-                $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
-            }
-            $managerarray['1'] = get_string('companymanager', 'block_iomad_company_admin');
-        }
+        // if (iomad::has_capability('block/iomad_company_admin:assign_company_manager', $systemcontext)) {
+        //     if (empty($managearray)) {
+        //         $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
+        //     }
+        //     $managerarray['1'] = get_string('companymanager', 'block_iomad_company_admin');
+        // }
         if (iomad::has_capability('block/iomad_company_admin:assign_company_reporter', $systemcontext)) {
             if (empty($managearray)) {
                 $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
             }
             $managerarray['4'] = get_string('companyreporter', 'block_iomad_company_admin');
         }
-        // if (!empty($managerarray)) {
-        //    // $mform->addElement('select', 'managertype', get_string('managertype', 'block_iomad_company_admin'), $managerarray, 0);
-        //     $mform->addElement('html','<label>'.get_string('managertype', 'block_iomad_company_admin').'</label>');
-        //     $mform->addElement('html','<select class="form-control" name="managertype" id="id_managertype">');
-        //         foreach ($managerarray as $key => $value){
-        //             $mform->addElement('html','<option value="'.$key.'">'.$value.'</option>');
-        //         }
-        //     $mform->addElement('html','</select>');
-        // } else {
-        //     $mform->addElement('hidden', 'managertype', 0);
-        // }
-
           if (!empty($managerarray)) {
             $mform->addElement('select', 'managertype', get_string('managertype', 'block_iomad_company_admin'), $managerarray, 0);
         } else {

@@ -680,7 +680,7 @@ $table = new \block_iomad_company_admin\tables\editusers_table('block_iomad_comp
 <link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/css/buttons.bootstrap4.min.css"; ?>">
  <link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-responsive/css/responsive.bootstrap4.min.css"; ?>">
 <link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css"; ?>">
-<link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/fontawesome-free/css/all.min.css"; ?>">
+<!-- <link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/fontawesome-free/css/all.min.css"; ?>"> -->
 
 
 <script src="<?php echo $CFG->wwwroot; ?>/lib/jquery/jquery-3.6.1.min.js"></script>
