@@ -26,6 +26,7 @@ require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/user/filters/lib.php');
 require_once($CFG->dirroot.'/blocks/iomad_company_admin/lib.php');
 
+
 $firstname       = optional_param('firstname', 0, PARAM_CLEAN);
 $lastname      = optional_param('lastname', '', PARAM_CLEAN);
 $showsuspended  = optional_param('showsuspended', 0, PARAM_INT);
@@ -135,11 +136,11 @@ $linkurl = new moodle_url('/local/report_completion_overview/index.php', $params
 // Print the page header.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
-$PAGE->set_heading($linktext);
+//$PAGE->set_heading($linktext);
 if (iomad::has_capability('local/report_completion:view', $systemcontext)) {
     if ($showtext) {
         $displaycaption = get_string('format_image', 'portfolio');
@@ -411,15 +412,6 @@ foreach ($userlist as $userid => $user) {
     $userlist[$userid]->coursedetails = $usercourses;
 }
 
-if (!$download) {
-    $pagingurl = new moodle_url($baseurl, $params);
-    echo $OUTPUT->initials_bar($ifirst, 'firstinitial', get_string('firstname'), 'firstinitial', $pagingurl);
-    echo $OUTPUT->initials_bar($ilast, 'lastinitial', get_string('lastname'), 'lastinitial', $pagingurl);
-    echo $OUTPUT->paging_bar($usercount, $page, $perpage, $pagingurl);
-    $downloadparams = $params;
-    $downloadparams['download'] = true;
-    echo $OUTPUT->download_dataformat_selector(get_string('downloadas', 'table'), $baseurl, 'downloadformat', $downloadparams);
-}
 
 $table = new html_table();
 $table->head = $headers;
@@ -518,9 +510,62 @@ foreach ($userlist as $user) {
         } 
     }
     $table->data[] = $row;
+    $data_table[] = $row;
 }
+
+$table_l = '<div class="card">
+              <div class="card-header" style ="background-color: #fbe8cd">
+                <h3 class="card-title" >Completion overview report</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>';
+
 if (!$download) {
-    echo html_writer::table($table);
+    //$pagingurl = new moodle_url($baseurl, $params);
+   // echo $OUTPUT->initials_bar($ifirst, 'firstinitial', get_string('firstname'), 'firstinitial', $pagingurl);
+   // echo $OUTPUT->initials_bar($ilast, 'lastinitial', get_string('lastname'), 'lastinitial', $pagingurl);
+   // echo $OUTPUT->paging_bar($usercount, $page, $perpage, $pagingurl);
+    $downloadparams = $params;
+    $downloadparams['download'] = true;
+    $table_l .=$OUTPUT->download_dataformat_selector(get_string('downloadas', 'table'), $baseurl, 'downloadformat', $downloadparams);
+}
+$table_l .='<br>';
+     foreach ($headers as $val) {  
+        $table_l .= '<th>'.$val.'</th>';
+                    }    
+                    $table_l .='</tr>
+                  </thead>
+                  <tbody>';
+                 foreach ($data_table as $key => $data) { 
+                    $table_l .='<tr>';
+                   
+                  for($i=0; $i < count($data); $i++) { 
+                    $table_l .= '<td>'.$data[$i].'</td>';
+                  } 
+                  $table_l .= '</tr>';
+                   } 
+                   $table_l .= '</tbody>
+                  <tfoot>
+                  <tr>';
+                   foreach ($headers as $val) {  
+                    $table_l .='<th>'.$val.'</th>';
+                    }   
+                   $table_l .= '</tr>
+                  </tfoot>
+                </table>
+                </div>
+             
+            </div>
+           
+          </div>
+         
+        </div>';
+if (!$download) {
+    echo $table_l;
+    //echo html_writer::table($table);
     echo $output->footer();
 } else {
     // Get the download helper.

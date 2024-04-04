@@ -69,7 +69,7 @@ $linkurl = new moodle_url('/blocks/iomad_company_admin/company_course_users_form
 $PAGE->set_context($context);
 $PAGE->set_url($linkurl);
 $PAGE->set_pagelayout('custom');
-$PAGE->set_title($linktext);
+//$PAGE->set_title($linktext);
 // Set the page heading.
 //$PAGE->set_heading($linktext);
 
