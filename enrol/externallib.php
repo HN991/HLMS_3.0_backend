@@ -487,7 +487,7 @@ class core_enrol_external extends external_api {
                     'completed' => new external_value(PARAM_BOOL, 'Whether the course is completed.', VALUE_OPTIONAL),
                     'startdate' => new external_value(PARAM_INT, 'Timestamp when the course start', VALUE_OPTIONAL),
                     'enddate' => new external_value(PARAM_INT, 'Timestamp when the course end', VALUE_OPTIONAL),
-                    'deadline' => new external_value(PARAM_RAW, 'course deadline', VALUE_OPTIONAL),
+                    'deadline' => new external_value(PARAM_INT, 'course deadline', VALUE_OPTIONAL),
                     'marker' => new external_value(PARAM_INT, 'Course section marker.', VALUE_OPTIONAL),
                     'lastaccess' => new external_value(PARAM_INT, 'Last access to the course (timestamp).', VALUE_OPTIONAL),
                     'isfavourite' => new external_value(PARAM_BOOL, 'If the user marked this course a favourite.', VALUE_OPTIONAL),
