@@ -175,7 +175,7 @@ $dashboardurl = new moodle_url('/my');
 $strcompletion = get_string('pluginname', 'local_report_completion');
 $PAGE->set_context($context);
 $PAGE->set_url($url, $params);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($strcompletion);
 $PAGE->requires->css("/local/report_completion/styles.css");
 $PAGE->requires->jquery();
@@ -190,10 +190,10 @@ $PAGE->requires->js_call_amd('block_iomad_company_admin/department_select', 'ini
 
 // Set the page heading.
 if (empty($courseid)) {
-    $PAGE->set_heading($strcompletion);
+  //  $PAGE->set_heading($strcompletion);
 } else {
     $course = $DB->get_record('course', ['id' => $courseid]);
-    $PAGE->set_heading(get_string('completion_course_title', 'local_report_completion', format_string($course->fullname)));
+   // $PAGE->set_heading(get_string('completion_course_title', 'local_report_completion', format_string($course->fullname)));
 }
 
 if (!empty($courseid)) {
@@ -513,6 +513,7 @@ if (!empty($departmentid) && !company::check_valid_department($companyid, $depar
     print_error('invaliddepartment', 'block_iomad_company_admin');
 }
 
+
 // Are we showing the overview table?
 if (empty($courseid)) {
     // Set up the course display table.
@@ -572,7 +573,6 @@ if (empty($courseid)) {
             $showsummarylink = new moodle_url($url, $showsummaryparams);
         $buttons = $buttons ."&nbsp" . $output->single_button($showsummarylink, $showsummarystring);
         }
-
         // Also for validonly courses user controls.
         $showchartsparams = $params;
         $showchartsparams['showcharts'] = !$showcharts;
@@ -602,19 +602,38 @@ if (empty($courseid)) {
 
         // Display the header.
         echo $output->header();
-
+        
         // Display the department selector.
         $selectorparams['showsummary'] = false;
         echo $output->display_tree_selector($company, $parentlevel, $selecturl, $selectparams, $departmentid);
         echo html_writer::start_tag('div', array('class' => 'reporttablecontrols', 'style' => 'padding-left: 15px'));
-        echo html_writer::start_tag('div', array('class' => 'reporttablecontrolscontrol'));
+        
+       echo '<br><div class="card card-primary collapsed-card">
+        <div class="card-header">
+          <h4 class="card-title">Search by</h4>
+        </div>
+       ';
+
+       echo '<div class="row">
+       <div class="col-sm-12">';
+        echo html_writer::start_tag('div', array('class' => 'reporttablecontrolscontrol', 'style' => 'padding-left: 18px'));
         $mform->display();
         echo html_writer::end_tag('div');
-        echo html_writer::start_tag('div', array('class' => 'reporttablecontrolscontrol', 'style' => 'padding-left: 30px'));
+
+
+        
+        echo html_writer::start_tag('div', array('class' => 'reporttablecontrolscontrol', 'style' => 'padding-left: 15px'));
         $datemform->display();
         echo html_writer::end_tag('div');
+
+        echo '</div>
+        </div>';
+
         echo html_writer::end_tag('div');
+
+
     }
+    
 
     // Deal with any course searches.
     $searchparams = array();
@@ -624,7 +643,7 @@ if (empty($courseid)) {
     } else {
         $coursesearchsql = " AND courseid IN (" . join(',', array_keys($company->get_menu_courses(true))) . ") ";
     }
-
+  
     // Set up the SQL for the table.
     $selectsql = "courseid as id, coursename, $departmentid AS departmentid, $showsuspended AS showsuspended, companyid";
     $fromsql = "{local_iomad_track}";
@@ -678,11 +697,34 @@ if (empty($courseid)) {
     $coursetable->no_sorting('licenseallocated');
     $coursetable->no_sorting('usersummary');
     $coursetable->sort_default_column = 'coursename';
+
+    echo '<style>.singlebutton
+    {
+        padding-bottom: inherit !important;
+    }
+    </style>';
+    echo '<br><section class="content">
+<div class="container-fluid">
+
+      <div class="card card-warning">
+        <div class="card-header" style ="background-color: #fbe8cd">
+          <h3 class="card-title">' . "$strcompletion".'
+          </h3>
+        </div>
+        ';
+
     $coursetable->out($CFG->iomad_max_list_users, true);
+
+    echo '
+     
+          </div>
+          </div>
+          </div>';
 
     if (!$coursetable->is_downloading()) {
         echo $output->footer();
     }
+    
 } else {
     // Do we have any additional reporting fields?
     $extrafields = array();
@@ -1014,7 +1056,25 @@ if (empty($courseid)) {
         echo html_writer::start_tag('div', array('class' => 'tablecontainer'));
     }
 
-    $table->out($CFG->iomad_max_list_courses, true);
+    echo '<br><section class="content">
+<div class="container-fluid">
+
+      <div class="card card-warning">
+        <div class="card-header" style ="background-color: #fbe8cd">
+          <h3 class="card-title">' . get_string('completion_course_title', 'local_report_completion', format_string($course->fullname)).'
+          </h3>
+        </div>
+        ';
+
+        $table->out($CFG->iomad_max_list_courses, true);
+
+    echo '
+     
+          </div>
+          </div>
+          </div>';
+
+
 
     if (!$table->is_downloading()) {
         if (!empty($USER->editing)) {

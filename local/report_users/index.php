@@ -90,7 +90,7 @@ $linkurl = new moodle_url('/local/report_users/index.php');
 // Print the page header.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Javascript for fancy select.
@@ -331,5 +331,105 @@ $table->define_baseurl($linkurl);
 $table->define_columns($columns);
 $table->define_headers($headers);
 $table->out($CFG->iomad_max_list_users, true);
+
+
+
+?>
+<style>
+.no-overflow {
+   display: none; 
+}
+</style>
+<link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/css/buttons.bootstrap4.min.css"; ?>">
+ <link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-responsive/css/responsive.bootstrap4.min.css"; ?>">
+<link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css"; ?>">
+<!-- <link rel="stylesheet" href="<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/fontawesome-free/css/all.min.css"; ?>"> -->
+
+
+<script src="<?php echo $CFG->wwwroot; ?>/lib/jquery/jquery-3.6.1.min.js"></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables/jquery.dataTables.min.js"; ?>'></script>
+ <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"; ?>'></script> 
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/js/dataTables.buttons.min.js"; ?>'></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/js/buttons.bootstrap4.min.js"; ?>'></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/jszip/jszip.min.js"; ?>'></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/pdfmake/pdfmake.min.js"; ?>'></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/js/buttons.html5.min.js"; ?>'></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/js/buttons.colVis.min.js"; ?>'></script>
+<script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/dist/js/adminlte.min.js"; ?>'></script> 
+<br>  
+<div class="card">
+              <div class="card-header" style ="background-color: #fbe8cd">
+                <h3 class="card-title" >Manage Users</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                  <tr>
+                  <?php  foreach ($headers as $val) {  ?>
+                    <th><?php echo $val;?></th>
+                    <?php } ?>
+                   
+                    
+                  
+                  </tr>
+                  </thead>
+                  <tbody>
+                  <?php  foreach ($table->rawdata as $data) {
+                    
+                   if($data->lastaccess != '0'){
+                    $lastaccess = date('Y-m-d H:i:s', $data->lastaccess);
+                   }else{
+                    $lastaccess = 0;
+                   }
+                    
+                    ?>
+                  <tr>
+                   
+                    <td><?php echo $data->firstname.' '.$data->lastname;?></td>
+                    <td><?php echo $table->col_department($data);?></td>
+                    <td><?php echo $data->email;?></td>
+                    <td><?php echo date('Y-m-d H:i:s', $data->timecreated);?></td>
+                    <td><?php echo $lastaccess;?></td>
+                   
+                       
+                  </tr>
+                  <?php } ?>
+                  </tbody>
+                  <tfoot>
+                  <tr>
+                  <?php  foreach ($headers as $val) {  ?>
+                    <th><?php echo $val;?></th>
+                    <?php } ?>
+                  </tr>
+                  </tfoot>
+                </table>
+                </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+
+        <script>
+  $(function () {
+    $("#example1").DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "print", "colvis"]
+    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
+    $('#example2').DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+    });
+  });
+</script>
+
+<?php
 
 echo $output->footer();
