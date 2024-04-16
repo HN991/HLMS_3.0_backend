@@ -698,6 +698,7 @@ if (empty($courseid)) {
     $coursetable->no_sorting('usersummary');
     $coursetable->sort_default_column = 'coursename';
 
+    if (!$coursetable->is_downloading()) {
     echo '<style>.singlebutton
     {
         padding-bottom: inherit !important;
@@ -712,14 +713,15 @@ if (empty($courseid)) {
           </h3>
         </div>
         ';
-
+    }
     $coursetable->out($CFG->iomad_max_list_users, true);
-
+    if (!$coursetable->is_downloading()) {
     echo '
      
           </div>
           </div>
           </div>';
+    }
 
     if (!$coursetable->is_downloading()) {
         echo $output->footer();
