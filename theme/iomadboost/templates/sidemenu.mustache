@@ -251,7 +251,7 @@
        
             <ul class="main_side">
                 <li class="active">
-                    <a href="../../my">Dashboard</a>
+                    <a href="{{dashboardLink}}">Dashboard</a>
                 </li>
                 {{#panes}}
                 <li>
@@ -266,7 +266,7 @@
                 </li>
                 {{/ panes}}
                 {{#siteadmin}}
-                    <li><a href="../admin/search.php">Site Administration</a></li>
+                    <li><a href="{{siteadminLink}}">Site Administration</a></li>
                 {{/siteadmin}}
             </ul>
         </nav>
