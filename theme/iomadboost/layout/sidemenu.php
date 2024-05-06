@@ -257,6 +257,8 @@ $templatecontext = [
     'addblockbutton' => $addblockbutton,
     'panes' => array_values($panes),
     'siteadmin' => is_siteadmin(),
+    'dashboardLink' =>  new moodle_url('/my'),
+    'siteadminLink' => new moodle_url('/admin/search.php'),
     
 ];
 echo $OUTPUT->render_from_template('theme_iomadboost/sidemenu', $templatecontext);
