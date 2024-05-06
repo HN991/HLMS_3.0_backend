@@ -263,12 +263,9 @@ $button1Styles = 'background-color: #ecf0f3;height: 53px;margin-bottom: 15px;bor
 $buttonStyles = 'background-color: #751d7a; color: white; border-radius: 2px; height: 42px;';
 //$imageUrl = 'https://www.shutterstock.com/image-vector/business-training-courses-concept-can-260nw-1438885217.jpg';
 
-  
-    $courseid = $_POST['courseid'];
 
     $pStyles = 'color: white; margin-bottom: 5px';
-    $courseview = "../iomad_company_admin/course_view.php";
-    $courseViewUrl = new moodle_url($courseview, ['id' =>  22]);
+ 
     $courseedit = "../iomad_company_admin/course_edit.php";
     $courseEditUrl = new moodle_url($courseedit, ['id' =>  22]);
     $imageUrl = \cache::make('core', 'course_image')->get(24);
@@ -295,7 +292,7 @@ $leftColumnContainer .= html_writer::end_tag('div');
 
 // Start the right column container
 $rightColumnContainer = html_writer::start_tag('div', ['class' => 'col-md-4 p-5']);
-$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-12', 'style' => 'background-color:#C6C6C6;height: 600px']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-12', 'style' => 'background-color:#C6C6C6;height: 102%']);
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-3']);
 $rightColumnContainer .= html_writer::tag('img', '', ['src' => $imageUrl, 'alt' => 'Course Image', 'class' => 'img-fluid mb-3','width' => '320',
 'height' => '165']);
@@ -304,10 +301,9 @@ $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::tag('h6', 'Please Select a Course',['class'=>'select-course','style' => 'text-align:center;color:white']);
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center']);
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-12 pl-6 course-details','style'=>'display: none']);
-$rightColumnContainer .= html_writer::tag('p', 'Title :'. $course->coursename,['style' => $pStyles]);
-$rightColumnContainer .= html_writer::tag('p', 'Description : Test',['style' => $pStyles]);
-$rightColumnContainer .= html_writer::tag('p', 'Access Method : Open Access',['style' => $pStyles]);
-$rightColumnContainer .= html_writer::tag('p', 'Course Creator : admin',['style' => $pStyles]);
+$rightColumnContainer .= html_writer::tag('p', 'Title :',['style' => $pStyles,'class'=> 'title']);
+$rightColumnContainer .= html_writer::tag('p', 'Description :',['style' => $pStyles,'class'=> 'description']);
+$rightColumnContainer .= html_writer::tag('p', 'Access Method :',['style' => $pStyles,'class'=> 'access']);
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::end_tag('div');
 
@@ -316,8 +312,8 @@ $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
 $rightColumnContainer .= html_writer::tag('button', 'Edit Course Settings', ['class' => 'btn btn-block course-setting','id'=>'openModalBtn','style' => $buttonStyles,'disabled' => 'disabled']);
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::start_tag('a', ['href' => $courseViewUrl]);
-$rightColumnContainer .= html_writer::tag('button', 'Edit Lessons', ['class' => 'btn btn-block course-setting','style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Edit Lessons', ['class' => 'btn btn-block course-setting','id'=>'edit_lesson','style' => $buttonStyles,'disabled' => 'disabled']);
 $rightColumnContainer .= html_writer::end_tag('a');
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::end_tag('div');
@@ -367,18 +363,6 @@ $rowContainer .= html_writer::end_tag('div');
 
 echo $rowContainer;
 
-$modalContent = '
-<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg" role="document">
-    <div class="modal-content">
-      <!-- Modal content will be loaded here -->
-    </div>
-  </div>
-</div>';
-
-// Output the modal content
-echo $modalContent;
-
 echo $OUTPUT->footer();
 ?>
 <script src="<?php echo $CFG->wwwroot; ?>/lib/jquery/jquery-3.6.1.min.js"></script>
@@ -392,38 +376,34 @@ $(document).ready(function() {
       $('.course-setting').removeAttr('disabled');
       $('.course-details').css('display', 'inline-block');
       $('.select-course').css('display', 'none');
-
+     
         $.ajax({
             type: "POST",
-            url: "<?php echo $_SERVER['PHP_SELF']; ?>", // Send the request to the same page
+            url: "js/iomad_course_form_ajax.php", 
             data: { courseid: courseid },
-            success: function(response) {   
-                console.log(courseid);
-                //alert(courseid); // Alert to verify the course ID is received
-                // You can perform any additional actions here after successfully sending the course ID to PHP
+            success: function(response) {
+               
+                if (response.success) {
+                    // Process successful response
+                    $('.title').text('Title : ' +response.fullname);
+                    $('.description').text('Description : ' +response.summary);
+                    $('.access').text('Access Method : ' +response.enrol);
+                    $('#edit_lesson').parent().attr('href', response.courseview);
+              
+                } else {
+                    // Process error response
+                    console.error("Error: " + response.message);
+                }
+            },
+            error: function(xhr, status, error) {
+                // Handle AJAX errors
+                console.error("AJAX Error: " + status + ", " + error);
             }
-        });
-   }); 
-
-  // Function to open the modal and load content
-  $("#openModalBtn").click(function() {
-
-    // Make an AJAX request to load the content of the separate page
-    $.ajax({
-      url: '<?php echo $courseEditUrl ?>', // Replace with the path to your separate page
-      type: 'GET',
-      success: function(response) {
-        // On success, set the loaded content inside the modal
-        alert("here")
-        $("#myModal .modal-content").html(response);
-        // Open the modal
-        $("#myModal").modal('show');
-      },
-      error: function(xhr, status, error) {
-        // Handle errors
-        console.error(xhr.responseText);
-      }
+        }); 
     });
-  });
+
+    $('#edit_lesson').click(function(event){
+
+    });
 });
 </script>
