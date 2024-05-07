@@ -222,13 +222,13 @@ $dashboardurl = new moodle_url('/my');
 $strcompletion = get_string('pluginname', 'local_report_user_logins');
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($strcompletion);
 $PAGE->requires->css("/local/report_user_logins/styles.css");
 $PAGE->requires->jquery();
 
 // Set the page heading.
-$PAGE->set_heading(get_string('pluginname', 'block_iomad_reports') . " - $strcompletion");
+//$PAGE->set_heading(get_string('pluginname', 'block_iomad_reports') . " - $strcompletion");
 
 // Get the renderer.
 $output = $PAGE->get_renderer('block_iomad_company_admin');
@@ -479,16 +479,26 @@ if (!$table->is_downloading()) {
         $mform->get_data();
 
         // Display the user filter form.
+
         $mform->display();
+        echo '<br><section class="content">
+        <div class="container-fluid">
+        
+              <div class="card card-warning">
+                <div class="card-header" style ="background-color: #fbe8cd">
+                  <h3 class="card-title">'.get_string('pluginname', 'block_iomad_reports') . " - $strcompletion".'
+                  </h3>
+                </div>
+                <div class="card-body">';
     }
 }
-
+     
 $table->set_sql($selectsql, $fromsql, $wheresql, $sqlparams);
 $table->set_count_sql($countsql, $sqlparams);
 $table->define_baseurl($url);
 $table->define_columns($columns);
 $table->define_headers($headers);
-$table->out($CFG->iomad_max_list_users, true);
+$table->out(10, true);
 
 if (!$table->is_downloading()) {
     echo $output->footer();

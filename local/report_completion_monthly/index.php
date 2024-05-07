@@ -135,11 +135,11 @@ $linkurl = new moodle_url('/local/report_completion_monthly/index.php');
 // Print the page header.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
-$PAGE->set_heading($linktext);
+//$PAGE->set_heading($linktext);
 if (iomad::has_capability('local/report_completion:view', $systemcontext)) {
     $buttoncaption = get_string('pluginname', 'local_report_completion');
     $buttonlink = new moodle_url($CFG->wwwroot . "/local/report_completion/index.php");
@@ -243,9 +243,19 @@ $mform->get_data();
 
 // Display the tree selector thing.
 echo $output->display_tree_selector($company, $parentlevel, $linkurl, $params, $departmentid);
-echo html_writer::start_tag('div', array('class' => 'iomadclear', 'style' => 'padding-top: 5px;'));
 
-echo html_writer::start_tag('div', array('class' => 'iomadclear controlitems'));
+
+echo html_writer::start_tag('div', array('class' => 'iomadclear controlitems', 'style' => 'padding-top: 5px;'));
+
+echo html_writer::start_tag('div', array('class' => 'iomadclear'));
+echo '<br><div class="card card-primary collapsed-card">
+<div class="card-header">
+  <h4 class="card-title">Filter by</h4>
+</div>
+';
+
+echo '<div class="row">
+<div class="col-sm-4" style ="padding-left: 40px;">';
 
 if (empty($courselist)) {
 echo html_writer::end_tag('div');
@@ -257,10 +267,19 @@ echo html_writer::end_tag('div');
 // Display the course selector.
 echo $courseselectoutput;
 
+echo'</div><div class="col-sm-8" style ="padding-left: 40px;">';
+
 // Display the user filter form.
 $mform->display();
+
+echo '
+</div></div></div>';
 echo html_writer::end_tag('div');
+
+
 echo html_writer::end_tag('div');
+
+
 
 if (empty($CFG->loginhttps)) {
     $securewwwroot = $CFG->wwwroot;
@@ -358,8 +377,17 @@ foreach ($seriesarray as $year => $values) {
         $series = new core\chart_series("$year (".array_sum($values) . ")", array_values($values));
         $chart->add_series($series);
 }
+echo '<br><div class="card card-primary collapsed-card">
+<div class="card-header">
+  <h4 class="card-title">Completion report by month
+  </h4>
+</div>
+';
 $chart->set_labels($monthstringarray);
 
 // Display the chart.
+
 echo $output->render($chart);
+echo '
+</div>';
 echo $output->footer();

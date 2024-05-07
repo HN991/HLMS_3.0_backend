@@ -1129,12 +1129,27 @@ class iomad_user_filter_form extends moodleform {
         $filtergroup = array();
 
 
+        $mform->addElement('html', '<style>.report_completion_overview_forms
+        {
+            display: unset !important;
+        }
+        </style>');
+ 
+        $mform->addElement('html', '<br>');
+        $mform->addElement('html', '<div class="card card-primary collapsed-card">
+        <div class="card-header">
+          <h4 class="card-title">Search by</h4>
 
-        
-        $mform->addElement('html', '<br>');
-        $mform->addElement('html', '<h4><b>Search by</b></h4>');
-        $mform->addElement('html', '<br>');
-         $mform->addElement('html', '<div class="row"><div class="col-sm-3">');
+          
+          <!-- /.card-tools -->
+        </div>
+        <!-- /.card-header -->
+        <div class="card-body">');
+         
+
+        // $mform->addElement('html', '<h4><b>Search by</b></h4>');
+        // $mform->addElement('html', '<br>');
+         $mform->addElement('html', '<div class="row"><div class="col-sm-4">');
     
 
         //$mform->addElement('header', 'usersearchfields', format_string(get_string('usersearchfields', 'local_iomad')));
@@ -1156,7 +1171,7 @@ class iomad_user_filter_form extends moodleform {
         $mform->addGroup($buttonarray, 'buttonar', '', ' ', false);
         $mform->closeHeaderBefore('buttonar');
 
-        $mform->addElement('html', '</div><div class="col-sm-3">');
+        $mform->addElement('html', '</div><div class="col-sm-4">');
 
         $mform->addElement('text', 'lastname', 'Last name', 'size="20"');
 
@@ -1172,11 +1187,11 @@ class iomad_user_filter_form extends moodleform {
         }
 
 
-        $mform->addElement('html', '</div><div class="col-sm-3">');
+        $mform->addElement('html', '</div><div class="col-sm-4">');
 
         $mform->addElement('text', 'email', 'Email address', 'size="20"');
 
-        $mform->addElement('html', '</div><div class="col-sm-3">');
+        $mform->addElement('html', '</div>');
 
         $mform->addElement('hidden', 'departmentid');
         $mform->addElement('hidden', 'completiontype');
@@ -1250,7 +1265,8 @@ class iomad_user_filter_form extends moodleform {
 
 
 
-        $mform->addElement('html', '</div></div>');
+        $mform->addElement('html', '</div>');
+        
 
         if (!$showhistoric) {
             $mform->addElement('hidden', 'showhistoric');
@@ -1288,6 +1304,12 @@ class iomad_user_filter_form extends moodleform {
                                         '2' => get_string('allocated', 'block_iomad_company_admin'));
             $mform->addElement('select', 'licenseusage', get_string('licenseuseage', 'block_iomad_company_admin'), $licenseusagearray);
         }
+
+        $mform->addElement('html', '</div>
+        <!-- /.card-body -->
+      </div>
+      <!-- /.card -->
+    </div>');
 
         
     }

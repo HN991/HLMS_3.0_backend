@@ -81,11 +81,11 @@ $linkurl = new moodle_url('/blocks/iomad_company_admin/uploaduser.php');
 
 // Print the page header.
 $PAGE->set_context($context);
-$PAGE->set_url($linkurl);
+//$PAGE->set_url($linkurl);
 $PAGE->set_pagelayout('custom');
-$PAGE->set_title($linktext);
+//$PAGE->set_title($linktext);
 // Set the page heading.
-$PAGE->set_heading($linktext);
+//$PAGE->set_heading($linktext);
 
 $PAGE->requires->jquery();
 
@@ -220,7 +220,7 @@ if (empty($iid)) {
         // Continue to form2.
 
     } else {
-        $PAGE->set_heading($linktext);
+       // $PAGE->set_heading($linktext);
         echo $output->header();
 
         $mform->display();

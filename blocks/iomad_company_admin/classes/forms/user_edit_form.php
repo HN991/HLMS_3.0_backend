@@ -105,32 +105,40 @@ $mform->addElement('html', '<section class="content">
                       <div class="col-sm-6">
                         <div class="form-group">');
                         foreach ($necessarynames as $necessaryname) {
-                            $mform->addElement('html', '<label>'.get_string($necessaryname).'</label>');
-                            $mform->addElement('html', '<input type="text" name ="'.$necessaryname.'" class="form-control" required placeholder="'.$necessaryname.'">');
-                            //$mform->addElement('text', $necessaryname, get_string($necessaryname));
-                            $mform->addRule($necessaryname, $strrequired, 'required', null, 'client');
-                            $mform->setType($necessaryname, PARAM_NOTAGS);
+                           // $mform->addElement('html', '<label>'.get_string($necessaryname).'</label>');
+                            //$mform->addElement('html', '<input type="text" name ="'.$necessaryname.'" class="form-control" required placeholder="'.$necessaryname.'">');
+                            $mform->addElement('text', $necessaryname, '<p>'.get_string($necessaryname).'&nbsp;*</p>',  'maxlength="100" size="30"');
+            $mform->addRule($necessaryname, $strrequired, 'required', null, 'client');
+            $mform->setType($necessaryname, PARAM_NOTAGS);
                 
                         }
-                         $mform->addElement('html', '</div></div>');
-
-                         $mform->addElement('html', '<div class="col-sm-6">
-                                                        <div class="form-group">');
+                        
                         if (!empty($CFG->emailchangeconfirmation) and !empty($user->preference_newemail)) {
                             $notice = get_string('auth_emailchangepending', 'auth_email', $user);
                             $notice .= '<br /><a href="edit.php?cancelemailchange=1&amp;id='.$user->id.'">'
                                     . get_string('auth_emailchangecancel', 'auth_email') . '</a>';
-
-                                   $mform->addElement('html', '<label>'.get_string('email').'</label>');
-                                   $mform->addElement('html', '<input type="email" name ="emailpending" class="form-control" required placeholder="Email">');
-                                  $mform->addElement('static', 'emailpending', get_string('email'), $notice);
+                            $mform->addElement('static', 'emailpending', '<p  style="color:red;">'.get_string('email').'&nbsp; *</p>', $notice);
                         } else {
-                            $mform->addElement('html', '<label>'.get_string('email').'</label>');
-                             $mform->addElement('html', '<input type="email" name ="email" class="form-control" required placeholder="Email">');
-                          //  $mform->addElement('text', 'email', get_string('email'));
+                            $mform->addElement('text', 'email', '<p>'.get_string('email').'&nbsp; *</p>', 'maxlength="100" size="30"');
                             $mform->addRule('email', $strrequired, 'required', null, 'client');
                             $mform->setType('email', PARAM_EMAIL);
                         }
+
+                        // if (!empty($CFG->emailchangeconfirmation) and !empty($user->preference_newemail)) {
+                        //     $notice = get_string('auth_emailchangepending', 'auth_email', $user);
+                        //     $notice .= '<br /><a href="edit.php?cancelemailchange=1&amp;id='.$user->id.'">'
+                        //             . get_string('auth_emailchangecancel', 'auth_email') . '</a>';
+
+                        //            $mform->addElement('html', '<label>'.get_string('email').'</label>');
+                        //            $mform->addElement('html', '<input type="email" name ="emailpending" class="form-control" required placeholder="Email">');
+                        //           $mform->addElement('static', 'emailpending', get_string('email'), $notice);
+                        // } else {
+                        //     $mform->addElement('html', '<label>'.get_string('email').'</label>');
+                        //      $mform->addElement('html', '<input type="email" name ="email" class="form-control" required placeholder="Email">');
+                        //     $mform->addElement('text', 'email', get_string('email'));
+                        //     $mform->addRule('email', $strrequired, 'required', null, 'client');
+                        //     $mform->setType('email', PARAM_EMAIL);
+                        // }
                         //if (!empty($CFG->iomad_allow_username)) {
                             // $mform->addElement('text', 'username', get_string('username'), 'size="20"');
 
@@ -145,9 +153,7 @@ $mform->addElement('html', '<section class="content">
                         //     } else {
                         //         $mform->setDefault('use_email_as_username', 0);
                         //     }
-                        $mform->addElement('html', '</div></div>');
-                       // $mform->addElement('static', 'blankline', '', '');
-        $mform->addElement('html', '<div class="col-sm-6"><div class="form-group">'); 
+                       
         
        
        
@@ -166,39 +172,37 @@ $mform->addElement('html', '<section class="content">
                 $mform->addHelpButton('newpassword', 'newpassword');
                 $mform->setType('newpassword', PARAM_RAW);
 
+                
+
         $mform->addElement('html', '</div></div></div>');
 
 
         $mform->addElement('html', '<div class="col-sm-6"><div class="form-group">');    
-        $output->display_tree_selector_form_department_select($this->company, $mform);
+        $output->display_tree_selector_form_department_list($this->company, $mform);
+
         $managerarray = array();
         if (iomad::has_capability('block/iomad_company_admin:assign_department_manager', $systemcontext)) {
             $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
             $managerarray['2'] = get_string('departmentmanager', 'block_iomad_company_admin');
         }
-        if (iomad::has_capability('block/iomad_company_admin:assign_company_manager', $systemcontext)) {
-            if (empty($managearray)) {
-                $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
-            }
-            $managerarray['1'] = get_string('companymanager', 'block_iomad_company_admin');
-        }
+        // if (iomad::has_capability('block/iomad_company_admin:assign_company_manager', $systemcontext)) {
+        //     if (empty($managearray)) {
+        //         $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
+        //     }
+        //     $managerarray['1'] = get_string('companymanager', 'block_iomad_company_admin');
+        // }
         if (iomad::has_capability('block/iomad_company_admin:assign_company_reporter', $systemcontext)) {
             if (empty($managearray)) {
                 $managerarray['0'] = get_string('user', 'block_iomad_company_admin');
             }
             $managerarray['4'] = get_string('companyreporter', 'block_iomad_company_admin');
         }
-        if (!empty($managerarray)) {
-           // $mform->addElement('select', 'managertype', get_string('managertype', 'block_iomad_company_admin'), $managerarray, 0);
-            $mform->addElement('html','<label>'.get_string('managertype', 'block_iomad_company_admin').'</label>');
-            $mform->addElement('html','<select class="form-control" name="managertype" id="id_managertype">');
-                foreach ($managerarray as $key => $value){
-                    $mform->addElement('html','<option value="'.$key.'">'.$value.'</option>');
-                }
-            $mform->addElement('html','</select>');
+          if (!empty($managerarray)) {
+            $mform->addElement('select', 'managertype', get_string('managertype', 'block_iomad_company_admin'), $managerarray, 0);
         } else {
             $mform->addElement('hidden', 'managertype', 0);
         }
+
         $mform->addElement('static', 'blankline', '', '');
         // Deal with the educator role.
         if (!$CFG->iomad_autoenrol_managers) {

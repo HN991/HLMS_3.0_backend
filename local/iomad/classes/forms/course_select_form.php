@@ -58,8 +58,8 @@ class course_select_form extends moodleform {
         $courses = $company->get_menu_courses(true, false, false, false, true);
         $autooptions = array('multiple' => true);
         $sarcharray = array();
-        $searcharray[] = $mform->createElement('autocomplete', 'courses', get_string('selectlicensecourse', 'block_iomad_company_admin'), $courses, $autooptions);
-        $searcharray[] = $mform->createElement('submit', 'searchbutton', get_string('coursenamesearch', 'block_iomad_company_admin'));
+       // $searcharray[] = $mform->createElement('autocomplete', 'courses', get_string('selectlicensecourse', 'block_iomad_company_admin'), $courses, $autooptions);
+       // $searcharray[] = $mform->createElement('submit', 'searchbutton', get_string('coursenamesearch', 'block_iomad_company_admin'));
         $mform->addGroup($searcharray, 'searcharray', '', ' ', false);
         $mform->setType('coursesearch', PARAM_CLEAN);
     }
