@@ -1549,6 +1549,213 @@ class course_table extends table_sql {
         }
     }
 
+    public function col_dashboard_usersummary($row) {
+        // var_dump($row->coursename);
+          global $output, $CFG, $USER, $DB, $params, $childcompanies;
+  
+          // Is this rolled up or not?
+          if (!$params['showsummary'] || empty($childcompanies)) {
+              // Get the company details.
+              $company = new company($row->companyid);
+              $parentcompanies = $company->get_parent_companies_recursive();
+  
+              // Deal with parent company managers
+              if (!empty($parentcompanies)) {
+                  $userfilter = " AND userid NOT IN (
+                                   SELECT userid FROM {company_users}
+                                   WHERE companyid IN (" . implode(',', array_keys($parentcompanies)) . "))";
+              } else {
+                  $userfilter = "";
+              }
+  
+              // Deal with department tree.
+              $alldepartments = company::get_all_subdepartments($row->departmentid);
+              $departmentsql = " AND cu.departmentid IN (" . join(",", array_keys($alldepartments)) . ") ";
+      
+              // Deal with suspended or not.
+              if (empty($row->showsuspended)) {
+                  $suspendedsql = " AND u.suspended = 0 AND u.deleted = 0";
+              } else {
+                  $suspendedsql = " AND u.deleted = 0";
+              }
+  
+              // Are we showing as a % of all users?
+              if ($params['showpercentage'] == 1) {
+                  $totalusers = $DB->count_records_sql("SELECT count(cu.id)
+                                                        FROM {company_users} cu
+                                                        JOIN {user} u ON (cu.userid = u.id AND cu.userid = u.id)
+                                                        WHERE cu.companyid = :companyid
+                                                        $departmentsql
+                                                        $userfilter
+                                                        $suspendedsql",
+                                                        array('companyid' => $company->id));
+              } else if ($params['showpercentage'] == 2) {
+                  $totalusers = $DB->count_records_sql("SELECT count(DISTINCT lit.userid)
+                                                        FROM {local_iomad_track} lit
+                                                        JOIN {company_users} cu ON (lit.userid = cu.userid AND lit.companyid = cu.companyid)
+                                                        JOIN {user} u ON (lit.userid = u.id AND cu.userid = u.id)
+                                                        WHERE lit.companyid = :companyid
+                                                        AND lit.courseid = :courseid
+                                                        $departmentsql
+                                                        $userfilter
+                                                        $suspendedsql",
+                                                        ['companyid' => $company->id,
+                                                         'courseid' => $row->id]);
+              }
+  
+              // Deal with any search dates.
+              $datesql = "";
+              $sqlparams = array('companyid' => $company->id, 'courseid' => $row->id);
+              if (!empty($params['from'])) {
+                  $datesql = " AND (lit.timeenrolled > :enrolledfrom OR lit.timecompleted > :completedfrom ) ";
+                  $sqlparams['enrolledfrom'] = $params['from'];
+                  $sqlparams['completedfrom'] = $params['from'];
+              }
+              if (!empty($params['to'])) {
+                  $datesql .= " AND (lit.timeenrolled < :enrolledto OR lit.timecompleted < :completedto) ";
+                  $sqlparams['enrolledto'] = $params['to'];
+                  $sqlparams['completedto'] = $params['to'];
+              }
+  
+              // Just valid courses?
+              if ($params['validonly']) {
+                  $validcompletedsql = " AND (lit.timeexpires > :runtime or (lit.timecompleted > 0 AND lit.timeexpires IS NULL))";
+                  $sqlparams['runtime'] = time();
+              } else {
+                  $validcompletedsql = "";
+              }
+  
+              // Count the completed users.
+              $completed = $DB->count_records_sql("SELECT COUNT(lit.id)
+                                                   FROM {local_iomad_track} lit
+                                                   JOIN {company_users} cu ON (lit.userid = cu.userid AND lit.companyid = cu.companyid)
+                                                   JOIN {user} u ON (lit.userid = u.id AND cu.userid = u.id)
+                                                   WHERE lit.companyid = :companyid
+                                                   AND lit.courseid = :courseid
+                                                   AND lit.timecompleted IS NOT NULL
+                                                   $datesql
+                                                   $suspendedsql
+                                                   $validcompletedsql
+                                                   $departmentsql",
+                                                   $sqlparams);
+  
+              // Count the enrolled users
+              $started = $DB->count_records_sql("SELECT COUNT(lit.id)
+                                                 FROM {local_iomad_track} lit
+                                                 JOIN {company_users} cu ON (lit.userid = cu.userid AND lit.companyid = cu.companyid)
+                                                 JOIN {user} u ON (lit.userid = u.id AND cu.userid = u.id)
+                                                 WHERE lit.companyid = :companyid
+                                                 AND lit.courseid = :courseid
+                                                 AND lit.timeenrolled IS NOT NULL
+                                                 AND lit.timecompleted IS NULL
+                                                 $datesql
+                                                 $suspendedsql
+                                                 $departmentsql",
+                                                 $sqlparams);
+  
+              // Count the non started users.
+              $notstarted = $DB->count_records_sql("SELECT count(lit.id) FROM {local_iomad_track} lit
+                                                    JOIN {company_users} cu ON (lit.userid = cu.userid AND lit.companyid = cu.companyid)
+                                                    JOIN {user} u ON (lit.userid = u.id AND cu.userid = u.id)
+                                                    WHERE lit.courseid = :courseid
+                                                    AND lit.companyid = :companyid
+                                                    AND lit.timeenrolled IS NULL
+                                                    $datesql
+                                                    $suspendedsql
+                                                    $departmentsql",
+                                                    $sqlparams);
+          } else {
+              // Deal with suspended or not.
+              if (empty($row->showsuspended)) {
+                  $suspendedsql = " AND u.suspended = 0 AND u.deleted = 0";
+              } else {
+                  $suspendedsql = " AND u.deleted = 0";
+              }
+  
+              $cucompanysql = " cu.companyid IN (" . implode(',', array_keys($childcompanies)) .")";
+              $litcompanysql = " lit.companyid IN (" . implode(',', array_keys($childcompanies)) .")";
+  
+              // Are we showing as a % of all users?
+              if ($params['showpercentage'] == 1) {
+                  $totalusers = $DB->count_records_sql("SELECT count(cu.id)
+                                                        FROM {company_users} cu
+                                                        JOIN {user} u ON (cu.userid = u.id)
+                                                        WHERE $cucompanysql
+                                                        $userfilter
+                                                        $suspendedsql");
+              } else if ($params['showpercentage'] == 2) {
+                  $totalusers = $DB->count_records_sql("SELECT count(DISTINCT lit.userid)
+                                                        FROM {local_iomad_track} lit
+                                                        JOIN {user} u ON (lit.userid = u.id)
+                                                        WHERE lit.courseid = :courseid
+                                                        AND $litcompanysql
+                                                        $userfilter
+                                                        $suspendedsql",
+                                                        ['courseid' => $row->id]);
+              }
+  
+              // Deal with any search dates.
+              $datesql = "";
+              $sqlparams = array('courseid' => $row->id);
+              if (!empty($params['from'])) {
+                  $datesql = " AND (lit.timeenrolled > :enrolledfrom OR lit.timecompleted > :completedfrom ) ";
+                  $sqlparams['enrolledfrom'] = $params['from'];
+                  $sqlparams['completedfrom'] = $params['from'];
+              }
+              if (!empty($params['to'])) {
+                  $datesql .= " AND (lit.timeenrolled < :enrolledto OR lit.timecompleted < :completedto) ";
+                  $sqlparams['enrolledto'] = $params['to'];
+                  $sqlparams['completedto'] = $params['to'];
+              }
+  
+              // Just valid courses?
+              if ($params['validonly']) {
+                  $validcompletedsql = " AND (lit.timeexpires > :runtime or (lit.timecompleted > 0 AND lit.timeexpires IS NULL))";
+                  $sqlparams['runtime'] = time();
+              } else {
+                  $validcompletedsql = "";
+              }
+  
+              // Count the completed users.
+              $completed = $DB->count_records_sql("SELECT COUNT(lit.id)
+                                                   FROM {local_iomad_track} lit
+                                                   JOIN {user} u ON (lit.userid = u.id)
+                                                   WHERE lit.courseid = :courseid
+                                                   AND  $litcompanysql
+                                                   AND lit.timecompleted IS NOT NULL
+                                                   $datesql
+                                                   $suspendedsql
+                                                   $validcompletedsql",
+                                                   $sqlparams);
+  
+              // Count the enrolled users
+              $started = $DB->count_records_sql("SELECT COUNT(lit.id)
+                                                 FROM {local_iomad_track} lit
+                                                 JOIN {user} u ON (lit.userid = u.id)
+                                                 WHERE lit.courseid = :courseid
+                                                 AND $litcompanysql
+                                                 AND lit.timeenrolled IS NOT NULL
+                                                 AND lit.timecompleted IS NULL
+                                                 $datesql
+                                                 $suspendedsql
+                                                 $validcompletedsql",
+                                                 $sqlparams);
+  
+              // Count the non started users.
+              $notstarted = $DB->count_records_sql("SELECT count(lit.id) FROM {local_iomad_track} lit
+                                                    JOIN {company_users} cu ON (lit.userid = cu.userid AND lit.companyid = cu.companyid)
+                                                    JOIN {user} u ON (lit.userid = u.id AND cu.userid = u.id)
+                                                    WHERE lit.courseid = :courseid
+                                                    AND $litcompanysql
+                                                    AND lit.timeenrolled IS NULL
+                                                    $datesql
+                                                    $suspendedsql",
+                                                    $sqlparams);
+          }
+  
+          return array('name' => $row->coursename, 'completed'=>$completed, 'started'=>$started, 'notstarted' => $notstarted);
+      }
+
     /**
      * Query the db. Store results in the table object for use by build_table.
      *
