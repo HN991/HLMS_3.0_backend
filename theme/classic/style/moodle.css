@@ -20038,7 +20038,6 @@ a.ygtvspacer:hover {
 }
 
 /* Override YUI default styling */
-/* stylelint-disable declaration-no-important */
 .filemanager .yui3-datatable-header {
   /*rtl:raw:
   text-align: right;

@@ -13939,7 +13939,7 @@ body:not(.editing) .sitetopic ul.section {
   .section .activity a.stealth,
   .section .activity a.stealth:hover {
     color: #5babf2 !important;
-    /* stylelint-disable-line declaration-no-important */ }
+   }
 
 .section .label .contentwithoutlink,
 .section .label .activityinstance {
