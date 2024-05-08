@@ -108,20 +108,20 @@
 }
 
 // Print settings.
-@page {
-    margin: [[setting:printmargin]];
-    size: [[setting:printpageorientation]];
-}
+// @page {
+//     margin: [[setting:printmargin]];
+//     size: [[setting:printpageorientation]];
+// }
 
-@media print {
-    body,
-    li.activity.label,
-    .file-picker td.label {
-        font-size: [[setting:printbodyfontsize]];
-    }
+// @media print {
+//     body,
+//     li.activity.label,
+//     .file-picker td.label {
+//         font-size: [[setting:printbodyfontsize]];
+//     }
 
-    body,
-    li {
-        line-height: [[setting:printlineheight]];
-    }
-}
+//     body,
+//     li {
+//         line-height: [[setting:printlineheight]];
+//     }
+// }
