@@ -1,4 +1,3 @@
-<script type="text/javascript">
 Y.on('change', submit_form, '#licenseidselector');
  function submit_form() {
      var nValue = Y.one('#licenseidselector').get('value');
@@ -11,5 +10,5 @@ Y.on('change', submit_form, '#licenseidselector');
         }
     });
  }
-</script>
+
 

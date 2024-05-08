@@ -82,7 +82,7 @@ $linktext = get_string('iomad_courses_title', 'block_iomad_company_admin');
 // Print the page header.
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($linkurl);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 $PAGE->set_other_editing_capability('local/report_users:redocertificates');
 $PAGE->set_other_editing_capability('block/iomad_company_admin:managecourses');
@@ -190,6 +190,7 @@ $mform->set_data($params);
 echo $OUTPUT->header();
 
 // Get the list of companies and display it as a drop down select..
+if(is_siteadmin()){
 $companyids = company::get_companies_select(false);
 if ($caneditall) {
     $companyids = [
@@ -205,12 +206,14 @@ if ($canedit) {
     echo html_writer::tag('div', $OUTPUT->render($companyselect), array('id' => 'iomad_company_selector')).'</br>';
 }
 echo html_writer::start_tag('div', array('class' => 'searchcourseform'));
+echo html_writer::end_tag('div');
+echo html_writer::end_tag('div');
+}
 $mform->display();
-echo html_writer::end_tag('div');
-echo html_writer::end_tag('div');
 echo html_writer::start_tag('div', array('class' => 'iomadclear'));
 
-$table = new \block_iomad_company_admin\tables\iomad_courses_table('iomad_courses_table');
+
+//$table = new \block_iomad_company_admin\tables\iomad_courses_table('iomad_courses_table');
 
 if ($companyid == 'all') {
     $companyid = 0;
@@ -243,69 +246,164 @@ if (!empty($coursesearch)) {
 }
 
 // Set up the SQL for the table.
-$selectsql = "ic.id,
+$selectsql = "select ic.id,
               c.id AS courseid,
               c.fullname AS coursename,
               ic.licensed,
               ic.shared,
-              ic.validlength,
-              ic.warnexpire,
-              ic.warncompletion,
-              ic.notifyperiod,
-              ic.expireafter,
               ic.warnnotstarted,
-              ic.hasgrade,
               '$companyid' AS companyid
               $autoselect";
-$fromsql = "{iomad_courses} ic JOIN {course} c ON (ic.courseid = c.id) $autofrom ";
-$wheresql = "$companysql $searchsql";
+$fromsql = "from {iomad_courses} ic JOIN {course} c ON (ic.courseid = c.id) $autofrom ";
+$wheresql = "where $companysql $searchsql";
 $sqlparams = $params;
 
-// Set up the headers for the table.
-$tableheaders = [
-    get_string('company', 'block_iomad_company_admin'),
-    get_string('course'),
-    get_string('licensed', 'block_iomad_company_admin') . $OUTPUT->help_icon('licensed', 'block_iomad_company_admin'),
-    get_string('shared', 'block_iomad_company_admin')  . $OUTPUT->help_icon('shared', 'block_iomad_company_admin'),
-    get_string('validfor', 'block_iomad_company_admin') . $OUTPUT->help_icon('validfor', 'block_iomad_company_admin'),
-    get_string('expireafter', 'block_iomad_company_admin') . $OUTPUT->help_icon('expireafter', 'block_iomad_company_admin'),
-    get_string('warnexpire', 'block_iomad_company_admin') . $OUTPUT->help_icon('warnexpire', 'block_iomad_company_admin'),
-    get_string('warnnotstarted', 'block_iomad_company_admin') . $OUTPUT->help_icon('warnnotstarted', 'block_iomad_company_admin'),
-    get_string('warncompletion', 'block_iomad_company_admin') . $OUTPUT->help_icon('warncompletion', 'block_iomad_company_admin'),
-    get_string('notifyperiod', 'block_iomad_company_admin') . $OUTPUT->help_icon('notifyperiod', 'block_iomad_company_admin'),
-    get_string('hasgrade', 'block_iomad_company_admin') . $OUTPUT->help_icon('hasgrade', 'block_iomad_company_admin')];
-$tablecolumns = ['company',
-                 'coursename',
-                 'licensed',
-                 'shared',
-                 'validlength',
-                 'expireafter',
-                 'warnexpire',
-                 'warnnotstarted',
-                 'warncompletion',
-                 'notifyperiod',
-                 'hasgrade'];
-if (!empty($companyid) && $companyid != "none") {
-    $tableheaders[] = get_string('autocourses', 'block_iomad_company_admin');
-    $tablecolumns[] = 'autoenrol';
+$courses = $DB->get_records_sql($selectsql . ' ' . $fromsql. ' ' . $wheresql, $sqlparams);
+$button1Styles = 'background-color: #ecf0f3;height: 53px;margin-bottom: 15px;border-radius: 2px;border: 1px solid #ddd;text-align:left';
+$buttonStyles = 'background-color: #751d7a; color: white; border-radius: 2px; height: 42px;';
+//$imageUrl = 'https://www.shutterstock.com/image-vector/business-training-courses-concept-can-260nw-1438885217.jpg';
+
+
+    $pStyles = 'color: white; margin-bottom: 5px';
+ 
+    $courseedit = "../iomad_company_admin/course_edit.php";
+    $courseEditUrl = new moodle_url($courseedit, ['id' =>  22]);
+    $imageUrl = \cache::make('core', 'course_image')->get(24);
+  
+    
+   // $imageUrl = 'https://www.shutterstock.com/image-vector/business-training-courses-concept-can-260nw-1438885217.jpg';
+
+// Start the row container
+$rowContainer = html_writer::start_tag('div', ['class' => 'row']);
+
+// Start the left column container
+$leftColumnContainer = html_writer::start_tag('div', ['class' => 'col-md-8 mt-5']);
+$leftColumnContainer .= html_writer::start_tag('div', ['class' => 'row']);
+
+foreach ($courses as $course) {
+    // Generate each button within the left column
+    $leftColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-4 pl-2 pr-2']);
+    $leftColumnContainer .= html_writer::tag('button', $course->coursename, ['class' => 'btn btn-block coursename','id'=>$course->courseid,'style'=>$button1Styles]);
+    $leftColumnContainer .= html_writer::end_tag('div');
 }
 
-// Can we manage the courses or just see them?
-if ($canedit) {
-    // Do we show the action columns?
-    if (!empty($USER->editing)) {    
-        $tableheaders[] = '';
-        $tablecolumns[] = 'actions';
-    }
-}
-$table->set_sql($selectsql, $fromsql, $wheresql, $sqlparams);
-$table->define_baseurl($baseurl);
-$table->define_columns($tablecolumns);
-$table->define_headers($tableheaders);
-$table->sort_default_column = 'coursename';
-$table->no_sorting('company');
-$table->out($CFG->iomad_max_list_courses, true);
+$leftColumnContainer .= html_writer::end_tag('div');
+$leftColumnContainer .= html_writer::end_tag('div');
 
-echo html_writer::end_tag('div');
+// Start the right column container
+$rightColumnContainer = html_writer::start_tag('div', ['class' => 'col-md-4 p-5']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-12', 'style' => 'background-color:#C6C6C6;height: 102%']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-3']);
+$rightColumnContainer .= html_writer::tag('img', '', ['src' => $imageUrl, 'alt' => 'Course Image', 'class' => 'img-fluid mb-3','width' => '320',
+'height' => '165']);
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::tag('h6', 'Please Select a Course',['class'=>'select-course','style' => 'text-align:center;color:white']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-12 pl-6 course-details','style'=>'display: none']);
+$rightColumnContainer .= html_writer::tag('p', 'Title :',['style' => $pStyles,'class'=> 'title']);
+$rightColumnContainer .= html_writer::tag('p', 'Description :',['style' => $pStyles,'class'=> 'description']);
+$rightColumnContainer .= html_writer::tag('p', 'Access Method :',['style' => $pStyles,'class'=> 'access']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Edit Course Settings', ['class' => 'btn btn-block course-setting','id'=>'openModalBtn','style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Edit Lessons', ['class' => 'btn btn-block course-setting','id'=>'edit_lesson','style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('a');
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Enrolled Users', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Add Badges', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Grades', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Reports', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Question Bank', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Content Bank', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Course Settings', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
+$rightColumnContainer .= html_writer::tag('button', 'Course Re-use', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+$rightColumnContainer .= html_writer::end_tag('div');
+$rightColumnContainer .= html_writer::end_tag('div');
+
+// End the row container
+$rowContainer .= $leftColumnContainer . $rightColumnContainer;
+$rowContainer .= html_writer::end_tag('div');
+
+echo $rowContainer;
 
 echo $OUTPUT->footer();
+?>
+<script src="<?php echo $CFG->wwwroot; ?>/lib/jquery/jquery-3.6.1.min.js"></script>
+<script>
+
+$(document).ready(function() {
+
+    $('.coursename').click(function(event) {
+      event.preventDefault(); // Prevent default form submission behavior
+      var courseid = $(this).attr('id');
+      $('.course-setting').removeAttr('disabled');
+      $('.course-details').css('display', 'inline-block');
+      $('.select-course').css('display', 'none');
+     
+        $.ajax({
+            type: "POST",
+            url: "js/iomad_course_form_ajax.php", 
+            data: { courseid: courseid },
+            success: function(response) {
+               
+                if (response.success) {
+                    // Process successful response
+                    $('.title').text('Title : ' +response.fullname);
+                    $('.description').text('Description : ' +response.summary);
+                    $('.access').text('Access Method : ' +response.enrol);
+                    $('#edit_lesson').parent().attr('href', response.courseview);
+              
+                } else {
+                    // Process error response
+                    console.error("Error: " + response.message);
+                }
+            },
+            error: function(xhr, status, error) {
+                // Handle AJAX errors
+                console.error("AJAX Error: " + status + ", " + error);
+            }
+        }); 
+    });
+
+    $('#edit_lesson').click(function(event){
+
+    });
+});
+</script>

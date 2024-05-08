@@ -26,6 +26,7 @@ require_once('lib.php');
 require_once($CFG->libdir . '/formslib.php');
 require_once($CFG->dirroot.'/local/email/lib.php');
 
+
 $returnurl = optional_param('returnurl', '', PARAM_LOCALURL);
 $companyid = optional_param('companyid', 0, PARAM_INTEGER);
 $courses = optional_param_array('courses', array(), PARAM_INTEGER);
@@ -68,9 +69,9 @@ $linkurl = new moodle_url('/blocks/iomad_company_admin/company_course_users_form
 $PAGE->set_context($context);
 $PAGE->set_url($linkurl);
 $PAGE->set_pagelayout('custom');
-$PAGE->set_title($linktext);
+//$PAGE->set_title($linktext);
 // Set the page heading.
-$PAGE->set_heading($linktext);
+//$PAGE->set_heading($linktext);
 
 // get output renderer
 $output = $PAGE->get_renderer('block_iomad_company_admin');

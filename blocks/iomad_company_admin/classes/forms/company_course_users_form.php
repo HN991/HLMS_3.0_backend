@@ -158,9 +158,34 @@ class company_course_users_form extends moodleform {
             $course->fullname = $namestring;
             $course->id = 0;
         }
-        $mform->addElement('header', 'header',
-                            get_string('company_users_for', 'block_iomad_company_admin',
-                            format_string($course->fullname, true, 1) ));
+
+       // card-body
+
+       $mform->addElement('html', '<style>.card-body
+       {
+        color: #fffff;
+        background-color: #fbe8cd !important;
+        border-color: #fbe8cd !important;
+    }, #id_due_label{
+        color:black
+    }</style>');
+
+        $mform->addElement('html', '<section class="content">
+        <div class="container-fluid">
+         
+            
+            <div class="col-md-11">
+              <div class="card card-warning">
+                <div class="card-header" style ="background-color: #fbe8cd">
+                  <h3 class="card-title">'.get_string('company_users_for', 'block_iomad_company_admin',
+                  format_string($course->fullname, true, 1) ).'</h3>
+                </div>
+                <div class="card-body">');
+
+        // $mform->addElement('header', 'header',
+        //                     get_string('company_users_for', 'block_iomad_company_admin',
+        //                     format_string($course->fullname, true, 1) ));
+
 
         $mform->addElement('date_time_selector', 'due', get_string('senddate', 'block_iomad_company_admin'));
         $mform->addHelpButton('due', 'senddate', 'block_iomad_company_admin');
@@ -180,39 +205,72 @@ class company_course_users_form extends moodleform {
             }
         }
 
-        $mform->addElement('html', '<table summary="" class="companycourseuserstable'.
-                                   ' addremovetable generaltable generalbox'.
-                                   ' boxaligncenter" cellspacing="0">
-            <tr>
-              <td id="existingcell">');
+             $mform->addElement('html', '
+      </div>
+    </div>
+    </div>
+  
+    </div>
+    </div>');
 
-        $mform->addElement('html', $this->currentusers->display(true));
+    $mform->addElement('static', 'blankline', '', '');
 
-        $mform->addElement('html', '
-              </td>
-              <td id="buttonscell">
-                      <input name="add" id="add" type="submit" value="&nbsp;' .
-                      $output->larrow().'&nbsp;'. get_string('enrol', 'block_iomad_company_admin') .
-                       '" title="Enrol" /></br>
-                      <input name="addall" id="addall" type="submit" value="&nbsp;' .
-                      $output->larrow().'&nbsp;'. get_string('enrolall', 'block_iomad_company_admin') .
-                      '" title="Enrolall" /></br>
-
-                      <input name="remove" id="remove" type="submit" value="' .
-                       $output->rarrow().'&nbsp;'. get_string('unenrol', 'block_iomad_company_admin') .
-                       '&nbsp;" title="Unenrol" /></br>
-                      <input name="removeall" id="removeall" type="submit" value="&nbsp;' .
-                      $output->rarrow().'&nbsp;'. get_string('unenrolall', 'block_iomad_company_admin') .
-                      '" title="Enrolall" /></br>
-              </td>
-              <td id="potentialcell">');
-
-        $mform->addElement('html', $this->potentialusers->display(true));
-
-        $mform->addElement('html', '
-              </td>
-            </tr>
-          </table>');
+        $mform->addElement('html', '<section class="content">
+        <div class="container-fluid">
+         
+            
+            <div class="col-md-11">
+              <div class="card card-warning">
+                <div class="card-header" style ="background-color: #fbe8cd">
+                  <h3 class="card-title">Assign users to course
+                  </h3>
+                </div>
+                <div class="card-body">
+                  <form>');
+    
+    
+    
+            $mform->addElement('html', '<table summary="" class="companycourseuserstable'.
+                                       ' addremovetable generaltable generalbox'.
+                                       ' boxaligncenter" cellspacing="0">
+                <tr class="table-warning">
+                  <td id="existingcell" class="table-warning">');
+    
+            $mform->addElement('html', $this->currentusers->display(true));
+    
+            $mform->addElement('html', '
+                  </td>
+                  <td id="buttonscell" class="table-warning">
+                          <input name="add" id="add" type="submit" class="btn btn-block btn-primary" value="&nbsp;' .
+                          $output->larrow().'&nbsp;'. get_string('enrol', 'block_iomad_company_admin') .
+                           '" title="Enrol" /></br>
+                          <input name="addall" id="addall" type="submit" class="btn btn-block btn-secondary" value="&nbsp;' .
+                          $output->larrow().'&nbsp;'. get_string('enrolall', 'block_iomad_company_admin') .
+                          '" title="Enrolall" /></br>
+    
+                          <input name="remove" id="remove" type="submit" class="btn btn-block btn-warning" value="' .
+                           $output->rarrow().'&nbsp;'. get_string('unenrol', 'block_iomad_company_admin') .
+                           '&nbsp;" title="Unenrol" /></br>
+                          <input name="removeall" id="removeall" type="submit" class="btn btn-block btn-danger" value="&nbsp;' .
+                          $output->rarrow().'&nbsp;'. get_string('unenrolall', 'block_iomad_company_admin') .
+                          '" title="Enrolall" /></br>
+                  </td>
+                  <td id="potentialcell">');
+    
+            $mform->addElement('html', $this->potentialusers->display(true));
+    
+            $mform->addElement('html', '
+                  </td>
+                </tr>
+              </table>');
+              $mform->addElement('html', '
+              </form>
+            </div>
+          </div>
+          </div>
+        
+          </div>
+          </div>');
 
         // Disable the onchange popup.
         $mform->disable_form_change_checker();

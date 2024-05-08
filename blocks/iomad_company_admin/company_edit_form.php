@@ -30,6 +30,7 @@ require_once($CFG->libdir . '/formslib.php');
 require_once(dirname(__FILE__) . '/includes/colourpicker.php');
 require_once('lib.php');
 
+
 \MoodleQuickForm::registerElementType('iomad_colourpicker',
     $CFG->dirroot . '/blocks/iomad_company_admin/includes/colourpicker.php', 'MoodleQuickForm_iomad_colourpicker');
 
@@ -68,7 +69,7 @@ $PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
-$PAGE->set_heading($linktext);
+// $PAGE->set_heading($linktext);
 
 $child = false;
 if (!$new) {

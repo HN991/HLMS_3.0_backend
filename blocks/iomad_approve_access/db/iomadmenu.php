@@ -34,16 +34,16 @@ function block_iomad_approve_access_menu() {
     }
 
     return array(
-        'Iomadapproveaccess' => array(
-            'category' => 'UserAdmin',
-            'tab' => 2,
-            'name' => get_string('approveusers', 'block_iomad_approve_access'),
-            'url' => '/blocks/iomad_approve_access/approve.php',
-            'cap' => 'block/iomad_approve_access:approve',
-            'icondefault' => 'approve',
-            'style' => 'micro',
-            'icon' => 'fa-user',
-            'iconsmall' => 'fa-thumbs-up'
-        ),
+        // 'Iomadapproveaccess' => array(
+        //     'category' => 'UserAdmin',
+        //     'tab' => 2,
+        //     'name' => get_string('approveusers', 'block_iomad_approve_access'),
+        //     'url' => '/blocks/iomad_approve_access/approve.php',
+        //     'cap' => 'block/iomad_approve_access:approve',
+        //     'icondefault' => 'approve',
+        //     'style' => 'micro',
+        //     'icon' => 'fa-user',
+        //     'iconsmall' => 'fa-thumbs-up'
+        // ),
     );
 }

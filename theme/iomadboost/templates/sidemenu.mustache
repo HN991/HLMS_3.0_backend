@@ -227,21 +227,7 @@
 
     {{{ output.standard_top_of_body_html }}}
 
-    {{> theme_boost/navbar }}
- 
-    {{#courseindex}}
-        {{< theme_boost/drawer }}
-            {{$id}}theme_boost-drawers-courseindex{{/id}}
-            {{$drawerclasses}}drawer drawer-left {{#courseindexopen}}show{{/courseindexopen}}{{/drawerclasses}}
-            {{$drawercontent}}
-                {{{courseindex}}}
-            {{/drawercontent}}
-            {{$drawerpreferencename}}drawer-open-index{{/drawerpreferencename}}
-            {{$drawerstate}}show-drawer-left{{/drawerstate}}
-            {{$tooltipplacement}}right{{/tooltipplacement}}
-            {{$closebuttontext}}{{#str}}closecourseindex, core{{/str}}{{/closebuttontext}}
-        {{/ theme_boost/drawer}}
-    {{/courseindex}}
+    {{> theme_iomadboost/navbar }}
     {{#hasblocks}}
         {{< theme_boost/drawer }}
             {{$id}}theme_boost-drawers-blocks{{/id}}
@@ -265,7 +251,7 @@
        
             <ul class="main_side">
                 <li class="active">
-                    <a href="../../my">Dashboard</a>
+                    <a href="{{dashboardLink}}">Dashboard</a>
                 </li>
                 {{#panes}}
                 <li>
@@ -279,6 +265,9 @@
                     </ul>
                 </li>
                 {{/ panes}}
+                {{#siteadmin}}
+                    <li><a href="{{siteadminLink}}">Site Administration</a></li>
+                {{/siteadmin}}
             </ul>
         </nav>
     </div>
@@ -357,10 +346,11 @@
                 </div>
             </div>
         </div>
-              <div class="footer" style="background-color: white; color: #1b1b1b; height: 50px; text-align: right; padding: 5px;border-top:#dee2e6 1px solid">
-        <p>&copy; 2024 developed by <a href="https://headstart.lk" target="_blank">Headstart.</a> All Rights Reserved.</p>
-    </div>
-        {{> theme_boost/footer }}
+        <div class="footer" style="background-color: white; color: #1b1b1b; height: 50px; text-align: right; padding: 5px;border-top:#dee2e6 1px solid">
+         <div style="float: left;">{{{ output.debug_footer_html }}}</div>
+            <p>&copy; 2024 developed by <a href="https://headstart.lk" target="_blank">Headstart.</a> All Rights Reserved.</p>
+        </div>
+        {{> theme_iomadboost/footer }}
     </div>
     </section>
     {{{ output.standard_after_main_region_html }}}
