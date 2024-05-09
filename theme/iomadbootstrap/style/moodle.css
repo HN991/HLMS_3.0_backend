@@ -20765,17 +20765,14 @@ input[type="month"].form-control {
 
 .user-select-all {
   -webkit-user-select: all !important;
-  /* stylelint-disable-line declaration-no-important */
   -ms-user-select: none; }
 
 .user-select-auto {
   -webkit-user-select: auto !important;
-  /* stylelint-disable-line declaration-no-important */
   -ms-user-select: none; }
 
 .user-select-none {
   -webkit-user-select: none !important;
-  /* stylelint-disable-line declaration-no-important */
   -ms-user-select: none; }
 
 .editor_atto_content_wrap {
@@ -21550,14 +21547,12 @@ div.editor_atto_toolbar button .icon {
     margin: .5rem 0;
     padding: .25rem .5rem 0 .5rem;
     background-color: #fff !important;
-    /* stylelint-disable-line declaration-no-important */
     word-wrap: break-word;
     background-clip: border-box;
     border: 1px solid rgba(0, 0, 0, 0.125);
     border-radius: 0.25rem; }
     .reportbuilder-report[data-report-type="0"]:not([data-editing]) table.reportbuilder-table tr:hover {
       background-color: #fff !important;
-      /* stylelint-disable-line declaration-no-important */ }
     .reportbuilder-report[data-report-type="0"]:not([data-editing]) table.reportbuilder-table tr.emptyrow {
       display: none; }
     .reportbuilder-report[data-report-type="0"]:not([data-editing]) table.reportbuilder-table tr:not(.show) td[data-cardviewhidden] {
@@ -21581,7 +21576,6 @@ div.editor_atto_toolbar button .icon {
         padding-right: 2rem; }
     .reportbuilder-report[data-report-type="0"]:not([data-editing]) table.reportbuilder-table tr td.card-toggle {
       display: block !important;
-      /* stylelint-disable-line declaration-no-important */
       position: absolute;
       right: 10px; }
       .reportbuilder-report[data-report-type="0"]:not([data-editing]) table.reportbuilder-table tr td.card-toggle button {
@@ -22166,11 +22160,9 @@ body {
 @media print {
   #page-content .region-main {
     max-width: 100% !important;
-    /* stylelint-disable-line declaration-no-important */
     flex: 0 0 100% !important;
-    /* stylelint-disable-line declaration-no-important */
     padding: 0 1rem 0 !important;
-    /* stylelint-disable-line declaration-no-important */ } }
+    } }
 
 @media (min-width: 576px) {
   .dashboard-card-deck:not(.fixed-width-cards) .dashboard-card {
