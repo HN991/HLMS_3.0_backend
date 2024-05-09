@@ -20819,17 +20819,14 @@ input[type="month"].form-control {
 
 .user-select-all {
   -webkit-user-select: all !important;
-  /* stylelint-disable-line declaration-no-important */
   -ms-user-select: none; }
 
 .user-select-auto {
   -webkit-user-select: auto !important;
-  /* stylelint-disable-line declaration-no-important */
   -ms-user-select: none; }
 
 .user-select-none {
   -webkit-user-select: none !important;
-  /* stylelint-disable-line declaration-no-important */
   -ms-user-select: none; }
 
 .editor_atto_content_wrap {
