@@ -170,6 +170,8 @@ foreach (array_keys($seriesarray) as $year) {
 
 if(!empty($seriesarray[$year])){
   $time_completed_data = json_encode(array_values($seriesarray[$year]));
+}else{
+  $time_completed_data = "[0,0,0,0,0,0,0,0,0,0,0,0]";
 }
 
 
@@ -221,10 +223,15 @@ foreach (array_keys($seriesarray) as $year) {
     ksort($seriesarray[$year]);
 }
 
+
 if(!empty($seriesarray[$year])){
   $time_started_data = json_encode(array_values($seriesarray[$year]));
+}else{
+  $time_started_data = "[0,0,0,0,0,0,0,0,0,0,0,0]";
 
 }
+
+
 
 $selectsql = "DISTINCT lit.id,lit.timeenrolled";
 $fromsql = "{user} u JOIN {local_iomad_track} lit ON (u.id = lit.userid) JOIN {company_users} cu ON (u.id = cu.userid AND lit.userid = cu.userid AND lit.companyid = cu.companyid)";
@@ -275,8 +282,9 @@ foreach (array_keys($seriesarray) as $year) {
 }
 
 if(!empty($seriesarray[$year])){
-
 $time_enrolled_data = json_encode(array_values($seriesarray[$year]));
+}else{
+  $time_enrolled_data = "[0,0,0,0,0,0,0,0,0,0,0,0]";
 }
 $month = json_encode($monthstringarray);
 
@@ -827,7 +835,10 @@ if (empty($courseid)) {
 
               <div class="card-body">
                 <div class="row">
-              <?php $x=0; foreach ($arr as $data) {  $x++; 
+              <?php 
+              
+              if(!empty($arr)){
+              $x=0; foreach ($arr as $data) {  $x++; 
                 
                 $name[] = $data["name"];
                 $completed[] = $data["completed"];
@@ -840,7 +851,11 @@ if (empty($courseid)) {
                   <canvas id="donutChart-<?php echo $x; ?>" style="min-height: 150px; height: 150px; max-height: 150px; max-width: 100%;"></canvas>
                   <h3 class="card-title"><?php echo $data["name"]; ?></h3>
                 </div>
-              <?php }
+              <?php }}else{
+                echo "Courses not available";
+              }
+
+
                $cs_name = json_encode($name);
                $completed = json_encode($completed);
                $started = json_encode($started);
