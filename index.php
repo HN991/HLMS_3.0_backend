@@ -40,7 +40,7 @@ $landing_details = $DB->get_record_sql('SELECT * FROM {company_landing_page} WHE
 print_r($landing_details);
     if(!empty($landing_details)){
         $redirecturl =  $CFG->wwwroot. "/blocks/company_lading/landing.php";
-    // redirect($CFG->wwwroot). "/my";
+   
     header("Location: $redirecturl");
     exit();
     }
