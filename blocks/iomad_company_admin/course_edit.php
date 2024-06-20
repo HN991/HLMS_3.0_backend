@@ -62,7 +62,7 @@ if ($returnto === 'url' && confirm_sesskey() && $returnurl) {
     }
 }
 
-$PAGE->set_pagelayout('popup');
+$PAGE->set_pagelayout('custom');
 if ($id) {
     $pageparams = array('id' => $id);
 } else {
@@ -185,12 +185,12 @@ if ($editform->is_cancelled()) {
         }
 
         // The URL to take them to if they chose save and display.
-        $courseurl = new moodle_url('/course/view.php', array('id' => $course->id));
+        $courseurl = new moodle_url('/blocks/iomad_company_admin/course_view.php', array('id' => $course->id));
     } else {
         // Save any changes to the files used in the editor.
         update_course($data, $editoroptions);
         // Set the URL to take them too if they choose save and display.
-        $courseurl = new moodle_url('/course/view.php', array('id' => $course->id));
+        $courseurl = new moodle_url('/blocks/iomad_company_admin/course_view.php', array('id' => $course->id));
     }
 
     if (isset($data->saveanddisplay)) {
@@ -245,8 +245,9 @@ $PAGE->add_body_class('limitedwidth');
 $PAGE->set_heading($fullname);
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading($pagedesc);
+//echo $OUTPUT->heading($pagedesc);
 
 $editform->display();
 
 echo $OUTPUT->footer();
+?>
