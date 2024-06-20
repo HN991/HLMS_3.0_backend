@@ -66,7 +66,7 @@
         z-index: 1000;
     }
 
-    .sidebar .text{
+    .sidebar1 .text{
         color: white;
         font-size: 19px;
         font-weight: 600;
@@ -76,23 +76,23 @@
         letter-spacing: 1px;
     }
 
-    .sidebar ul{
+    .sidebar1 ul{
         height: 100%;
         width: 100%;
         list-style: none;
         padding-left: 0px;
     }
 
-    .sidebar ul li{
+    .sidebar1 ul li{
         line-height: 50px;
         border-top: 1px solid rgba(189, 189, 189, 0.5);
     }
 
-    .sidebar ul li:last-child{
+    .sidebar1 ul li:last-child{
         border-bottom: 1px solid rgba(255,255,255,0.05);
     }
 
-    .sidebar ul li a{
+    .sidebar1 ul li a{
         position: relative;
         color: #fff;
         text-decoration: none;
@@ -104,13 +104,13 @@
         border-left: 3px solid transparent;
     }
 
-    .sidebar ul li.active a{
+    .sidebar1 ul li.active a{
         color: #fff;
         background: #611c4c91;
         border-left-color: #611c4c91;
     }
 
-    .sidebar ul li a:hover{
+    .sidebar1 ul li a:hover{
         background: #611c4c91; 
     }
 
@@ -118,46 +118,46 @@
         transition: all 0.5s;
     }
 
-    .sidebar ul li.active ul{
+    .sidebar1 ul li.active ul{
         transition: all 0.5s;
     }
 
-    .sidebar ul ul{
+    .sidebar1 ul ul{
         position: static;
         display: none; 
     }
 
-    .sidebar ul.show{
+    .sidebar1 ul.show{
         display: block;
         transition: all 0.5s;
         backgroud-color:#282d31d9;
     }
 
-    .sidebar ul ul li{
+    .sidebar1 ul ul li{
         line-height: 42px;
         border-top: none;
     }
-    .sidebar ul ul li a{
+    .sidebar1 ul ul li a{
         font-size: 12px;
         color: white;
     }
 
-    .sidebar ul li.active ul li a{
+    .sidebar1 ul li.active ul li a{
         color: #f68d22;
         background: #1b1b1b;
         border-left-color: transparent;
     }
 
-    .sidebar a:hover{
+    .sidebar1 a:hover{
         color: #fff !important;
     }
 
-    .sidebar ul ul li a:hover{
+    .sidebar1 ul ul li a:hover{
         color: #f68d22 !important;
         background: #f5f5f5 !important;
     }
 
-    .sidebar ul li a span{
+    .sidebar1 ul li a span{
         position: absolute;
         top: 50%;
         right: 20px;
@@ -166,7 +166,7 @@
         transition: transform 0.4s;
     }
 
-    .sidebar ul li a span.rotate{
+    .sidebar1 ul li a span.rotate{
         transform: translateY(-50%) rotate(-180deg);
     }
     .burger-icon {
@@ -210,11 +210,11 @@
     }
 
     /* Hide the menu by default on mobile screens */
-    .sidebar {
+    .sidebar1 {
         display: none;
     }
 
-    .sidebar ul.show {
+    .sidebar1 ul.show {
         display: block;
     }
 }
@@ -247,7 +247,7 @@
         {{/ theme_boost/drawer}}
     {{/hasblocks}}
     <div class="l-navbar" id="nav-bar">
-        <nav class="sidebar">
+        <nav class="sidebar1">
        
             <ul class="main_side">
                 <li class="active">
@@ -264,7 +264,7 @@
                         {{/items}}
                     </ul>
                 </li>
-                {{/ panes}}
+                {{/ panes}}         
                 {{#siteadmin}}
                     <li><a href="{{siteadminLink}}">Site Administration</a></li>
                 {{/siteadmin}}
