@@ -154,6 +154,7 @@ if ($param->edit !== null || $qcobject->catform->is_submitted()) {
 
 $PAGE->set_title(get_string('editcategories', 'question'));
 $PAGE->set_heading($COURSE->fullname);
+$PAGE->set_pagelayout('custom');
 $PAGE->activityheader->disable();
 
 echo $OUTPUT->header();

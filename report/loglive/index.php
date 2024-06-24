@@ -59,7 +59,7 @@ if ($logreader !== '') {
 $url = new moodle_url("/report/loglive/index.php", $params);
 
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 
 $renderable = new report_loglive_renderable($logreader, $id, $url, 0, $page);
 $refresh = $renderable->get_refresh_rate();

@@ -44,6 +44,7 @@ $context = $contexts->lowest();
 $streditingquestions = get_string('editquestions', 'question');
 $PAGE->set_title($streditingquestions);
 $PAGE->set_heading($COURSE->fullname);
+$PAGE->set_pagelayout('custom');
 $PAGE->activityheader->disable();
 
 echo $OUTPUT->header();

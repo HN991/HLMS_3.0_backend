@@ -38,7 +38,7 @@ require_login($course);
 
 // Otherwise, output the page with a notification stating that there are no available course reports.
 $PAGE->set_title(get_string('reports'));
-$PAGE->set_pagelayout('incourse');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_heading($course->fullname);
 $PAGE->set_pagetype('course-view-' . $course->format);
 $PAGE->add_body_class('limitedwidth');

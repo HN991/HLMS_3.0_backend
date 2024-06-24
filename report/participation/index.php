@@ -51,7 +51,7 @@ if ($action !== '') $url->param('action');
 if ($page !== 0) $url->param('page');
 if ($perpage !== DEFAULT_PAGE_SIZE) $url->param('perpage');
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('admin');
+$PAGE->set_pagelayout('custom');
 
 if ($action != 'view' and $action != 'post') {
     $action = ''; // default to all (don't restrict)
