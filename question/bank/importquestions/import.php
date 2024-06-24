@@ -73,6 +73,7 @@ if ($importform->is_cancelled()) {
 // Page header.
 $PAGE->set_title($txt->importquestions);
 $PAGE->set_heading($COURSE->fullname);
+$PAGE->set_pagelayout('custom');
 $PAGE->activityheader->disable();
 
 echo $OUTPUT->header();

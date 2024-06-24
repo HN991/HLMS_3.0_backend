@@ -102,7 +102,7 @@ if ($logreader == 'logstore_legacy') {
 $url = new moodle_url("/report/log/index.php", $params);
 
 $PAGE->set_url('/report/log/index.php', array('id' => $id));
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 
 // Get course details.
 if ($id != $SITE->id) {

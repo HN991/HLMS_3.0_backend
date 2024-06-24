@@ -46,6 +46,7 @@ $category = $DB->get_record('question_categories', ["id" => $catid, 'contextid' 
 $PAGE->set_url($thispageurl);
 $PAGE->set_title($strexportquestions);
 $PAGE->set_heading($COURSE->fullname);
+$PAGE->set_pagelayout('custom');
 $PAGE->activityheader->disable();
 
 echo $OUTPUT->header();

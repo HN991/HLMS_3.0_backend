@@ -43,7 +43,7 @@ if ($enddate) {
 }
 
 $PAGE->set_url('/report/outline/index.php', $pageparams);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 
 require_login($course);
 $context = context_course::instance($course->id);

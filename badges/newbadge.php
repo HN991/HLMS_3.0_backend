@@ -47,14 +47,14 @@ if (($type == BADGE_TYPE_COURSE) && ($course = $DB->get_record('course', array('
     require_login($course);
     $coursecontext = context_course::instance($course->id);
     $PAGE->set_context($coursecontext);
-    $PAGE->set_pagelayout('incourse');
+    $PAGE->set_pagelayout('custom');
     $PAGE->set_url('/badges/newbadge.php', array('type' => $type, 'id' => $course->id));
     $heading = format_string($course->fullname, true, array('context' => $coursecontext)) . ": " . $title;
     $PAGE->set_heading($heading);
     $PAGE->set_title($heading);
 } else {
     $PAGE->set_context(context_system::instance());
-    $PAGE->set_pagelayout('admin');
+    $PAGE->set_pagelayout('custom');
     $PAGE->set_url('/badges/newbadge.php', array('type' => $type));
     $PAGE->set_heading($title);
     $PAGE->set_title($title);

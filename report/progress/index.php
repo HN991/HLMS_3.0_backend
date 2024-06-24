@@ -95,7 +95,7 @@ if ($activityorder !== '') {
 }
 
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 
 require_login($course);
 

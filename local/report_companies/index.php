@@ -39,7 +39,7 @@ $url = new moodle_url('/local/report_companies/index.php', ['companyid' => $comp
 $strcompletion = get_string('pluginname', 'local_report_companies');
 $PAGE->set_context($context);
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->requires->css("/local/report_companies/styles.css");
 
 // Set the page heading.
