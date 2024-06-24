@@ -36,6 +36,11 @@ require_login();
 
             $courseViewUrl = $CFG->wwwroot . '/blocks/iomad_company_admin/course_view.php?id=' . $courseid;
             $courseEditUrl = $CFG->wwwroot . '/blocks/iomad_company_admin/course_edit.php?id=' . $courseid;
+            $questionBankUrl = $CFG->wwwroot . '/question/bank/importquestions/import.php?courseid=' . $courseid;
+            $badgeUrl = $CFG->wwwroot . '/badges/view.php?type=2&id='. $courseid;
+            $completionSetting = $CFG->wwwroot . '/course/completion.php?id='. $courseid;
+            $reports = $CFG->wwwroot . '/report/view.php?courseid='. $courseid;
+            $grade = $CFG->wwwroot . '/grade/report/grader/index.php?id='. $courseid;
             $imageUrl = \cache::make('core', 'course_image')->get($courseid);
 
             $courseimage = $imageUrl != NULL ? $imageUrl : $CFG->wwwroot . '/blocks/iomad_company_admin/pix/sample_course_cover.png';
@@ -47,7 +52,12 @@ require_login();
                 'enrol' => $enrol,
                 'courseview' => $courseViewUrl,
                 'courseedit' => $courseEditUrl,
-                'courseimage' => $courseimage
+                'courseimage' => $courseimage,
+                'questionbank' => $questionBankUrl,
+                'badges' => $badgeUrl,
+                'completions' => $completionSetting,
+                'reports' => $reports,
+                'grade' => $grade
             ));
 
         } else {
