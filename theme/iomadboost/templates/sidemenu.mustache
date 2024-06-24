@@ -65,7 +65,6 @@
         transition: .5s;
         z-index: 1000;
     }
-
     .sidebar1 .text{
         color: white;
         font-size: 19px;
@@ -91,7 +90,6 @@
     .sidebar1 ul li:last-child{
         border-bottom: 1px solid rgba(255,255,255,0.05);
     }
-
     .sidebar1 ul li a{
         position: relative;
         color: #fff;
@@ -103,6 +101,15 @@
         width: 100%;
         border-left: 3px solid transparent;
     }
+  .sidebar1 ul li.active > a, .sidebar1 ul li a:hover {
+            color: #fff;
+            background: #611c4c91;
+            border-left-color: #611c4c91;
+        }
+
+        .sidebar1 ul li.active-main > a {
+            background: #611c4c91;
+        }
 
     .sidebar1 ul li.active a{
         color: #fff;
@@ -141,6 +148,10 @@
         font-size: 12px;
         color: white;
     }
+ .sidebar1 ul ul li a:hover, .sidebar1 ul li.active ul li a.active {
+            color: #f68d22 !important;
+            background: #1b1b1b;
+        }
 
     .sidebar1 ul li.active ul li a{
         color: #f68d22;
@@ -250,23 +261,23 @@
         <nav class="sidebar1">
        
             <ul class="main_side">
-                <li class="active">
-                    <a href="{{dashboardLink}}">Dashboard</a>
+                <li>
+                    <a href="{{dashboardLink}}" data-category="dashboard">Dashboard</a>
                 </li>
                 {{#panes}}
                 <li>
-                    <a href="#{{category}}" data-toggle="collapse" data-target="#{{category}}">{{label}}
+                    <a href="#{{category}}" data-category="{{category}}" data-toggle="collapse" data-target="#{{category}}">{{label}}
                       <span class="fa fa-caret-down"></span>
                     </a>
                     <ul id="{{category}}" class="sub-menu collapse">
                         {{#items}}
-                            <li><a href="{{url}}">{{action}}</a></li>
+                            <li><a href="{{url}}" data-category="{{category}}" data-action="{{action}}" class="nav_link">{{action}}</a></li>
                         {{/items}}
                     </ul>
                 </li>
                 {{/ panes}}         
                 {{#siteadmin}}
-                    <li><a href="{{siteadminLink}}">Site Administration</a></li>
+                    <li><a href="{{siteadminLink}}" data-category="siteadmin">Site Administration</a></li>
                 {{/siteadmin}}
             </ul>
         </nav>
@@ -310,11 +321,13 @@
                 {{/hasblocks}}
             </div>
             {{{ output.full_header }}}
+            {{#siteadmin}}
             {{#secondarymoremenu}}
                 <div class="secondary-navigation d-print-none">
                     {{> core/moremenu}}
                 </div>
             {{/secondarymoremenu}}
+            {{/siteadmin}}
             <div id="page-content" class="pb-3 d-print-block">
                 <div id="region-main-box">
                     {{#hasregionmainsettingsmenu}}
@@ -361,36 +374,50 @@
 
 
 <script>
-    document.addEventListener("DOMContentLoaded", function (event) {
-        const showNavbar = (toggleId, navId, bodyId, headerId) => {
-            // Your existing showNavbar function...
-        }
+       document.addEventListener("DOMContentLoaded", function() {
+        const sidebarLinks = document.querySelectorAll(".sidebar1 a.nav_link");
+        const mainItems = document.querySelectorAll(".sidebar1 > ul > li > a[data-toggle='collapse']");
 
-        showNavbar('header-toggle', 'nav-bar', 'body-pd', 'header');
+        function handleActiveLink(link) {
+            const current = document.querySelector(".sidebar1 li ul.show");
+            if (current && current !== link.nextElementSibling) {
+                current.classList.remove("show");
+            }
 
-        const linkColor = document.querySelectorAll('.nav_link');
+            sidebarLinks.forEach(link => {
+                link.classList.remove("active");
+            });
 
-        function colorLink() {
-            if (linkColor) {
-                linkColor.forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
+            mainItems.forEach(main => {
+                main.parentElement.classList.remove("active-main");
+            });
+
+            link.classList.add("active");
+
+            const category = link.getAttribute("data-category");
+            const submenu = document.querySelector(`#${category}`);
+
+            if (submenu) {
+                submenu.classList.add("show");
+                submenu.parentElement.classList.add("active-main");
+            } else {
+                link.parentElement.classList.add("active-main");
             }
         }
 
-        linkColor.forEach(l => l.addEventListener('click', colorLink));
+        sidebarLinks.forEach(link => {
+            link.addEventListener("click", function() {
+                handleActiveLink(link);
+            });
+        });
+
+        const currentUrl = window.location.href;
+        sidebarLinks.forEach(link => {
+            if (link.href === currentUrl) {
+                handleActiveLink(link);
+            }
+        });
     });
-
-    function toggleSubMenu(submenuId) {
-        var submenu = document.getElementById(submenuId);
-        if (submenu) {
-            submenu.classList.toggle('show');
-        }
-    }
-
-    function toggleSidebar() {
-    var navbar = document.getElementById("nav-bar");
-    navbar.classList.toggle("active");
-}
 </script>
 {{#js}}
 M.util.js_pending('theme_boost/loader');

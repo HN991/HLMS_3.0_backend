@@ -317,35 +317,40 @@ $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
 $rightColumnContainer .= html_writer::tag('button', 'Enrolled Users', ['class' => 'btn btn-block course-setting','data-toggle'=>'modal', 'data-target'=>'#user_enrol_modal','id'=>'user_enroll', 'style' => $buttonStyles,'disabled' => 'disabled']);
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Add Badges', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Add Badges', ['class' => 'btn btn-block course-setting', 'id' =>'badges','style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('a');
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::end_tag('div');
 
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Grades', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Grades', ['class' => 'btn btn-block course-setting', 'id' =>'grade','style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('a');
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Reports', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Reports', ['class' => 'btn btn-block course-setting', 'id'=> 'reports','style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('a');
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::end_tag('div');
 
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Question Bank', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Question Bank', ['class' => 'btn btn-block course-setting', 'id' => 'question_bank', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('a');
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Content Bank', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::start_tag('a', ['href' => '']);
+$rightColumnContainer .= html_writer::tag('button', 'Course Settings', ['class' => 'btn btn-block course-setting', 'id' => 'completions' ,'style' => $buttonStyles,'disabled' => 'disabled']);
+$rightColumnContainer .= html_writer::end_tag('a');
 $rightColumnContainer .= html_writer::end_tag('div');
 $rightColumnContainer .= html_writer::end_tag('div');
 
-$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'row justify-content-center p-2']);
 $rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Course Settings', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
-$rightColumnContainer .= html_writer::end_tag('div');
-$rightColumnContainer .= html_writer::start_tag('div', ['class' => 'col-md-6']);
-$rightColumnContainer .= html_writer::tag('button', 'Course Re-use', ['class' => 'btn btn-block course-setting', 'style' => $buttonStyles,'disabled' => 'disabled']);
-$rightColumnContainer .= html_writer::end_tag('div');
+
 $rightColumnContainer .= html_writer::end_tag('div');
 
 $rightColumnContainer .= html_writer::end_tag('div');
@@ -404,6 +409,12 @@ $(document).ready(function() {
                     $('.access').text('Access Method : ' +response.enrol);
                     $('#edit_lesson').parent().attr('href', response.courseview);
                     $('#course_edit').parent().attr('href', response.courseedit);
+                    $('#question_bank').parent().attr('href', response.questionbank);
+                    $('#badges').parent().attr('href', response.badges);
+                    $('#completions').parent().attr('href', response.completions);
+                    $('#reports').parent().attr('href', response.reports);
+                    $('#grade').parent().attr('href', response.grade);
+                    
                     $('#courseimage').attr('src', response.courseimage)
               
                 } else {
