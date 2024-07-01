@@ -2980,6 +2980,23 @@ class block_iomad_company_admin_external extends external_api {
             $params1 = ['userid' => $userid, 'courseid' => $course->id];
             $deadline = $DB->get_record_sql($userEnrolmentDeadlineQuery, $params1);
 
+              // Retrieve course overview used files.
+              $courselist = new core_course_list_element($course);
+              $overviewfiles = array();
+              foreach ($courselist->get_course_overviewfiles() as $file) {
+                  $fileurl = moodle_url::make_webservice_pluginfile_url($file->get_contextid(), $file->get_component(),
+                                                                          $file->get_filearea(), null, $file->get_filepath(),
+                                                                          $file->get_filename())->out(false);
+                  $overviewfiles[] = array(
+                      'filename' => $file->get_filename(),
+                      'fileurl' => $fileurl,
+                      'filesize' => $file->get_filesize(),
+                      'filepath' => $file->get_filepath(),
+                      'mimetype' => $file->get_mimetype(),
+                      'timemodified' => $file->get_timemodified(),
+                  );
+              }
+
           // Query to get upcoming activities (quizzes and assignments) for the user in a specific course
             $activities = array();
 
@@ -3064,7 +3081,7 @@ class block_iomad_company_admin_external extends external_api {
                 'lastaccess' => $lastaccess,
                 'isfavourite' => isset($favouritecourseids[$course->id]),
                 'hidden' => $hidden,
-                //'activities' => $activitiess,
+                'overviewfiles' => $overviewfiles,
                 'activities' => $activities,
                 'showactivitydates' => $course->showactivitydates,
                 'showcompletionconditions' => $course->showcompletionconditions,
@@ -3115,6 +3132,7 @@ class block_iomad_company_admin_external extends external_api {
                     'lastaccess' => new external_value(PARAM_INT, 'Last access to the course (timestamp).', VALUE_OPTIONAL),
                     'isfavourite' => new external_value(PARAM_BOOL, 'If the user marked this course a favourite.', VALUE_OPTIONAL),
                     'hidden' => new external_value(PARAM_BOOL, 'If the user hide the course from the dashboard.', VALUE_OPTIONAL),
+                    'overviewfiles' => new external_files('Overview files attached to this course.', VALUE_OPTIONAL),
                     'activities' => new external_multiple_structure(
                         new external_single_structure(
                            array(
@@ -3128,7 +3146,6 @@ class block_iomad_company_admin_external extends external_api {
                                 )
                             )
                         ),
-                   // 'overviewfiles' => new external_files('Overview files attached to this course.', VALUE_OPTIONAL),
                     'showactivitydates' => new external_value(PARAM_BOOL, 'Whether the activity dates are shown or not'),
                     'showcompletionconditions' => new external_value(PARAM_BOOL, 'Whether the activity completion conditions are shown or not'),
                     'timemodified' => new external_value(PARAM_INT, 'Last time course settings were updated (timestamp).',
