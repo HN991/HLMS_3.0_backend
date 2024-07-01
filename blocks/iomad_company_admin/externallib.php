@@ -833,8 +833,6 @@ class block_iomad_company_admin_external extends external_api {
             }
             $companies[$companyid]->courses = $companycourses;
         }
-       print_r($companies);
-
         return array('companies' => $companies, 'warnings' => $warnings);
     }
 
