@@ -4842,6 +4842,108 @@ function course_get_recent_courses(int $userid = null, int $limit = 0, int $offs
     return $recentcourses;
 }
 
+function course_get_popular_courses(int $userid = null, int $limit = 0, int $offset = 0, string $sort = null) {
+
+    global $CFG, $USER, $DB;
+
+    if (empty($userid)) {
+        $userid = $USER->id;
+    }
+
+    $basefields = [
+        'id', 'idnumber', 'summary', 'summaryformat', 'startdate', 'enddate', 'category',
+        'shortname', 'fullname', 'visible',
+        'showactivitydates', 'showcompletionconditions',
+    ];
+
+    if (empty($sort)) {
+        $sort = 'timeaccess DESC';
+    } else {
+        // The SQL string for sorting can define sorting by multiple columns.
+        $rawsorts = explode(',', $sort);
+        $sorts = array();
+        // Validate and trim the sort parameters in the SQL string for sorting.
+        foreach ($rawsorts as $rawsort) {
+            $sort = trim($rawsort);
+            $sortparams = explode(' ', $sort);
+            // A valid sort statement can not have more than 2 params (ex. 'summary desc' or 'timeaccess').
+            if (count($sortparams) > 2) {
+                throw new invalid_parameter_exception(
+                    'Invalid structure of the sort parameter, allowed structure: fieldname [ASC|DESC].');
+            }
+            $sortfield = trim($sortparams[0]);
+            // Validate the value which defines the field to sort by.
+            if (!in_array($sortfield, $basefields)) {
+                throw new invalid_parameter_exception('Invalid field in the sort parameter, allowed fields: ' .
+                    implode(', ', $basefields) . '.');
+            }
+            $sortdirection = isset($sortparams[1]) ? trim($sortparams[1]) : '';
+            // Validate the value which defines the sort direction (if present).
+            $allowedsortdirections = ['asc', 'desc'];
+            if (!empty($sortdirection) && !in_array(strtolower($sortdirection), $allowedsortdirections)) {
+                throw new invalid_parameter_exception('Invalid sort direction in the sort parameter, allowed values: ' .
+                    implode(', ', $allowedsortdirections) . '.');
+            }
+            $sorts[] = $sort;
+        }
+        $sort = implode(',', $sorts);
+    }
+
+    $ctxfields = context_helper::get_preload_record_columns_sql('ctx');
+
+    $coursefields = 'c.' . join(',', $basefields);
+
+    // Ask the favourites service to give us the join SQL for favourited courses,
+    // so we can include favourite information in the query.
+    $usercontext = \context_user::instance($userid);
+    $favservice = \core_favourites\service_factory::get_service_for_user_context($usercontext);
+    list($favsql, $favparams) = $favservice->get_join_sql_by_type('core_course', 'courses', 'fav', 'ul.courseid');
+
+            $sql = "SELECT 
+            $coursefields, $ctxfields
+            FROM (
+            SELECT
+                e.courseid,
+                ROW_NUMBER() OVER (ORDER BY COUNT(ue.userid) DESC, MAX(ue.timecreated) DESC) AS rn
+            FROM 
+                {enrol} e
+            LEFT JOIN 
+                {user_enrolments} ue ON e.id = ue.enrolid
+            WHERE 
+                e.enrol = 'self' 
+                AND e.status = 0 
+                AND ue.status = 0
+            GROUP BY 
+                e.courseid
+            ) ranked_courses
+            JOIN 
+            {course} c ON c.id = ranked_courses.courseid
+            JOIN 
+            {context} ctx ON ctx.instanceid = c.id AND ctx.contextlevel = :contextlevel 
+            WHERE 
+            ranked_courses.rn <= 5";
+
+
+    $now = round(time(), -2); // Improves db caching.
+    $params = ['contextlevel' => CONTEXT_COURSE] ;
+
+    $recentcourses = $DB->get_records_sql($sql, $params, $offset, $limit);
+
+    // Filter courses if last access field is hidden.
+    $hiddenfields = array_flip(explode(',', $CFG->hiddenuserfields));
+
+    if ($userid != $USER->id && isset($hiddenfields['lastaccess'])) {
+        $recentcourses = array_filter($recentcourses, function($course) {
+            context_helper::preload_from_record($course);
+            $context = context_course::instance($course->id, IGNORE_MISSING);
+            // If last access was a hidden field, a user requesting info about another user would need permission to view hidden
+            // fields.
+            return has_capability('moodle/course:viewhiddenuserfields', $context);
+        });
+    }
+
+    return $recentcourses;
+}
 /**
  * Calculate the course start date and offset for the given user ids.
  *

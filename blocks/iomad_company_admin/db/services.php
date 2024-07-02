@@ -51,6 +51,7 @@ $services = array(
             'block_iomad_company_admin_unassign_users',
             'block_iomad_company_admin_update_courses',
             'block_iomad_company_admin_get_users_gradebook',
+            'block_iomad_company_admin_get_popular_courses',
         ),
         'requiredcapability' => '',
         'restrictusers' => 1,
@@ -242,6 +243,14 @@ $functions = array(
      'block_iomad_company_admin_get_users_gradebook' => array(
         'classname' => 'block_iomad_company_admin_external',
         'methodname' => 'get_users_gradebook',
+        'classpath' => 'blocks/iomad_company_admin/externallib.php',
+        'description' => 'Get the list of assignments and quizes details where user enrolled courses',
+        'type' => 'read',
+    ),
+
+    'block_iomad_company_admin_get_popular_courses'=> array(
+        'classname' => 'block_iomad_company_admin_external',
+        'methodname' => 'get_popular_courses',
         'classpath' => 'blocks/iomad_company_admin/externallib.php',
         'description' => 'Get the list of assignments and quizes details where user enrolled courses',
         'type' => 'read',
