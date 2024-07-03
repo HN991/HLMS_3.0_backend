@@ -1,0 +1,120 @@
+#footer{
+    position: fixed;
+}
+#manage-socialwall .page-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-top: 0 !important;
+    /* padding-left: 20px !important; */
+    color: #1D1D1D !important;
+}
+#manage-socialwall .page-header {
+    padding: 22px 28px 0px 30px !important;
+    border-top: none !important; 
+    background-color: transparent!important;
+    height: 75px !important;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    margin-top: 0px;
+
+}
+.container{
+    margin-left:-16px;
+}
+.post{
+    background-color:#F4F8FF;
+    border:none!important;
+    box-shadow:none;
+}
+.input-group {
+    display:block;
+}
+#link{
+    background-color:#F4F8FF;
+    border:none;
+    box-shadow:none;
+    margin-bottom: 15px;
+}
+#manage-socialwall .file-caption-main {
+    margin-bottom: 69px;
+    margin-top: -90px;
+    margin-left: 18px;
+}
+.file-drop-zone {
+    margin: 12px 15px 100px 12px;   
+}
+.file-drop-zone-title {
+    padding: 60px 10px;
+}
+#manage-socialwall .file-caption-main .kv-fileinput-caption {
+    width:220px;
+}
+#manage-socialwall {
+    padding: 15px;
+    margin-bottom: 40px;
+    overflow-x: hidden;
+}
+.button_base:hover {
+    background: #7F2877;
+}
+.treeview span.icon {
+    color:#7F2877;
+}
+.right-panel{
+    padding-left: 130px;
+    padding-top: 50px;
+}
+input[type="submit"]:hover, input[type="button"]:hover, input[type="reset"]:hover {
+    color: #fff!important;
+    background: #7F2877!important;
+    text-decoration: none;
+}
+#manage-socialwall .divdisable .file-input {
+    background-color: transparent !important;
+}
+#attachment-div{
+    padding-top:50px;
+}
+@media screen and (max-width: 767px){
+    .right-panel{
+        padding-left: 10px!important;
+        padding-top: 0px!important;
+    }
+   
+    .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter {
+        margin-top:8px;
+    }
+    #manage-socialwall .page-title {
+        padding-left:0px!important;
+    }
+    .mform .fitem .fitemtitle {
+        width: 100%;
+        text-align: left;
+        float: left;
+    }
+    .mform .fitem .felement {
+        border-width: 0;
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+    .mform .fitem fieldset.felement {
+        margin-left: 0;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+    input[type="submit"], input[type="button"], input[type="reset"] {
+        min-width:130px!important;
+        margin-right:0px;
+
+    }
+    .fgroup{
+        text-align:center;
+    }
+    #manage-socialwall #add-post {
+        margin-bottom: 20px!important;
+        margin-top: 20px;
+    }
+  
+}
+

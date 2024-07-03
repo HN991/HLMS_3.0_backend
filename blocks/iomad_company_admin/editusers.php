@@ -133,7 +133,7 @@ if ($PAGE->user_allowed_editing()) {
 $PAGE->requires->js_call_amd('block_iomad_company_admin/department_select', 'init', array('deptid', 1, optional_param('deptid', 0, PARAM_INT)));
 
 // Set the page heading.
-$PAGE->set_heading($linktext);
+$PAGE->set_heading('Manage Users');
 
 // Set the companyid
 $companyid = iomad::get_my_companyid($systemcontext);
@@ -176,7 +176,7 @@ if (iomad::has_capability('block/iomad_company_admin:company_add', $systemcontex
 } else {
     $mform = new iomad_user_filter_form(null, array('companyid' => $companyid, 'addusertype' => true));
 }
-$mform->set_data(array('departmentid' => $departmentid, 'usertype' => $usertype));
+//$mform->set_data(array('departmentid' => $departmentid, 'usertype' => $usertype));
 $mform->set_data($params);
 $mform->get_data();
 
@@ -476,7 +476,7 @@ echo $output->header();
 // If we are showing all users we can't use the departments.
 if (!$showall) {
     // Show the department tree picker.
-    echo $output->display_tree_selector($company, $parentlevel, $baseurl, $params, $departmentid);
+   echo $output->display_tree_selector($company, $parentlevel, $baseurl, $params, $departmentid);
 }
 
 // Display the user filter form.
@@ -693,10 +693,10 @@ $table = new \block_iomad_company_admin\tables\editusers_table('block_iomad_comp
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/js/buttons.html5.min.js"; ?>'></script>
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/plugins/datatables-buttons/js/buttons.colVis.min.js"; ?>'></script>
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/dist/js/adminlte.min.js"; ?>'></script> 
-  <div class="card">
-              <div class="card-header" style ="background-color: #fbe8cd">
+  <div >
+              <!-- <div class="card-header" style ="background-color: #fbe8cd">
                 <h3 class="card-title" >Manage Users</h3>
-              </div>
+              </div> -->
               <!-- /.card-header -->
               <div class="card-body">
                 <table id="example1" class="table table-bordered table-striped">

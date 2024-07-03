@@ -412,7 +412,7 @@ class company_edit_form extends \company_moodleform {
 
 
         /* === end user defaults === */
-        if(!is_siteadmin()){
+       // if(!is_siteadmin()){
         $companytheme = $this->companyrecord->theme;
         $ischild = false;
         try {
@@ -532,7 +532,7 @@ class company_edit_form extends \company_moodleform {
                 $mform->addElement('hidden', 'customcss');
                 $mform->setType('customcss', PARAM_RAW);
         }
-      }
+
         // Only show the certificate section if you have capability.
         // if (iomad::has_capability('block/iomad_company_admin:company_edit_certificateinfo', $context)) {
         //     $mform->addElement('header', 'certificatedesign', get_string('certificatedesign', 'block_iomad_company_admin'));
