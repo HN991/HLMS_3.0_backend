@@ -30,8 +30,9 @@ use stdClass;
 use block_xp\local\leaderboard\course_user_leaderboard;
 use block_xp\local\xp\user_state;
 use block_xp\local\utils\user_utils;
-use block_xp\di;
-
+use block_xp\di; 
+use block_xp\local\xp\levels_info; 
+use block_xp\local\xp\algo_levels_info;
 /**
  * External function.
  *
@@ -42,7 +43,14 @@ use block_xp\di;
  */
 class set_levels_info extends external_api {
 
-    protected $leaderboard;
+   // protected $leaderboard;
+    protected $levelsinfo;
+
+
+    // public function __construct(levels_info $levelsinfo) {
+    //     $this->levelsinfo = $levelsinfo;
+        
+    // }
 
     /**
      * External function parameters.
@@ -62,39 +70,59 @@ class set_levels_info extends external_api {
         $userid = $params['userid'];
         $courseid = $params['courseid'];
         $db = di::get('db');
-        $sql = 'SELECT * FROM {block_xp} WHERE courseid = :courseid';
-        $entries = $db->get_recordset_sql($sql, $params);
+       // $sql = 'SELECT * FROM {block_xp} WHERE courseid = :courseid';
+        //$entries = $db->get_recordset_sql($sql, $params);
+
+                $sql = 'SELECT u.id as usid, u.picture, u.firstname as fname, u.lastname as lname, u.firstnamephonetic, u.lastnamephonetic, u.middlename, 
+                u.alternatename, u.imagealt, u.username, x.xp, x.lvl,x.courseid, x.id as xid,x.userid
+                FROM {block_xp} x
+                JOIN {user} u
+                ON x.userid = u.id
+            WHERE courseid = :courseid';
+                $entries = $db->get_recordset_sql($sql, $params);
+  
+               
+
+                $level = new set_levels_info();
+                
+                
         $data = [];
         foreach ($entries as $entry) {
            
             $data[] = [
-                'id' => $entry->id,
-                'userpic' => "",
-               'userid' => $entry->userid,
+                'id' => $entry->xid,
+                'userpic' => $entry->picture,
+                'name' => $entry->fname.''.$entry->lname,
+                'userid' => $entry->userid,
                 'xp' => $entry->xp,
                 'courseid' => $entry->courseid,
                 'lvl' => $entry->lvl,
-                'progress' => "",             
+                'progress' => "",  
+                'level'  => $level->get_user_level((int)$entry->xp),       
 
             ];
         }
 
-        // $config = \block_xp\di::get('config');
-        // $resolver = \block_xp\di::get('badge_url_resolver');
-        // $data = json_decode($config->get('levelsdata'), true);
-        // if (!$data) {
-        //     $levelsinfo = \block_xp\local\xp\algo_levels_info::get_level_from_xp($resolver);
-        // } else {
-        //     $levelsinfo = new \block_xp\local\xp\algo_levels_info($data, $resolver);
-        // }
+   
 
         
 
-        // var_dump( $levelsinfo);die();
-
-
-
         return $data;
+    }
+
+
+    public function get_user_level($xp) {
+        
+        $config = \block_xp\di::get('config');
+        $resolver = \block_xp\di::get('badge_url_resolver');
+        $data = json_decode($config->get('levelsdata'), true);
+
+        
+            $levelsinfo = new algo_levels_info($data, $resolver);
+            $levelsinfo = $levelsinfo->get_level_from_xp($xp);
+         
+            
+
     }
 
 
@@ -108,11 +136,13 @@ class set_levels_info extends external_api {
             new external_single_structure([
                 'id' => new external_value(PARAM_INT),
                 'userpic' => new external_value(PARAM_RAW),
-                'userid' => new external_value(PARAM_INT),
+                'userid' => new external_value(PARAM_RAW),
+                'name' => new external_value(PARAM_RAW),
                 'xp' => new external_value(PARAM_INT),
                 'courseid' => new external_value(PARAM_ALPHANUMEXT),
                 'lvl' => new external_value(PARAM_ALPHANUMEXT),
                 'progress' => new external_value(PARAM_RAW),
+               // 'level' => new external_value(PARAM_RAW), 
             ])
         );
     }
