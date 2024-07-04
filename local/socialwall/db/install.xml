@@ -3,7 +3,7 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd" >
     <TABLES>
-        <TABLE NAME="local_social_wall_post1" COMMENT="-">
+        <TABLE NAME="local_social_wall_post" COMMENT="-">
             <FIELDS>
                 <FIELD NAME="id"            TYPE="int"       LENGTH="10"     NOTNULL="true"  SEQUENCE="true"     NEXT="title"/>
                 <FIELD NAME="title"         TYPE="text"                      NOTNULL="false" SEQUENCE="false"    NEXT="type"/>
