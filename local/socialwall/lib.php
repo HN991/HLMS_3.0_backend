@@ -56,7 +56,7 @@ function get_post_list_count($search)
 function local_socialwall_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = array())
 {
     global $LOGGER;
-    $LOGGER->info("dsadassadsad");
+   // $LOGGER->info("dsadassadsad");
     if ($context->contextlevel != CONTEXT_SYSTEM) {
         return false;
     }
@@ -69,7 +69,7 @@ function local_socialwall_pluginfile($course, $cm, $context, $filearea, $args, $
     } else {
         $filepath = '/' . implode('/', $args) . '/';
     }
-    $LOGGER->info($filepath);
+   // $LOGGER->info($filepath);
     $file = $fs->get_file($context->id, 'local_socialwall', $filearea, $itemid, $filepath, $filename);
 
     if (!$file) {
@@ -90,7 +90,7 @@ function local_socialwall_get_comment($postid)
 function local_socialwall_get_comment_admin($postid)
 {
     global $DB, $USER;
-    $node = get_node_by_user($USER->id);
+   // $node = get_node_by_user($USER->id);
     $rep = $DB->get_records_sql('select p.*, concat(u.firstname ," ", u.lastname) as name from {local_social_wall_postcommnt} p Inner join {user} u on u.id =p.created_by where p.postid =?', [$postid]);
     return $rep;
 }
@@ -296,9 +296,9 @@ function local_socialwall_get_slider_web()
 function get_post_image($type,$courseid,$userid,$postid,$badgeid=0,$certificate=0){
     global $LOGGER,$DB,$CFG;
     $url ="";
-    $LOGGER->info($type);
+    //$LOGGER->info($type);
     if($type =="course"){
-        $LOGGER->info($courseid);
+        //$LOGGER->info($courseid);
         $url =local_fop::get_course_image($courseid);
 
     }else if($type =="user"){
@@ -315,7 +315,7 @@ function get_post_image($type,$courseid,$userid,$postid,$badgeid=0,$certificate=
 
     }else if($type =="certificate"){
         $exist = $DB->get_records('local_certificate', array('id'=>$certificate));
-        $LOGGER->info(json_encode($certificate));
+        //$LOGGER->info(json_encode($certificate));
         
         if($exist){
             foreach ($exist as $e) {
@@ -325,22 +325,22 @@ function get_post_image($type,$courseid,$userid,$postid,$badgeid=0,$certificate=
             }
         }
     }else if($type =="post"){
-        $LOGGER->info(json_encode($postid));
+       // $LOGGER->info(json_encode($postid));
         $context =context_system::instance();
         $fs = get_file_storage();
         $files = $fs->get_area_files(1, 'local_socialwall', 'socialwall', $postid, 'sortorder', false);
         $files = array_values($files);
         $url = '';
         $array =[];
-        $LOGGER->info(json_encode($files));
+       // $LOGGER->info(json_encode($files));
         foreach ($files as $file) {
-            $LOGGER->info(json_encode($file));
+           // $LOGGER->info(json_encode($file));
             $url = moodle_url::make_pluginfile_url($context->id, 'local_socialwall', 'socialwall', $file->get_itemid(), $file->get_filepath(), $file->get_filename());
-            $LOGGER->info(json_encode($url));
+            //$LOGGER->info(json_encode($url));
             $url->param('refresh', rand(1, 10000));
             $array[]=["image"=>$url->out()];
         }
-        $LOGGER->info(json_encode($array));
+        //$LOGGER->info(json_encode($array));
         return $array;
     }else{
         $url ="";
