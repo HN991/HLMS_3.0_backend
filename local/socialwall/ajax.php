@@ -104,22 +104,17 @@ switch ($action) {
         $outcome->outcome = $rep;
         break;
     case 'uploadimage':
-       
         $postid = required_param('postid', PARAM_TEXT);
-
         if (!empty($_FILES)) {
-            $tempFile = $_FILES['attachmentfile']['tmp_name'][0];          //3
+            $tempFile = $_FILES['attachmentfile']['tmp_name'];          //3
             $targetPath = $CFG->dataroot . '/temp/'; //4
-            $file_name = $_FILES['attachmentfile']['name'][0];
-            $targetFile = $targetPath . $_FILES['attachmentfile']['name'][0];  //5
-            $LOGGER->info("=================");
-            $LOGGER->info(json_encode($targetFile));
-            $LOGGER->info(json_encode($tempFile));
-            $LOGGER->info("=================");
+            $file_name = $_FILES['attachmentfile']['name'];
+            $targetFile = $targetPath . $_FILES['attachmentfile']['name'];  //5
+
+          
             if (move_uploaded_file($tempFile, $targetFile)) {
                 $fs = get_file_storage();
                 $draftitemid = file_get_submitted_draft_itemid('socialwall');
-
                 $context = context_system::instance();
                 $file_record = array('contextid' => $context->id, 'component' => 'local_socialwall', 'filearea' => 'socialwall',
                     'itemid' => $postid, 'filepath' => '/', 'filename' => $file_name,
