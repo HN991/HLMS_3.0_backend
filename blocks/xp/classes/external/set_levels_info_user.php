@@ -37,7 +37,7 @@ use core_text;
  * @author     Frédéric Massart <fred@branchup.tech>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class set_levels_info extends external_api {
+class set_levels_info_user extends external_api {
 
     /**
      * External function parameters.
