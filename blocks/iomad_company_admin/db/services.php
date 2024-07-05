@@ -252,7 +252,7 @@ $functions = array(
         'classname' => 'block_iomad_company_admin_external',
         'methodname' => 'get_popular_courses',
         'classpath' => 'blocks/iomad_company_admin/externallib.php',
-        'description' => 'Get the list of assignments and quizes details where user enrolled courses',
+        'description' => 'Get the list of most popular courses',
         'type' => 'read',
     ),
 

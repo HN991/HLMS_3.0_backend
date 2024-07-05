@@ -2941,6 +2941,7 @@ class block_iomad_company_admin_external extends external_api {
 
             $progress = null;
             $completed = null;
+            $completion = null;
             $completionhascriteria = false;
             $completionusertracked = false;
 
@@ -2952,9 +2953,9 @@ class block_iomad_company_admin_external extends external_api {
                     $completionhascriteria = $completion->has_criteria();
                     $completionusertracked = $completion->is_tracked_user($userid);
                     $progress = \core_completion\progress::get_course_progress_percentage($course, $userid);
+                    $completion = \core_completion\progress::get_course_completion_count($course, $userid);
                 }
             }
-
             $lastaccess = null;
             // Check if last access is a hidden field.
             $hiddenfields = array_flip(explode(',', $CFG->hiddenuserfields));
@@ -2973,9 +2974,14 @@ class block_iomad_company_admin_external extends external_api {
             }
 
             // Query to get the user's enrolment deadline in a specific course
-            $userEnrolmentDeadlineQuery = "SELECT ue.timeend as deadline
+            $userEnrolmentDeadlineQuery = "SELECT ue.timeend as deadline,
+            CASE 
+                WHEN (cc.course) IS NOT NULL THEN 'Yes' 
+                ELSE 'No' 
+            END AS certificate
             FROM {user_enrolments} ue
             LEFT JOIN {enrol} e ON ue.enrolid = e.id
+            LEFT JOIN {customcert} cc ON e.courseid = cc.course
             WHERE ue.userid = :userid AND e.courseid = :courseid
             ORDER BY ue.id ASC";
 
@@ -3002,7 +3008,7 @@ class block_iomad_company_admin_external extends external_api {
           // Query to get upcoming activities (quizzes and assignments) for the user in a specific course
             $activities = array();
 
-            $userUpcomingActivitiesQuery = "SELECT 
+            $userGradebookQuery = "SELECT 
                         q.name, 
                         q.course, 
                         q.timeclose AS due_date, 
@@ -3040,7 +3046,7 @@ class block_iomad_company_admin_external extends external_api {
             
             $params2 = array('userid' => $userid,'userid1' => $userid,'userid2' => $userid,'userid3' => $userid,
             'userid4' => $userid,'courseid' => $course->id,'courseid1' => $course->id);
-            $details = $DB->get_records_sql($userUpcomingActivitiesQuery,$params2);
+            $details = $DB->get_records_sql($userGradebookQuery,$params2);
             
             foreach ($details as $detail) {
                 // Ensure 'grade' is always a number or null
@@ -3056,8 +3062,7 @@ class block_iomad_company_admin_external extends external_api {
                     'grade' => $grade,
                 );
             }
-     
-       
+
             $courseresult = [
                 'id' => $course->id,
                 'shortname' => $course->shortname,
@@ -3074,11 +3079,14 @@ class block_iomad_company_admin_external extends external_api {
                 'completionhascriteria' => $completionhascriteria,
                 'completionusertracked' => $completionusertracked,
                 'category' => $course->category,
+                'lessons' =>$completion['lessons'],
+                'completed_lessons' => $completion['completed'],
                 'progress' => $progress,
                 'completed' => $completed,
                 'startdate' => $course->startdate,
                 'enddate' => $course->enddate,
                 'deadline' =>$deadline->deadline,
+                'has_certificate' =>$deadline->certificate,
                 'marker' => $course->marker,
                 'lastaccess' => $lastaccess,
                 'isfavourite' => isset($favouritecourseids[$course->id]),
@@ -3125,11 +3133,14 @@ class block_iomad_company_admin_external extends external_api {
                     'completionhascriteria' => new external_value(PARAM_BOOL, 'If completion criteria is set.', VALUE_OPTIONAL),
                     'completionusertracked' => new external_value(PARAM_BOOL, 'If the user is completion tracked.', VALUE_OPTIONAL),
                     'category' => new external_value(PARAM_INT, 'course category id', VALUE_OPTIONAL),
+                    'lessons' => new external_value(PARAM_INT, 'total lessons count of the course'),
+                    'completed_lessons' => new external_value(PARAM_INT, 'completed lessons count of the course'),
                     'progress' => new external_value(PARAM_FLOAT, 'Progress percentage', VALUE_OPTIONAL),
                     'completed' => new external_value(PARAM_BOOL, 'Whether the course is completed.', VALUE_OPTIONAL),
                     'startdate' => new external_value(PARAM_INT, 'Timestamp when the course start', VALUE_OPTIONAL),
                     'enddate' => new external_value(PARAM_INT, 'Timestamp when the course end', VALUE_OPTIONAL),
                     'deadline' => new external_value(PARAM_INT, 'course deadline', VALUE_OPTIONAL),
+                    'has_certificate' => new external_value(PARAM_TEXT, 'check whether certificate has or not', VALUE_OPTIONAL),
                     'marker' => new external_value(PARAM_INT, 'Course section marker.', VALUE_OPTIONAL),
                     'lastaccess' => new external_value(PARAM_INT, 'Last access to the course (timestamp).', VALUE_OPTIONAL),
                     'isfavourite' => new external_value(PARAM_BOOL, 'If the user marked this course a favourite.', VALUE_OPTIONAL),
