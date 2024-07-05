@@ -28,7 +28,8 @@ switch ($action) {
        
         $title = required_param('post', PARAM_TEXT);
         $postType = required_param('postType', PARAM_TEXT);
-        $nodes = required_param('nodes', PARAM_TEXT);
+        //$nodes = required_param('nodes', PARAM_TEXT);
+        $nodes = array(5,9,11);
         $link = optional_param('link', '', PARAM_TEXT);
 
         $mimetype = "";
@@ -88,7 +89,7 @@ switch ($action) {
         }
 
         if ($rep) {
-            $nodes = json_decode($nodes);
+            //$nodes = json_decode($nodes);
             if (sizeof($nodes) > 0) {
                 foreach ($nodes as $node) {
                     $nodeData = new stdClass();
@@ -221,20 +222,18 @@ switch ($action) {
         $nodeid = required_param('nodeid', PARAM_INT);
         $end = required_param('end', PARAM_INT);
         $start = required_param('start', PARAM_INT);
-                //$feed_post=socialwall_helper::get_feeds($nodeid,$start,$end);
-                $curl = curl_init();
-                curl_setopt($curl, CURLOPT_URL,$CFG->wwwroot."/local/socialwall/getfeed.php");
-                curl_setopt($curl, CURLOPT_FOLLOWLOCATION, TRUE);
-                curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
-                curl_setopt($curl, CURLOPT_POSTREDIR, 3);
-                curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-                curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_1_1);
-                curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
-                $feed_post = curl_exec($curl);
-                curl_close ($curl);
-                $feed_post = json_decode($feed_post,true);
-
-        //var_dump($feed_post);        
+                $feed_post=socialwall_helper::get_feeds($nodeid,$start,$end);
+                // $curl = curl_init();
+                // curl_setopt($curl, CURLOPT_URL,$CFG->wwwroot."/local/socialwall/getfeed.php");
+                // curl_setopt($curl, CURLOPT_FOLLOWLOCATION, TRUE);
+                // curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
+                // curl_setopt($curl, CURLOPT_POSTREDIR, 3);
+                // curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
+                // curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_1_1);
+                // curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
+                // $feed_post = curl_exec($curl);
+                // curl_close ($curl);
+                $feed_post = json_decode($feed_post,true);   
         foreach ($feed_post as &$post){
             $type="";
             $courseid =0;

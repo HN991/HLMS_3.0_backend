@@ -8,7 +8,7 @@ defined('MOODLE_INTERNAL') || die();
 //require_once(dirname(__FILE__) . '/../../../fop-lib.php');
 //require_once(dirname(__FILE__) . '/../../course_pool/lib.php');
 //require_once(dirname(__FILE__) . '/../../hierarchy/lib.php');
-
+require_once "$CFG->dirroot/vendor/autoload.php";
 
 class socialwall_helper
 {
@@ -28,6 +28,7 @@ class socialwall_helper
         $data = [];
         $node = 0;
         $user = false;
+       
         switch ($event->eventname) {
             case '\core\event\course_assgined':
                 $getcourse = get_course($event->courseid);
@@ -87,7 +88,6 @@ class socialwall_helper
                 }
                 $getquiz = $DB->get_record('quiz', ["id" => $mod->instance]);
                 if ($certificate && $getquiz) {
-                    var_dump($getquiz);
                     $data = [
                         "actor" => $event->userid,
                         "verb" => "certificate_awarded",
@@ -127,7 +127,6 @@ class socialwall_helper
                 break;
         }
         $rep = self::add_stream($data, $user, $node);
-
         if ($rep) {
             switch ($event->eventname) {
                 case '\core\event\user_graded':
@@ -199,7 +198,9 @@ class socialwall_helper
     private static function add_stream($data, $user, $node = 0)
     {
         global $CFG;
-        $client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
+        // $client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
+        $client = new GetStream\Stream\Client('96dsjrvg3ad2', 'a8kxs3773bmqra4ekdbmxavhkh8423u7eptc3a22m6fw67t9tjzme5kz3xfuvw57');
+
         $return = false;
         if ($node == 0) {
             $h = explode('/', $user->hierarchy);
@@ -208,7 +209,7 @@ class socialwall_helper
             $h = $node;
         }
 
-        if ($h && sizeof($data) > 0) {
+        if ($h && sizeof($data) > 0) { 
             $feed = $client->feed('node', $h);
             $return = $feed->addActivity($data);
         }
@@ -248,11 +249,20 @@ class socialwall_helper
     public static function get_feeds($node,$start,$end)
     {
         global $CFG;
+        if($node == ""){
+            $node = $_POST['nodeid'];
+            $start = $_POST['start'];
+            $end = $_POST['end'];
+        }else{
+            $node = 1;
+            $start = 0;
+            $end = 5;
+        }
         $limit = $end - $start;
-        $client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
+        $client = new GetStream\Stream\Client('96dsjrvg3ad2', 'a8kxs3773bmqra4ekdbmxavhkh8423u7eptc3a22m6fw67t9tjzme5kz3xfuvw57');
         $feed = $client->feed('node', $node);
         $data = $feed->getActivities($start,$limit);
-        return $data["results"];
-        return json_decode($data);
+        echo json_encode($data['results']);
+
     }
 }
