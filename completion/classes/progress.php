@@ -86,7 +86,53 @@ class progress {
                 $completed += 1;
             };
         }
-
         return ($completed / $count) * 100;
+    }
+
+    public static function get_course_completion_count($course, $userid = 0) {
+        global $USER;
+
+        // Make sure we continue with a valid userid.
+        if (empty($userid)) {
+            $userid = $USER->id;
+        }
+
+        $completion = new \completion_info($course);
+
+        // First, let's make sure completion is enabled.
+        if (!$completion->is_enabled()) {
+            return null;
+        }
+
+        if (!$completion->is_tracked_user($userid)) {
+            return null;
+        }
+
+        // Before we check how many modules have been completed see if the course has.
+        if ($completion->is_course_complete($userid)) {
+            return 100;
+        }
+
+        // Get the number of modules that support completion.
+        $modules = $completion->get_activities();
+        $count = count($modules);
+        if (!$count) {
+            return null;
+        }
+
+        // Get the number of modules that have been completed.
+        $completed = 0;
+        foreach ($modules as $module) {
+            $data = $completion->get_data($module, true, $userid);
+            if (($data->completionstate == COMPLETION_INCOMPLETE) || ($data->completionstate == COMPLETION_COMPLETE_FAIL)) {
+                $completed += 0;
+            } else {
+                $completed += 1;
+            };
+        }
+      
+        $completion = array('lessons' => $count,'completed' => $completed, );
+       
+        return $completion;
     }
 }
