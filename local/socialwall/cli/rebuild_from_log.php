@@ -44,20 +44,24 @@ if ($rs) {
     }
 }
 
-$cetificates = $DB->get_records('local_certificate_issued', ["socialwall_updated" => 0]);
-if ($cetificates) {
-    foreach ($cetificates as $cetificate) {
-        $cetificate->eventname = '\core\event\user_graded';
-        socialwall_helper::postCreate($cetificate, 0);
-    }
-}
+// $cetificates = $DB->get_records('local_certificate_issued', ["socialwall_updated" => 0]);
+// if ($cetificates) {
+//     foreach ($cetificates as $cetificate) {
+//         $cetificate->eventname = '\core\event\user_graded';
+//         socialwall_helper::postCreate($cetificate, 0);
+//     }
+// }
 echo "==============cetificates===================";
 
 $socialwall = $DB->get_records('local_social_wall_post', ["sync_status" => 0, "deleted" => 0]);
+
+
 if ($socialwall) {
     foreach ($socialwall as $post) {
+      
         $nodes = $DB->get_records('local_social_wall_post_nodes', ["postid" => $post->id, "sync_status" => 0, "deleted" => 0]);
-        if (sizeof($nodes) > 0) {
+       
+       // if (sizeof($nodes) > 0) {
             foreach ($nodes as $node) {
                 $post->eventname = 'wall_post';
                 $post->node = $node->node;
@@ -75,7 +79,7 @@ if ($socialwall) {
                 $DB->update_record('local_social_wall_post', $post);
 
             }
-        }
+        //}
     }
 }
 

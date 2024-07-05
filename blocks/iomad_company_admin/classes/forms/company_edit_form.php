@@ -534,63 +534,63 @@ class company_edit_form extends \company_moodleform {
         }
 //}
         // Only show the certificate section if you have capability.
-        // if (iomad::has_capability('block/iomad_company_admin:company_edit_certificateinfo', $context)) {
-        //     $mform->addElement('header', 'certificatedesign', get_string('certificatedesign', 'block_iomad_company_admin'));
+        if (iomad::has_capability('block/iomad_company_admin:company_edit_certificateinfo', $context)) {
+            $mform->addElement('header', 'certificatedesign', get_string('certificatedesign', 'block_iomad_company_admin'));
 
-        //     $mform->addElement('advcheckbox', 'uselogo', get_string('company_uselogo', 'block_iomad_company_admin'), null, null, array(0,1));
-        //     $mform->addElement('filemanager', 'companycertificateseal',
-        //                         get_string('companycertificateseal', 'block_iomad_company_admin'), null,
-        //                         array('subdirs' => 0,
-        //                               'maxbytes' => 150 * 1024,
-        //                               'maxfiles' => 1,
-        //                               'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-        //     $mform->disabledIf('companycertificateseal', 'uselogo');
+            $mform->addElement('advcheckbox', 'uselogo', get_string('company_uselogo', 'block_iomad_company_admin'), null, null, array(0,1));
+            $mform->addElement('filemanager', 'companycertificateseal',
+                                get_string('companycertificateseal', 'block_iomad_company_admin'), null,
+                                array('subdirs' => 0,
+                                      'maxbytes' => 150 * 1024,
+                                      'maxfiles' => 1,
+                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+            $mform->disabledIf('companycertificateseal', 'uselogo');
 
-        //     $mform->addElement('advcheckbox', 'usesignature', get_string('company_usesignature', 'block_iomad_company_admin'), null, null, array(0,1));
-        //     $mform->addElement('filemanager', 'companycertificatesignature',
-        //                         get_string('companycertificatesignature', 'block_iomad_company_admin'), null,
-        //                         array('subdirs' => 0,
-        //                               'maxbytes' => 150 * 1024,
-        //                               'maxfiles' => 1,
-        //                               'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-        //     $mform->disabledIf('companycertificatesignature', 'usesignature');
+            $mform->addElement('advcheckbox', 'usesignature', get_string('company_usesignature', 'block_iomad_company_admin'), null, null, array(0,1));
+            $mform->addElement('filemanager', 'companycertificatesignature',
+                                get_string('companycertificatesignature', 'block_iomad_company_admin'), null,
+                                array('subdirs' => 0,
+                                      'maxbytes' => 150 * 1024,
+                                      'maxfiles' => 1,
+                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+            $mform->disabledIf('companycertificatesignature', 'usesignature');
 
-        //     $mform->addElement('advcheckbox', 'useborder', get_string('company_useborder', 'block_iomad_company_admin'), null, null, array(0,1));
-        //     $mform->addElement('filemanager', 'companycertificateborder',
-        //                         get_string('companycertificateborder', 'block_iomad_company_admin'), null,
-        //                         array('subdirs' => 0,
-        //                               'maxbytes' => 150 * 1024,
-        //                               'maxfiles' => 1,
-        //                               'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-        //     $mform->disabledIf('companycertificateborder', 'useborder');
+            $mform->addElement('advcheckbox', 'useborder', get_string('company_useborder', 'block_iomad_company_admin'), null, null, array(0,1));
+            $mform->addElement('filemanager', 'companycertificateborder',
+                                get_string('companycertificateborder', 'block_iomad_company_admin'), null,
+                                array('subdirs' => 0,
+                                      'maxbytes' => 150 * 1024,
+                                      'maxfiles' => 1,
+                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+            $mform->disabledIf('companycertificateborder', 'useborder');
 
-        //     $mform->addElement('advcheckbox', 'usewatermark', get_string('company_usewatermark', 'block_iomad_company_admin'), null, null, array(0,1));
-        //     $mform->addElement('filemanager', 'companycertificatewatermark',
-        //                         get_string('companycertificatewatermark', 'block_iomad_company_admin'), null,
-        //                         array('subdirs' => 0,
-        //                               'maxbytes' => 150 * 1024,
-        //                               'maxfiles' => 1,
-        //                               'accepted_types' => array('*.jpg', '*.gif', '*.png')));
-        //     $mform->disabledIf('companycertificatewatermark', 'usewatermark');
+            $mform->addElement('advcheckbox', 'usewatermark', get_string('company_usewatermark', 'block_iomad_company_admin'), null, null, array(0,1));
+            $mform->addElement('filemanager', 'companycertificatewatermark',
+                                get_string('companycertificatewatermark', 'block_iomad_company_admin'), null,
+                                array('subdirs' => 0,
+                                      'maxbytes' => 150 * 1024,
+                                      'maxfiles' => 1,
+                                      'accepted_types' => array('*.jpg', '*.gif', '*.png')));
+            $mform->disabledIf('companycertificatewatermark', 'usewatermark');
 
-        //     $mform->addElement('advcheckbox', 'showgrade', get_string('company_showgrade', 'block_iomad_company_admin'), null, null, array(0,1));
+            $mform->addElement('advcheckbox', 'showgrade', get_string('company_showgrade', 'block_iomad_company_admin'), null, null, array(0,1));
 
-        //     $mform->addHelpButton('companycertificateseal', 'companycertificateseal', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('companycertificatesignature', 'companycertificatesignature', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('companycertificateborder', 'companycertificateborder', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('companycertificatewatermark', 'companycertificatewatermark', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('uselogo', 'company_uselogo', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('usesignature', 'company_usesignature', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('useborder', 'company_useborder', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('usewatermark', 'company_usewatermark', 'block_iomad_company_admin');
-        //     $mform->addHelpButton('showgrade', 'company_showgrade', 'block_iomad_company_admin');
-        //     $mform->setDefault('uselogo', 1);
-        //     $mform->setDefault('usesignature', 1);
-        //     $mform->setDefault('useborder', 1);
-        //     $mform->setDefault('usewatermark', 1);
-        //     $mform->setDefault('showgrade', 1);
+            $mform->addHelpButton('companycertificateseal', 'companycertificateseal', 'block_iomad_company_admin');
+            $mform->addHelpButton('companycertificatesignature', 'companycertificatesignature', 'block_iomad_company_admin');
+            $mform->addHelpButton('companycertificateborder', 'companycertificateborder', 'block_iomad_company_admin');
+            $mform->addHelpButton('companycertificatewatermark', 'companycertificatewatermark', 'block_iomad_company_admin');
+            $mform->addHelpButton('uselogo', 'company_uselogo', 'block_iomad_company_admin');
+            $mform->addHelpButton('usesignature', 'company_usesignature', 'block_iomad_company_admin');
+            $mform->addHelpButton('useborder', 'company_useborder', 'block_iomad_company_admin');
+            $mform->addHelpButton('usewatermark', 'company_usewatermark', 'block_iomad_company_admin');
+            $mform->addHelpButton('showgrade', 'company_showgrade', 'block_iomad_company_admin');
+            $mform->setDefault('uselogo', 1);
+            $mform->setDefault('usesignature', 1);
+            $mform->setDefault('useborder', 1);
+            $mform->setDefault('usewatermark', 1);
+            $mform->setDefault('showgrade', 1);
 
-        // } else {
+         } else {
             $mform->addElement('hidden', 'companycertificateseal', $this->companyrecord->companycertificateseal);
             $mform->setType('companycertificateseal', PARAM_CLEAN);
             $mform->addElement('hidden', 'companycertificatesignature', $this->companyrecord->companycertificatesignature);
@@ -609,7 +609,7 @@ class company_edit_form extends \company_moodleform {
             $mform->setType('usewatermark', PARAM_INT);
             $mform->addElement('hidden', 'showgrade', $this->companyrecord->showgrade);
             $mform->setType('showgrade', PARAM_INT);
-        // }
+         }
         $submitlabel = null; // Default.
         if ($this->isadding) {
             $submitlabel = get_string('saveasnewcompany', 'block_iomad_company_admin');

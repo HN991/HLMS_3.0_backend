@@ -138,7 +138,7 @@ echo $OUTPUT->header();
 
 <div id="manage-socialwall">
     <div class="container-fluid" style="margin-top: 20px;">
-        <button type="button" id="add-slider" class="button_base" style="margin-bottom: 20px;">Manage Slider</button>
+        <!-- <button type="button" id="add-slider" class="button_base" style="margin-bottom: 20px;">Manage Slider</button> -->
         <div class="row">
             <div class="col-md-8">
                 <div class="input-group rediobtn" style="margin-top: 10px">
