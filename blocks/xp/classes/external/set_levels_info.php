@@ -59,15 +59,15 @@ class set_levels_info extends external_api {
      */
     public static function execute_parameters() {
         return new external_function_parameters([
-           // 'userid' => new external_value(PARAM_INT),
+            'companyid' => new external_value(PARAM_INT),
             'courseid' => new external_value(PARAM_INT),
         ]);
     }
 
-    public static function execute($courseid) {
+    public static function execute($companyid,$courseid) {
 
-        $params = self::validate_parameters(self::execute_parameters(), compact('courseid'));
-       // $userid = $params['userid'];
+        $params = self::validate_parameters(self::execute_parameters(), compact('companyid','courseid'));
+        $userid = $params['companyid'];
         $courseid = $params['courseid'];
         $db = di::get('db');
        // $sql = 'SELECT * FROM {block_xp} WHERE courseid = :courseid';
@@ -78,14 +78,12 @@ class set_levels_info extends external_api {
                 FROM {block_xp} x
                 JOIN {user} u
                 ON x.userid = u.id
-            WHERE courseid = :courseid';
+                Join {company_users} c
+                ON c.userid = u.id
+            WHERE courseid = :courseid AND companyid = :companyid';
                 $entries = $db->get_recordset_sql($sql, $params);
-  
-               
-
                 $level = new set_levels_info();
-                
-                
+
         $data = [];
         foreach ($entries as $entry) {
            
