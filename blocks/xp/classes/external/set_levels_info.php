@@ -59,15 +59,15 @@ class set_levels_info extends external_api {
      */
     public static function execute_parameters() {
         return new external_function_parameters([
-            'userid' => new external_value(PARAM_INT),
+           // 'userid' => new external_value(PARAM_INT),
             'courseid' => new external_value(PARAM_INT),
         ]);
     }
 
-    public static function execute($userid,$courseid) {
+    public static function execute($courseid) {
 
-        $params = self::validate_parameters(self::execute_parameters(), compact('userid','courseid'));
-        $userid = $params['userid'];
+        $params = self::validate_parameters(self::execute_parameters(), compact('courseid'));
+       // $userid = $params['userid'];
         $courseid = $params['courseid'];
         $db = di::get('db');
        // $sql = 'SELECT * FROM {block_xp} WHERE courseid = :courseid';
@@ -92,36 +92,69 @@ class set_levels_info extends external_api {
             $data[] = [
                 'id' => $entry->xid,
                 'userpic' => $entry->picture,
-                'name' => $entry->fname.''.$entry->lname,
+                'name' => $entry->fname." ".$entry->lname,
                 'userid' => $entry->userid,
                 'xp' => $entry->xp,
                 'courseid' => $entry->courseid,
-                'lvl' => $entry->lvl,
-                'progress' => "",  
-                'level'  => $level->get_user_level((int)$entry->xp),       
-
+                'lvl' => $level->get_user_level((int)$entry->xp,'lvl'),   
+                'levelName' => $level->get_user_level((int)$entry->xp,'levelName'),   
+                'balanceValue' => $level->get_user_level((int)$entry->xp,'balanceValue'),   
+                'progress'  => $level->get_user_level((int)$entry->xp,'progress'),     
             ];
         }
-
-   
-
-        
-
         return $data;
     }
 
+    function getValueByKey($array, $key) {
+        if (array_key_exists($key, $array)) {
+            return $array[$key];
+        } else {
+            return null; 
+        }
+    }
 
-    public function get_user_level($xp) {
+    function calculatePercentage($part, $whole) {
+        if ($whole != 0) {
+            return ($part / $whole) * 100;
+        } else {
+            return 0; 
+        }
+    }
+    
+
+    public function get_user_level($xp, $keyVal) {
         
         $config = \block_xp\di::get('config');
         $resolver = \block_xp\di::get('badge_url_resolver');
         $data = json_decode($config->get('levelsdata'), true);
 
-        
+      
             $levelsinfo = new algo_levels_info($data, $resolver);
-            $levelsinfo = $levelsinfo->get_level_from_xp($xp);
-         
-            
+            $level = new set_levels_info();
+            $levelsinfoXp = $levelsinfo->get_level_from_xp($xp);
+            //$getBadgeUrl =$levelsinfoXp->get_badge_url();            
+            $getLevel =$levelsinfoXp->get_level();
+            $levelName = $level->getValueByKey($data["name"], $getLevel);
+            $nextLevelvalue = $level->getValueByKey($data["xp"], $getLevel);
+            $balanceValue = $nextLevelvalue - $xp;
+            $progress = $level->calculatePercentage($xp, $nextLevelvalue);
+
+            switch ($keyVal) {
+                case 'lvl':
+                  return $getLevel;
+                  break;
+                case 'levelName':
+                  return $levelName;
+                  break;
+                case 'balanceValue':
+                  return $balanceValue;
+                  break;
+                case 'progress':
+                  return $progress;
+                  break;  
+                default:
+                 return "";
+              }
 
     }
 
@@ -141,10 +174,11 @@ class set_levels_info extends external_api {
                 'xp' => new external_value(PARAM_INT),
                 'courseid' => new external_value(PARAM_ALPHANUMEXT),
                 'lvl' => new external_value(PARAM_ALPHANUMEXT),
+                'levelName' => new external_value(PARAM_RAW),
+                'balanceValue' => new external_value(PARAM_INT),
                 'progress' => new external_value(PARAM_RAW),
-               // 'level' => new external_value(PARAM_RAW), 
             ])
         );
     }
-
+    
 }
