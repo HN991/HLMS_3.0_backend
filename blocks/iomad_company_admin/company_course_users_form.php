@@ -112,11 +112,17 @@ if ($coursesform->is_cancelled() || $usersform->is_cancelled() ||
 
     // Display the department selector.
     echo $output->display_tree_selector($company, $parentlevel, $linkurl, $urlparams, $departmentid);
-
+    echo html_writer::start_tag('div', array('class' => 'mt-3 mb-3'));
+    echo html_writer::start_tag('h3');
+    echo 'Assign Users to Courses';
+    echo html_writer::end_tag('h3');
+    echo html_writer::end_tag('div');
     echo html_writer::start_tag('div', array('class' => 'iomadclear'));
     if ($companyid > 0) {
         $coursesform->set_data($params);
-        echo $coursesform->display();
+         echo html_writer::start_tag('div', array('class' => 'pl-5'));
+         echo $coursesform->display();
+         echo html_writer::end_tag('div');
         if (!in_array('-1', $selectedcourses, true)) {
             if ($data = $coursesform->get_data() || empty($selectedcourses)) {
                  if (count($courses) > 0) {
