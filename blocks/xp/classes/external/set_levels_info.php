@@ -94,10 +94,10 @@ class set_levels_info extends external_api {
                 'userid' => $entry->userid,
                 'xp' => $entry->xp,
                 'courseid' => $entry->courseid,
-                'lvl' => $level->get_user_level((int)$entry->xp,'lvl'),   
-                'levelName' => $level->get_user_level((int)$entry->xp,'levelName'),   
-                'balanceValue' => $level->get_user_level((int)$entry->xp,'balanceValue'),   
-                'progress'  => $level->get_user_level((int)$entry->xp,'progress'),     
+                'lvl' => $level->get_user_level((int)$entry->xp,'lvl',$courseid),   
+                'levelName' => $level->get_user_level((int)$entry->xp,'levelName',$courseid),   
+                'balanceValue' => $level->get_user_level((int)$entry->xp,'balanceValue',$courseid),   
+                'progress'  => $level->get_user_level((int)$entry->xp,'progress',$courseid),     
             ];
         }
         return $data;
@@ -120,13 +120,20 @@ class set_levels_info extends external_api {
     }
     
 
-    public function get_user_level($xp, $keyVal) {
-        
+    public function get_user_level($xp, $keyVal, $courseid) {
+        global $DB;
+        $sql = "SELECT *
+            FROM {block_xp_config} 
+            WHERE courseid = $courseid";
+            $rs = $DB->get_recordset_sql($sql);
+            foreach ($rs as $row) {
+                $levelData = $row->levelsdata;
+            }
         $config = \block_xp\di::get('config');
         $resolver = \block_xp\di::get('badge_url_resolver');
-        $data = json_decode($config->get('levelsdata'), true);
+        $data = json_decode($levelData, true);
 
-      
+
             $levelsinfo = new algo_levels_info($data, $resolver);
             $level = new set_levels_info();
             $levelsinfoXp = $levelsinfo->get_level_from_xp($xp);
