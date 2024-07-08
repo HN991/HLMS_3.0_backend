@@ -3605,13 +3605,13 @@ pre {
 .table-warning,
 .table-warning > th,
 .table-warning > td {
-  background-color: #fbe8cd; }
+  background-color: #ffffff; }
 
 .table-warning th,
 .table-warning td,
 .table-warning thead th,
 .table-warning tbody + tbody {
-  border-color: #f7d4a3; }
+  border-color: #ffffff; }
 
 .table-hover .table-warning:hover {
   background-color: #f9ddb5; }
@@ -20717,7 +20717,7 @@ span[data-flexitour="container"][x-placement="right"], span[data-flexitour="cont
 
 @media (min-width: 576px) {
   #page.drawers .main-inner {
-    margin-top: 1.5rem; } }
+    margin-top: 1rem; } }
 
 @media (min-width: 768px) {
   #page.drawers {

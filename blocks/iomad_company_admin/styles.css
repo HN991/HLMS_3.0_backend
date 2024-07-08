@@ -152,8 +152,8 @@ border-radius: 10px;
 
 .dep_tree {
     padding: 20px;
-    background-color: #ddd;
-    border: 1px solid #666;
+    background-color: #dddddd75;
+    /* border: 1px solid #666; */
     border-radius: 5px;
 }
 

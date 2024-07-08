@@ -67,7 +67,7 @@ $url = new moodle_url('/enrol/manual/manage.php', ['enrolid' => $instance->id]);
 $title = get_string('managemanualenrolements', 'enrol_manual');
 
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('admin');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($title);
 $PAGE->set_heading($course->fullname);
 navigation_node::override_active_url(new moodle_url('/enrol/instances.php', ['id' => $course->id]));
@@ -181,14 +181,14 @@ $removeenabled = $canunenrol ? '' : 'disabled="disabled"';
 
   <table summary="" class="roleassigntable generaltable generalbox boxaligncenter" cellspacing="0">
     <tr>
-      <td id="existingcell">
-          <p><label for="removeselect"><?php print_string('enrolledusers', 'enrol'); ?></label></p>
-          <?php $currentuserselector->display() ?>
+    <td id="potentialcell">
+          <p><label for="addselect"><?php print_string('enrolcandidates', 'enrol'); ?></label></p>
+          <?php $potentialuserselector->display() ?>
       </td>
       <td id="buttonscell">
           <div id="addcontrols">
               <input class="btn btn-secondary" name="add" <?php echo $addenabled; ?> id="add" type="submit"
-                     value="<?php echo $OUTPUT->larrow() . '&nbsp;' . get_string('add'); ?>"
+                     value="<?php echo get_string('add'). '&nbsp;' . $OUTPUT->rarrow() ; ?>"
                      title="<?php print_string('add'); ?>" /><br />
 
               <div class="enroloptions">
@@ -207,14 +207,15 @@ $removeenabled = $canunenrol ? '' : 'disabled="disabled"';
 
           <div id="removecontrols">
               <input class="btn btn-secondary" name="remove" id="remove" <?php echo $removeenabled; ?> type="submit"
-                     value="<?php echo get_string('remove') . '&nbsp;' . $OUTPUT->rarrow(); ?>"
+                     value="<?php echo $OUTPUT->larrow() . '&nbsp;' . get_string('remove'); ?>"
                      title="<?php print_string('remove'); ?>" />
           </div>
       </td>
-      <td id="potentialcell">
-          <p><label for="addselect"><?php print_string('enrolcandidates', 'enrol'); ?></label></p>
-          <?php $potentialuserselector->display() ?>
+      <td id="existingcell">
+          <p><label for="removeselect"><?php print_string('enrolledusers', 'enrol'); ?></label></p>
+          <?php $currentuserselector->display() ?>
       </td>
+  
     </tr>
   </table>
 </div></form>
