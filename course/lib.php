@@ -542,6 +542,11 @@ function course_create_section($courseorid, $position = 0, $skipcheck = false) {
     global $DB;
     $courseid = is_object($courseorid) ? $courseorid->id : $courseorid;
 
+     // Ensure position is not 0 to avoid creating section 0
+     if ($position == 0) {
+        return null;
+    }
+
     // Find the last sectionnum among existing sections.
     if ($skipcheck) {
         $lastsection = $position - 1;
@@ -616,6 +621,12 @@ function course_create_sections_if_missing($courseorid, $sections) {
  */
 function course_add_cm_to_section($courseorid, $cmid, $sectionnum, $beforemod = null) {
     global $DB, $COURSE;
+
+    // Skip section 0 to prevent adding course modules to it
+    if ($sectionnum == 0) {
+        return null;
+    }
+    
     if (is_object($beforemod)) {
         $beforemod = $beforemod->id;
     }
@@ -2288,7 +2299,7 @@ function create_course($data, $editoroptions = NULL) {
     // We do not want to call course_create_sections_if_missing() because to avoid creating course cache.
     $numsections = isset($data->numsections) ? $data->numsections : 0;
     $existingsections = $DB->get_fieldset_sql('SELECT section from {course_sections} WHERE course = ?', [$newcourseid]);
-    $newsections = array_diff(range(0, $numsections), $existingsections);
+    $newsections = array_diff(range(1, $numsections), $existingsections);
     foreach ($newsections as $sectionnum) {
         course_create_section($newcourseid, $sectionnum, true);
     }
