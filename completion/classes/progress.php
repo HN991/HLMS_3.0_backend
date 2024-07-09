@@ -135,4 +135,63 @@ class progress {
        
         return $completion;
     }
-}
+
+    public static function get_yearly_course_completion_count($userid = 0) {
+        global $USER, $DB, $CFG;
+    
+        require_once($CFG->libdir . '/completionlib.php');
+    
+        // Make sure we continue with a valid userid.
+        if (empty($userid)) {
+            $userid = $USER->id;
+        }
+    
+        $courses = enrol_get_users_courses($userid, true, '*');
+        $currentYear = date('Y');
+        $yearlyCompletion = array_fill(1, 12, ['lessons' => 0, 'completed' => 0]);
+    
+        foreach ($courses as $course) {
+            $completion = new \completion_info($course);
+    
+            // Make sure completion is enabled and user is tracked.
+            if (!$completion->is_enabled() || !$completion->is_tracked_user($userid)) {
+                continue;
+            }
+    
+            // Get the number of modules that support completion.
+            $modules = $completion->get_activities();
+            $totalModules = count($modules);
+            if (!$totalModules) {
+                continue;
+            }
+    
+            for ($month = 1; $month <= 12; $month++) {
+                $completed = 0;
+                foreach ($modules as $module) {
+                    $data = $completion->get_data($module, true, $userid);
+                    if (($data->completionstate == COMPLETION_COMPLETE || $data->completionstate == COMPLETION_COMPLETE_PASS) && 
+                        date('m', $data->timemodified) == $month && date('Y', $data->timemodified) == $currentYear) {
+                        $completed += 1;
+                    }
+                }
+                
+                $yearlyCompletion[$month]['lessons'] += $totalModules;
+                $yearlyCompletion[$month]['completed'] += $completed;
+            }
+        }
+    
+        
+       // Format the result as a list of monthly completions.
+       $formattedCompletion = [];
+       foreach ($yearlyCompletion as $month => $data) {
+        $formattedCompletion[] = array(
+            'month' => $month,
+           // 'lessons' => $data['lessons'],
+            'completed' => $data['completed']
+        );
+    }
+    
+        return $formattedCompletion;
+    }
+    
+}    
