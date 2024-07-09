@@ -80,7 +80,7 @@ class set_levels_info extends external_api {
                 ON x.userid = u.id
                 Join {company_users} c
                 ON c.userid = u.id
-            WHERE courseid = :courseid AND companyid = :companyid';
+            WHERE courseid = :courseid AND companyid = :companyid ORDER BY x.xp DESC';
                 $entries = $db->get_recordset_sql($sql, $params);
                 $level = new set_levels_info();
 
