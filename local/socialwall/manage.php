@@ -17,7 +17,7 @@ $context = context_system::instance();
 //iomad::require_capability("moodle/user:manage", $context);
 
 $sitecontext = context_system::instance();
-//iomad::require_capability("local/socialwall:manage", $sitecontext);
+iomad::require_capability("local/socialwall:manage", $sitecontext);
 
 
 //$CFG->hierarchy_enable= false;
@@ -138,7 +138,7 @@ echo $OUTPUT->header();
 
 <div id="manage-socialwall">
     <div class="container-fluid" style="margin-top: 20px;">
-        <button type="button" id="add-slider" class="button_base" style="margin-bottom: 20px;">Manage Slider</button>
+        <!-- <button type="button" id="add-slider" class="button_base" style="margin-bottom: 20px;">Manage Slider</button> -->
         <div class="row">
             <div class="col-md-8">
                 <div class="input-group rediobtn" style="margin-top: 10px">
@@ -151,9 +151,9 @@ echo $OUTPUT->header();
                     <label class="radio-inline">
                         <input type="radio" name="optradio" class="radio-link" value="youtube">Youtube
                     </label>
-                    <label class="radio-inline">
+                    <!-- <label class="radio-inline">
                         <input type="radio" name="optradio" class="radio-link" value="course">Course
-                    </label>
+                    </label> -->
                 </div>
                 <div class="form-group">
                     <label for="post-title">Post </label>
@@ -636,17 +636,11 @@ $("#add-post").click(function () {
             data.form.append('postid', postid);
             data.form.append('sesskey', '<?php echo sesskey()?>');
         });
-
-        
-
         //$('#input-attachment').fileinput('upload');
-
         $('#input-attachment').on('filebatchuploadcomplete', function (event, preview, config, tags, extraData) {
-
-            
+  
             // var form = data.form, files = data.files, extra = data.extra,
             console.log('File Batch Uploaded', preview, config, tags, extraData);
-
             swal({
                 html:true,
                 title: "Post created successfully",
@@ -659,9 +653,11 @@ $("#add-post").click(function () {
     }
 
     function upload_attachment(outcome) {
-
         var formData = new FormData()
+        var files = $('#input-attachment')[0].files[0]; 
+        formData.append('attachmentfile', files); 
         formData.append('postid', outcome);
+        formData.append('sesskey', '<?php echo sesskey()?>');
             callfopFormdata("/local/socialwall/ajax.php","uploadimage",formData,function (rep) {
             swal({
                 html:true,
@@ -683,7 +679,6 @@ $("#add-post").click(function () {
             link:link
         }
         callfop("/local/socialwall/ajax.php","createpost",data,function (rep) {
-            console.log(rep);
             if(!rep.error){
                 if((postType =="attachment" || postType =="link") && filesCount>0){
                     upload_attachment(rep.outcome);

@@ -52,6 +52,7 @@ $services = array(
             'block_iomad_company_admin_update_courses',
             'block_iomad_company_admin_get_users_gradebook',
             'block_iomad_company_admin_get_popular_courses',
+            'block_iomad_company_admin_get_users_progress',
         ),
         'requiredcapability' => '',
         'restrictusers' => 1,
@@ -252,8 +253,16 @@ $functions = array(
         'classname' => 'block_iomad_company_admin_external',
         'methodname' => 'get_popular_courses',
         'classpath' => 'blocks/iomad_company_admin/externallib.php',
-        'description' => 'Get the list of assignments and quizes details where user enrolled courses',
+        'description' => 'Get the list of most popular courses',
         'type' => 'read',
     ),
-
+    
+    'block_iomad_company_admin_get_users_progress'=> array(
+        'classname' => 'block_iomad_company_admin_external',
+        'methodname' => 'get_users_progress',
+        'classpath' => 'blocks/iomad_company_admin/externallib.php',
+        'description' => 'Get monthly completeted activity count of the user',
+        'type' => 'read',
+    ),
+    
 );

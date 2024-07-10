@@ -62,7 +62,34 @@ $min_comments = 3;
 
 //*****************************************************************************************************************************
 ?>
+            <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.min.css" crossorigin="anonymous">
+    <link href="input_file/css/fileinput.css" media="all" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    <script src="input_file/js/plugins/buffer.min.js" type="text/javascript"></script>
+    <script src="input_file/js/plugins/filetype.min.js" type="text/javascript"></script>
+    <script src="input_file/js/plugins/piexif.js" type="text/javascript"></script>
+    <script src="input_file/js/plugins/sortable.js" type="text/javascript"></script>
+    <script src="input_file/js/locales/fr.js" type="text/javascript"></script>
+    <script src="input_file/js/locales/es.js" type="text/javascript"></script>
+
+
+    
+ <script src="<?php echo $CFG->wwwroot.'/local/socialwall/input_file/js/fileinput.js' ?>"></script> 
+<script src="<?php echo $CFG->wwwroot.'/local/socialwall/input_file/js/fileinput.min.js' ?>"></script>  
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"> 
+<script src="<?php echo $CFG->wwwroot.'/local/socialwall/jquery.dataTables.min.js' ?>"></script>
+<script src="<?php echo $CFG->wwwroot.'/local/socialwall/js/platform.js' ?>"></script>
+<link href="<?php echo $CFG->wwwroot.'/local/socialwall/jquery.dataTables.min.css' ?>" rel="stylesheet">
 
 <!-- styles starts -->
 
@@ -707,7 +734,8 @@ $min_comments = 3;
 
 <!-- ********* -->
 <script>
-    var nodeid =<?php echo $node->id;?>;
+    //var nodeid =<?php //echo $node->id;?>;
+    var nodeid ="";
     var userid = <?php echo $USER->id;?>;
     var userimage = "<?php echo $user_img; ?>";
     var username = "<?php echo $USER->firstname ." ". $USER->lastname ; ?>";
@@ -739,11 +767,12 @@ $min_comments = 3;
         data.nodeid = nodeid;
         data.start = start;
         data.end = end;
-        // console.log("getpost");
+         console.log("getpost");
         if(!wait){
             wait =true
             callfop("/local/socialwall/ajax.php", "getpost", data, function (rep) {
-                // console.log(rep);
+                console.log("==============rep==================");
+                console.log(rep);
                 wait =false;
                 if (!rep.error) {
 

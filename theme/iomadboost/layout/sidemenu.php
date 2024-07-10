@@ -117,16 +117,20 @@ if (iomad::has_capability('block/iomad_company_admin:coursemanagement_view', $sy
     $panes[3] = ['label' => get_string('coursemanagement', 'block_iomad_company_admin'),'category' => 'CourseAdmin', 'items' => [], 'selected' => $selected];
     $selected = false;
 }
-// if (iomad::has_capability('block/iomad_company_admin:licensemanagement_view', $systemcontext)) {
+
+
+// if (iomad::has_capability('local/socialwall:manage', $systemcontext)) {
 //     $tabs[] = [
-//         'category' => 'LicenseAdmin',
+//         'category' => 'tool',
 //         'icon' => 'fa-legal',
 //         'selected' => $selected,
-//         'label' => get_string('licensemanagement', 'block_iomad_company_admin')
+//         'label' => 'Socialwall'
 //     ];
-//     $panes[4] = ['label' => get_string('licensemanagement', 'block_iomad_company_admin'),'category' => 'LicenseAdmin', 'items' => [], 'selected' => $selected];
+//     $panes[4] = ['label' => 'Sccialwall','category' => 'tool', 'items' => [], 'selected' => $selected];
 //     $selected = false;
 // }
+
+
 // if (iomad::has_capability('block/iomad_company_admin:competencymanagement_view', $systemcontext)) {
 //     $tabs[] = [
 //         'category' => 'CompetencyAdmin',
@@ -259,6 +263,8 @@ $templatecontext = [
     'siteadmin' => is_siteadmin(),
     'dashboardLink' =>  new moodle_url('/my'),
     'siteadminLink' => new moodle_url('/admin/search.php'),
+    'socialwall' => new moodle_url('/local/socialwall/manage.php'),
+    
     
 ];
 echo $OUTPUT->render_from_template('theme_iomadboost/sidemenu', $templatecontext);

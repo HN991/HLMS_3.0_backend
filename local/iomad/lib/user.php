@@ -294,7 +294,7 @@ class company_user {
      * @param array $courseids
      * @return void
      */
-    public static function enrol($user, $courseids, $companyid=null, $rid = 0, $groupid = 0) {
+    public static function enrol($user, $courseids, $companyid=null, $rid = 0, $groupid = 0, $today = null, $timeend = null) {
         global $DB;
         // This function consists of code copied from uploaduser.php.
 
@@ -308,9 +308,10 @@ class company_user {
             $courseids = array($courseids);
         }
 
-        $today = time();
-        $today = make_timestamp(date('Y', $today), date('m', $today), date('d', $today), 0, 0, 0);
-
+        if ($today === null) {
+            $today = time();
+            $today = make_timestamp(date('Y', $today), date('m', $today), date('d', $today), 0, 0, 0);
+        }
         $manualcache  = array(); // Cache of used manual enrol plugins in each course.
 
         // We use only manual enrol plugin here, if it is disabled no enrol is done.
@@ -354,9 +355,9 @@ class company_user {
             }
             if ($rid) {
                 // Find duration.
-                if (!empty($manualcache[$courseid]->enrolperiod)) {
+                if ($timeend === null && !empty($manualcache[$courseid]->enrolperiod)) {
                     $timeend = $today + $manualcache[$courseid]->enrolperiod;
-                } else {
+                } else if ($timeend === null)  {
                     $timeend = 0;
                 }
                 if (!empty($manualcache[$courseid]->id) && !$DB->get_record('user_enrolments', array('userid' => $user->id, 'enrolid' => $manualcache[$courseid]->id))) {

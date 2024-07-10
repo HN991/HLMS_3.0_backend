@@ -808,7 +808,17 @@ class block_iomad_company_admin_external extends external_api {
             $courses = $comp->get_menu_courses($params['shared'], false, false, false);
             foreach ($courses as $courseid => $course) {
                 $imageUrl = \cache::make('core', 'course_image')->get($courseid);
-                $companycourses[$courseid] = (object) ['id' => $courseid, 'fullname' => $course,'courseimage'=>$imageUrl];
+                $activityCount = $DB->get_record_sql("SELECT count(module) as lesson_count,cm.course,
+                    CASE 
+                        WHEN (cc.course) IS NOT NULL THEN 'Yes' 
+                            ELSE 'No' 
+                    END AS certificate
+                    FROM {course_modules} cm
+                    LEFT JOIN {customcert} cc ON cm.course = cc.course
+                    WHERE cm.visible = 1 and cm.deletioninprogress = 0 and cm.section != 0 and cm.course = :courseid",
+                    ['courseid' => $courseid]);
+
+                $companycourses[$courseid] = (object) ['id' => $courseid, 'fullname' => $course,'courseimage'=>$imageUrl,'lesson_count'=>$activityCount->lesson_count,'has_certificate'=>$activityCount->certificate];
                 $customfieldsraw = $DB->get_records_sql("SELECT cfd.id, cff.name,cff.type,cff.configdata, cfd.value
                                                          FROM {customfield_data} cfd
                                                          JOIN {customfield_field} cff ON (cfd.fieldid = cff.id)
@@ -867,6 +877,8 @@ class block_iomad_company_admin_external extends external_api {
                                             'id' => new external_value(PARAM_INT, 'Course ID'),
                                             'fullname' => new external_value(PARAM_TEXT, 'Course full name'),
                                             'courseimage' =>  new external_value(PARAM_RAW, 'course image'),
+                                            'lesson_count' => new external_value(PARAM_INT, 'lesson count of the course'),
+                                            'has_certificate' => new external_value(PARAM_TEXT, 'check whether certificate has or not', VALUE_OPTIONAL),
                                             'customfields' => new external_multiple_structure(
                                                 new external_single_structure(
                                                     array(
@@ -2941,6 +2953,7 @@ class block_iomad_company_admin_external extends external_api {
 
             $progress = null;
             $completed = null;
+            $completion = null;
             $completionhascriteria = false;
             $completionusertracked = false;
 
@@ -2952,9 +2965,9 @@ class block_iomad_company_admin_external extends external_api {
                     $completionhascriteria = $completion->has_criteria();
                     $completionusertracked = $completion->is_tracked_user($userid);
                     $progress = \core_completion\progress::get_course_progress_percentage($course, $userid);
+                    $completion = \core_completion\progress::get_course_completion_count($course, $userid);
                 }
             }
-
             $lastaccess = null;
             // Check if last access is a hidden field.
             $hiddenfields = array_flip(explode(',', $CFG->hiddenuserfields));
@@ -2973,9 +2986,14 @@ class block_iomad_company_admin_external extends external_api {
             }
 
             // Query to get the user's enrolment deadline in a specific course
-            $userEnrolmentDeadlineQuery = "SELECT ue.timeend as deadline
+            $userEnrolmentDeadlineQuery = "SELECT ue.timeend as deadline,
+            CASE 
+                WHEN (cc.course) IS NOT NULL THEN 'Yes' 
+                ELSE 'No' 
+            END AS certificate
             FROM {user_enrolments} ue
             LEFT JOIN {enrol} e ON ue.enrolid = e.id
+            LEFT JOIN {customcert} cc ON e.courseid = cc.course
             WHERE ue.userid = :userid AND e.courseid = :courseid
             ORDER BY ue.id ASC";
 
@@ -3002,7 +3020,7 @@ class block_iomad_company_admin_external extends external_api {
           // Query to get upcoming activities (quizzes and assignments) for the user in a specific course
             $activities = array();
 
-            $userUpcomingActivitiesQuery = "SELECT 
+            $userGradebookQuery = "SELECT 
                         q.name, 
                         q.course, 
                         q.timeclose AS due_date, 
@@ -3040,7 +3058,7 @@ class block_iomad_company_admin_external extends external_api {
             
             $params2 = array('userid' => $userid,'userid1' => $userid,'userid2' => $userid,'userid3' => $userid,
             'userid4' => $userid,'courseid' => $course->id,'courseid1' => $course->id);
-            $details = $DB->get_records_sql($userUpcomingActivitiesQuery,$params2);
+            $details = $DB->get_records_sql($userGradebookQuery,$params2);
             
             foreach ($details as $detail) {
                 // Ensure 'grade' is always a number or null
@@ -3056,8 +3074,7 @@ class block_iomad_company_admin_external extends external_api {
                     'grade' => $grade,
                 );
             }
-     
-       
+
             $courseresult = [
                 'id' => $course->id,
                 'shortname' => $course->shortname,
@@ -3074,11 +3091,14 @@ class block_iomad_company_admin_external extends external_api {
                 'completionhascriteria' => $completionhascriteria,
                 'completionusertracked' => $completionusertracked,
                 'category' => $course->category,
+                'lessons' =>$completion['lessons'],
+                'completed_lessons' => $completion['completed'],
                 'progress' => $progress,
                 'completed' => $completed,
                 'startdate' => $course->startdate,
                 'enddate' => $course->enddate,
                 'deadline' =>$deadline->deadline,
+                'has_certificate' =>$deadline->certificate,
                 'marker' => $course->marker,
                 'lastaccess' => $lastaccess,
                 'isfavourite' => isset($favouritecourseids[$course->id]),
@@ -3125,11 +3145,14 @@ class block_iomad_company_admin_external extends external_api {
                     'completionhascriteria' => new external_value(PARAM_BOOL, 'If completion criteria is set.', VALUE_OPTIONAL),
                     'completionusertracked' => new external_value(PARAM_BOOL, 'If the user is completion tracked.', VALUE_OPTIONAL),
                     'category' => new external_value(PARAM_INT, 'course category id', VALUE_OPTIONAL),
+                    'lessons' => new external_value(PARAM_INT, 'total lessons count of the course'),
+                    'completed_lessons' => new external_value(PARAM_INT, 'completed lessons count of the course'),
                     'progress' => new external_value(PARAM_FLOAT, 'Progress percentage', VALUE_OPTIONAL),
                     'completed' => new external_value(PARAM_BOOL, 'Whether the course is completed.', VALUE_OPTIONAL),
                     'startdate' => new external_value(PARAM_INT, 'Timestamp when the course start', VALUE_OPTIONAL),
                     'enddate' => new external_value(PARAM_INT, 'Timestamp when the course end', VALUE_OPTIONAL),
                     'deadline' => new external_value(PARAM_INT, 'course deadline', VALUE_OPTIONAL),
+                    'has_certificate' => new external_value(PARAM_TEXT, 'check whether certificate has or not', VALUE_OPTIONAL),
                     'marker' => new external_value(PARAM_INT, 'Course section marker.', VALUE_OPTIONAL),
                     'lastaccess' => new external_value(PARAM_INT, 'Last access to the course (timestamp).', VALUE_OPTIONAL),
                     'isfavourite' => new external_value(PARAM_BOOL, 'If the user marked this course a favourite.', VALUE_OPTIONAL),
@@ -3238,6 +3261,92 @@ class block_iomad_company_admin_external extends external_api {
     public static function get_popular_courses_returns() {
         return new external_multiple_structure(course_summary_exporter::get_read_structure(), 'Courses');
     }
+
+       /**
+     * Returns description of method parameters
+     *
+     * @return external_function_parameters
+     */
+    public static function get_users_progress_parameters() {
+        return new external_function_parameters(
+            array(
+                'userid' => new external_value(PARAM_INT, 'user id'),
+                'returnusercount' => new external_value(PARAM_BOOL,
+                        'Include count of activities completed by users for each course? This can add several seconds to the response time'
+                            . ' if a user is on several large courses, so set this to false if the value will not be used to'
+                            . ' improve performance.',
+                        VALUE_DEFAULT, true),
+            )
+        );
+    }
+
+    /**
+     * Get count of activities user completed (only active enrolments are returned).
+     * Please note the current user must be able to access the course, otherwise the course is not included.
+     *
+     * @param int $userid
+     * @param bool $returnusercount
+     * @return array of courses
+     */
+    public static function get_users_progress($userid, $returnusercount = true) {
+        global $CFG, $USER, $DB;
+
+        require_once($CFG->dirroot . '/course/lib.php');
+        require_once($CFG->dirroot . '/user/lib.php');
+        require_once($CFG->libdir . '/completionlib.php');
+
+        // Do basic automatic PARAM checks on incoming data, using params description
+        // If any problems are found then exceptions are thrown with helpful error messages
+        $params = self::validate_parameters(self::get_users_progress_parameters(),
+                ['userid' => $userid, 'returnusercount' => $returnusercount]);
+        $userid = $params['userid'];
+        $returnusercount = $params['returnusercount'];
+       
+        $completion = \core_completion\progress::get_yearly_course_completion_count($userid);
+        $result = array();
+
+        // Get user data including last access to courses.
+       // $user = get_complete_user_data('id', $userid);
+        $sameuser = $USER->id == $userid;
+
+            $courseresult = [
+                'userid' => $userid,
+                'year' => date('Y'),
+                'monthly_completion' => $completion,
+            ];
+
+            $result[] = $courseresult;
+    
+        return $result;
+    }
+
+    /**
+     * Returns description of method result value
+     *
+     * @return external_description
+     */
+    public static function get_users_progress_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                   'userid' => new external_value(PARAM_INT, 'user id'),
+                    'year' => new external_value(PARAM_INT, 'year'),
+                    'monthly_completion' => new external_multiple_structure(
+                        new external_single_structure(
+                            array(
+                                'month' => new external_value(PARAM_INT, 'month'),
+                               // 'lessons' => new external_value(PARAM_INT, 'total lessons count of the course'),
+                                'completed' => new external_value(PARAM_INT, 'completed lessons count of the course'),
+                            )
+                        )
+                    ),
+                  
+                )
+            )
+        );
+    }
+
+
 
 
 }
