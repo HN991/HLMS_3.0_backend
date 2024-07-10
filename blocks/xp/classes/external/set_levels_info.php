@@ -33,6 +33,7 @@ use block_xp\local\utils\user_utils;
 use block_xp\di; 
 use block_xp\local\xp\levels_info; 
 use block_xp\local\xp\algo_levels_info;
+use user_picture;
 /**
  * External function.
  *
@@ -65,15 +66,14 @@ class set_levels_info extends external_api {
     }
 
     public static function execute($companyid,$courseid) {
+        global $PAGE;
 
         $params = self::validate_parameters(self::execute_parameters(), compact('companyid','courseid'));
         $userid = $params['companyid'];
         $courseid = $params['courseid'];
         $db = di::get('db');
-       // $sql = 'SELECT * FROM {block_xp} WHERE courseid = :courseid';
-        //$entries = $db->get_recordset_sql($sql, $params);
 
-                $sql = 'SELECT u.id as usid, u.picture, u.firstname as fname, u.lastname as lname, u.firstnamephonetic, u.lastnamephonetic, u.middlename, 
+                $sql = 'SELECT u.id as id, u.picture, u.firstname as fname, u.lastname as lname, u.firstnamephonetic, u.lastnamephonetic, u.middlename, 
                 u.alternatename, u.imagealt, u.username, x.xp, x.lvl,x.courseid, x.id as xid,x.userid
                 FROM {block_xp} x
                 JOIN {user} u
@@ -86,10 +86,13 @@ class set_levels_info extends external_api {
 
         $data = [];
         foreach ($entries as $entry) {
-           
+
+            $userpicture = new user_picture($entry);
+            $userpicture->size = 1; 
+            $profileimageurl = $userpicture->get_url($PAGE);
             $data[] = [
                 'id' => $entry->xid,
-                'userpic' => $entry->picture,
+                'userpic' => $profileimageurl->out(false),
                 'name' => $entry->fname." ".$entry->lname,
                 'userid' => $entry->userid,
                 'xp' => $entry->xp,
