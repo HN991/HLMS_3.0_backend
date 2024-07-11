@@ -30,7 +30,9 @@ require_once($CFG->libdir.'/formslib.php');
 require_once('lib.php');
 
 class admin_uploaduser_form1 extends company_moodleform {
+
     public function definition () {
+
         global $CFG, $USER;
         $mform =& $this->_form;
         $mform->addElement('html', '<section class="content">
@@ -49,11 +51,18 @@ class admin_uploaduser_form1 extends company_moodleform {
                       <div class="col-sm-10">
                         <div class="form-group">');
 
+        $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+        $url = new moodle_url('example.csv');
+        $link = html_writer::link($url, 'example.csv');
+        $mform->addElement('static', 'examplecsv', get_string('examplecsv', 'tool_uploaduser'), $link);
+        $mform->addHelpButton('examplecsv', 'examplecsv', 'tool_uploaduser');
+
 
         $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
         $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
         $mform->addElement('filepicker', 'userfile', 'file <div  style="color:red;">  &nbsp; *</div>', null, array('accepted_types' => array('.csv')));
         $mform->addRule('userfile', null, 'required');
+  
 
         $choices = csv_import_reader::get_delimiter_list();
         $mform->addElement('select', 'delimiter_name', get_string('csvdelimiter', 'tool_uploaduser'), $choices);
