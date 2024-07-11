@@ -38,7 +38,7 @@ class user_editadvanced_form extends moodleform {
      * Define the form.
      */
     public function definition() {
-        global $USER, $CFG, $COURSE;
+        global $USER, $CFG, $COURSE, $PAGE;
 
         $mform = $this->_form;
         $editoroptions = null;
@@ -52,6 +52,29 @@ class user_editadvanced_form extends moodleform {
         $user = $this->_customdata['user'];
         $userid = $user->id;
 
+        
+                  
+
+        $mform->addElement('html', '<section class="content">
+        <div class="container-fluid">
+          <div class="row">
+          
+            <div class="col-md-12">
+              <div class="card card-warning">
+                <div class="card-header" style="background-color: #ced4da">
+                  <h3 class="card-title">Editing User ( '.$userfullname     = fullname($user, true).')
+                  </h3>
+                </div>
+                <div class="card-body">
+        
+                    <div class="row">
+                      <div class="col-sm-10">
+                        <div class="form-group">');
+                        
+                     
+       
+
+        
         // Accessibility: "Required" is bad legend text.
         $strgeneral  = get_string('general');
         $strrequired = get_string('required');
@@ -165,6 +188,15 @@ class user_editadvanced_form extends moodleform {
         $this->add_action_buttons(false, $btnstring);
 
         $this->set_data($user);
+
+        $mform->addElement('html', '</div>
+        
+
+      </div>
+    </div>
+    </div>
+    </div>
+    </div>');
     }
 
     /**

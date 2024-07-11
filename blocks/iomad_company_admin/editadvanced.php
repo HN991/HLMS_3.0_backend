@@ -60,7 +60,7 @@ $PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 
 // Set the page heading.
-$PAGE->set_heading(get_string('myhome') . " - $linktext");
+//$PAGE->set_heading(get_string('myhome') . " - $linktext");
 if (empty($CFG->defaulthomepage)) {
     $PAGE->navbar->add(get_string('dashboard', 'block_iomad_company_admin'), new moodle_url($CFG->wwwroot . '/my'));
 }
@@ -148,6 +148,7 @@ if ($user->id !== -1) {
                                 'maxfiles'       => 1,
                                 'accepted_types' => 'web_image');
 }
+
 // Create form.
 $userform = new \block_iomad_company_admin\forms\user_editadvanced_form(null, array('editoroptions' => $editoroptions,
                                                    'companyid' => $companyid,
@@ -288,7 +289,7 @@ if ($user->id == -1 or ($user->id != $USER->id)) {
         } else {
         echo $OUTPUT->header();
         $userfullname = fullname($user, true);
-        echo $OUTPUT->heading($userfullname);
+        //echo $OUTPUT->heading($userfullname);
     }
 } else if (!empty($USER->newadminuser)) {
     $strinstallation = get_string('installation', 'install');
