@@ -63,7 +63,7 @@ $urlparams = array('companyid' => $companyid);
 if ($returnurl) {
     $urlparams['returnurl'] = $returnurl;
 }
-$dashboardurl = new moodle_url('/blocks/iomad_company_admin/index.php', $urlparams);
+$dashboardurl = new moodle_url('/my', $urlparams);
 
 /* next line copied from /course/edit.php */
 $editoroptions = array('maxfiles' => EDITOR_UNLIMITED_FILES,
