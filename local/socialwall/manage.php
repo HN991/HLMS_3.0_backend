@@ -42,10 +42,11 @@ $departmentslist = company::get_all_departments($company->id);
 $parentlevel = company::get_company_parentnode($companyid);
 $departmenttree = company::get_all_subdepartments_raw($parentlevel->id);
 
+$sql = "SELECT * FROM {course}";
+
+$courses = $DB->get_records_sql($sql);
 
 
-
-//$courses = get_assignable_courses();
 echo $OUTPUT->header();
 ?>
 <style>
@@ -151,9 +152,9 @@ echo $OUTPUT->header();
                     <label class="radio-inline">
                         <input type="radio" name="optradio" class="radio-link" value="youtube">Youtube
                     </label>
-                    <!-- <label class="radio-inline">
+                    <label class="radio-inline">
                         <input type="radio" name="optradio" class="radio-link" value="course">Course
-                    </label> -->
+                    </label>
                 </div>
                 <div class="form-group">
                     <label for="post-title">Post </label>
@@ -208,43 +209,33 @@ echo $OUTPUT->header();
 <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 <!------ Include the above in your HEAD tag ---------->
 
+
+
+
+
 <div class="container" style="margin-top:30px;">
     <div class="row">
         <div class="col-md-4">
-        
-       <?php //var_dump($departmenttree->children); ?>
-
             <ul id="tree1">
-
-                <li><a href="#"><?php echo $departmenttree->name ?></a>
-
+               
+                <li><a href="<?php echo $departmenttree->id ?>"><?php echo $departmenttree->name ?></a>
                    <?php foreach ($departmenttree->children as $childcompany) { ?>
-
-                    
                    <ul>
-                        
-                        <li><a href="#"><?php echo $childcompany->name; ?></a>
+                        <li><a href="<?php echo $childcompany->id ?>"><?php echo $childcompany->name; ?></a>
                         <?php if(!empty($childcompany->children)){ 
                             foreach ($childcompany->children as $child) {
                             ?>
                             <ul>
-                                <li><a href="#"><?php echo $child->name ?></a></li>
+                                <li><a href="<?php echo $child->id ?>"><?php echo $child->name ?></a></li>
                             </ul>
                          <?php } } ?>
-
                         </li>
-
                     </ul>
-
-
-                    
                     <?php } ?>
-
                 </li>
             </ul>
         </div>
-        
-        
+
     </div>
 
             </div>
@@ -308,6 +299,17 @@ echo $OUTPUT->header();
 <script src="<?php echo $CFG->wwwroot.'/local/socialwall/js/platform.js' ?>"></script>
 <link href="<?php echo $CFG->wwwroot.'/local/socialwall/jquery.dataTables.min.css' ?>" rel="stylesheet">
 <script>
+ var values = [];
+$(document).ready(function() {
+   
+    $('a').click(function(e) {
+        e.preventDefault();
+        var hrefValue = $(this).attr('href');
+        values.push(hrefValue);
+        console.log(values);
+    });
+});
+
 $.fn.extend({
     treed: function (o) {
       
@@ -343,14 +345,12 @@ $.fn.extend({
       tree.find('.branch .indicator').each(function(){
         $(this).on('click', function () {
             $(this).closest('li').click();
-           
         });
       });
         //fire event to open branch if the li contains an anchor instead of text
         tree.find('.branch>a').each(function () {
             $(this).on('click', function (e) {
                 $(this).closest('li').click();
-              
                 e.preventDefault();
             });
         });
@@ -358,7 +358,6 @@ $.fn.extend({
         tree.find('.branch>button').each(function () {
             $(this).on('click', function (e) {
                 $(this).closest('li').click();
-                
                 e.preventDefault();
             });
         });
@@ -374,7 +373,6 @@ $("#add-post").click(function () {
         var posetTitle=  $("#post-title").val();
         var link=  $("#link").val();
         var posttype= postType;
-
        // if(posetTitle !="" && SELECTEDNODES.length >0){
             if(posetTitle !=""){
             //var filesCount = $('#input-attachment').fileinput('getFilesCount');
@@ -385,7 +383,6 @@ $("#add-post").click(function () {
                 $(".filesCount-messag").css("display","none");
             }else if(posttype == "course"){
                 link = $("#course-select").val();
-                console.log(link);
                 create_post(posetTitle,posttype,link,filesCount)
             }else if(link !="" && posttype != "attachment"){
                 create_post(posetTitle,posttype,link,filesCount)
@@ -427,8 +424,6 @@ $("#add-post").click(function () {
                     "data": "Actions",
                     "defaultContent": '',
                     "render": function (data, type, row) {
-                        console.log("================row===============");
-                        console.log(row);
                         var html = "<div  class='btn-action-div'>";
                         //html = html + '<a href="#" id="editPost" data-toggle="tooltip" title="User edit"><span class="glyphicon glyphicon-edit" ></span></a>' +
                         html = html + '<a href="#" id="deletePost" style="margin: 33px;" data-toggle="tooltip" title="Post delete"><span class="glyphicon glyphicon-trash" ></span></a>' +
@@ -468,7 +463,6 @@ $("#add-post").click(function () {
             function (isConfirm) {
                 if (isConfirm) {
                     callfop('/local/socialwall/ajax.php', 'deletepost', req, function (ret) {
-                        console.log(ret);
                         if (ret.error == false) {
                             swal("Deleted!", "Post has been deleted.", "success");
                             table.ajax.reload();
@@ -495,7 +489,6 @@ $("#add-post").click(function () {
     //    ======================================================================js tree ==============================
     var postType='link';
     $(".radio-link").change(function(){
-            console.log(this.value);
 
             if(this.value =="attachment"){
                 $("#attachment-div").removeClass("divdisable");
@@ -592,33 +585,6 @@ $("#add-post").click(function () {
     }
 
     //    ======================================================================js tree end===========================
-
-    $("#add-post123").click(function () {
-        
-        alert("ccccc");
-        var posetTitle=  $("#post-title").val();
-        var link=  $("#link").val();
-        var posttype= postType;
-
-        if(posetTitle !="" && SELECTEDNODES.length >0){
-            var filesCount = $('#input-attachment').fileinput('getFilesCount');
-            if(filesCount>0 && posttype == "attachment"){
-                $("#input-attachment").prop("disabled",true).addClass('disabled');
-                    create_post(posetTitle,posttype,"",filesCount)
-                $(".filesCount-messag").css("display","none");
-            }else if(posttype == "course"){
-                link = $("#course-select").val();
-                console.log(link);
-                create_post(posetTitle,posttype,link,filesCount)
-            }else if(link !="" && posttype != "attachment"){
-                create_post(posetTitle,posttype,link,filesCount)
-            }else{
-                swal("Required field missing");
-            }
-        }else{
-                swal("Required field missing");
-        }
-    });
     $("#input-attachment").fileinput({
         uploadUrl: "<?php echo $CFG->wwwroot?>/local/socialwall/ajax.php",
         uploadAsync: true,
@@ -671,11 +637,10 @@ $("#add-post").click(function () {
     }
 
     function create_post(posetTitle,postType,link,filesCount) {
-        
         var data = {
             post:posetTitle,
             postType:postType,
-            nodes:JSON.stringify(SELECTEDNODES),
+            nodes:values,
             link:link
         }
         callfop("/local/socialwall/ajax.php","createpost",data,function (rep) {

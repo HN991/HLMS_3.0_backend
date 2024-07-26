@@ -28,10 +28,9 @@ switch ($action) {
        
         $title = required_param('post', PARAM_TEXT);
         $postType = required_param('postType', PARAM_TEXT);
-        //$nodes = required_param('nodes', PARAM_TEXT);
-        $nodes = array(5,9,11);
+        $nodes = required_param('nodes', PARAM_TEXT);
+        $nodes = array_unique($nodes);
         $link = optional_param('link', '', PARAM_TEXT);
-
         $mimetype = "";
         if ($postType == "attachment") {
 //            $tempFile = $_FILES['attachmentfile']['tmp_name'];          //3
