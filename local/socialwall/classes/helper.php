@@ -52,7 +52,7 @@ class socialwall_helper
                 $user = $_to;
                 break;
 
-            case '\core\event\badge_awarded':
+            case '\core\event\badge_awarded1':
                 $getcourse = get_course($event->courseid);
                 $_to = self::ger_user_byid($event->userid);
                 $other = unserialize($event->other);
@@ -248,20 +248,27 @@ class socialwall_helper
 
     public static function get_feeds($node,$start,$end)
     {
+
         global $CFG;
         if($node == ""){
             $node = $_POST['nodeid'];
             $start = $_POST['start'];
             $end = $_POST['end'];
         }else{
-            $node = 1;
+            $node = 5;
             $start = 0;
             $end = 5;
         }
+        
         $limit = $end - $start;
         $client = new GetStream\Stream\Client('96dsjrvg3ad2', 'a8kxs3773bmqra4ekdbmxavhkh8423u7eptc3a22m6fw67t9tjzme5kz3xfuvw57');
+
+
         $feed = $client->feed('node', $node);
+       
+        
         $data = $feed->getActivities($start,$limit);
+       
         echo json_encode($data['results']);
 
     }

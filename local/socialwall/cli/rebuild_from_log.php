@@ -60,7 +60,6 @@ if ($socialwall) {
     foreach ($socialwall as $post) {
       
         $nodes = $DB->get_records('local_social_wall_post_nodes', ["postid" => $post->id, "sync_status" => 0, "deleted" => 0]);
-       
        // if (sizeof($nodes) > 0) {
             foreach ($nodes as $node) {
                 $post->eventname = 'wall_post';
