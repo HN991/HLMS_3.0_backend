@@ -1,8 +1,8 @@
 <?php
 require_once('../../config.php');
 //require_once($CFG->dirroot . '/fop-lib.php');
-//$PAGE->requires->css(new moodle_url("$CFG->wwwroot/local/socialwall/src/images-grid.css"));
-//$PAGE->requires->js(new moodle_url("$CFG->wwwroot/local/socialwall/src/images-grid.js"), false);
+$PAGE->requires->css(new moodle_url("$CFG->wwwroot/local/socialwall/src/images-grid.css"));
+$PAGE->requires->js(new moodle_url("$CFG->wwwroot/local/socialwall/src/images-grid.js"), false);
 
 
 // for feeds
@@ -775,9 +775,10 @@ $min_comments = 3;
                 console.log(rep);
                 wait =false;
                 if (!rep.error) {
-
-                    // console.log(rep);
+                     console.log(rep);
+                     
                     if(rep.outcome.length >0){
+                    
                         for (var i = 0; i < rep.outcome.length; i++) {
                             var post = rep.outcome[i];
                             // console.log(post);
@@ -942,8 +943,7 @@ $min_comments = 3;
                         <h4 style='font-weight:600'>${feed_post['activities'][0]['title']}</h4>
                     </div>
 
-                ${setcomment_likes_bar(feed_post)}
-                ${post_comments(feed_post)}
+              
                 </div>
             </div>`;
      return posthtml;

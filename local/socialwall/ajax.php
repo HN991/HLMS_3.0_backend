@@ -221,18 +221,32 @@ switch ($action) {
         $nodeid = required_param('nodeid', PARAM_INT);
         $end = required_param('end', PARAM_INT);
         $start = required_param('start', PARAM_INT);
-                $feed_post=socialwall_helper::get_feeds($nodeid,$start,$end);
-                // $curl = curl_init();
-                // curl_setopt($curl, CURLOPT_URL,$CFG->wwwroot."/local/socialwall/getfeed.php");
-                // curl_setopt($curl, CURLOPT_FOLLOWLOCATION, TRUE);
-                // curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
-                // curl_setopt($curl, CURLOPT_POSTREDIR, 3);
-                // curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
-                // curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_1_1);
-                // curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
-                // $feed_post = curl_exec($curl);
-                // curl_close ($curl);
-                $feed_post = json_decode($feed_post,true);   
+                $curl = curl_init();
+                curl_setopt($curl, CURLOPT_URL,$CFG->wwwroot."/local/socialwall/getfeed.php");
+                 
+                
+                        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+                
+                        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+                
+                        curl_setopt($curl, CURLOPT_VERBOSE, true);
+                
+                        curl_setopt($curl, CURLOPT_FOLLOWLOCATION, TRUE);
+                
+                        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, "POST");
+                
+                        curl_setopt($curl, CURLOPT_POSTREDIR, 3);
+                
+                        curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
+                
+                        curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_2TLS);
+                        curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
+                 
+                
+                        $response = curl_exec($curl);
+                
+                        $feed_post = json_decode($response, true);
+
         foreach ($feed_post as &$post){
             $type="";
             $courseid =0;
@@ -251,18 +265,18 @@ switch ($action) {
                     $type = "post";
                 }
 
-                $likes =local_socialwall_get_likes($post["activities"][0]["object"]);
-                $post["likes"]=$likes["count"];
-                $comments = local_socialwall_get_comment($post["activities"][0]["object"]);
-                $post["comments_count"]=sizeof($comments);
-                $post["islike"]=$likes["liked"];
-                $arrcommnet=[];
-                foreach ($comments as $comment){
-                    $image =get_post_image("user",0,$comment->created_by,0,0,0);
-                    $comment->avatar =$image[0]["image"];
-                    $arrcommnet[]=$comment;
-                }
-                $post["comments"]=$arrcommnet;
+                // $likes =local_socialwall_get_likes($post["activities"][0]["object"]);
+                // $post["likes"]=$likes["count"];
+                // $comments = local_socialwall_get_comment($post["activities"][0]["object"]);
+                // $post["comments_count"]=sizeof($comments);
+                // $post["islike"]=$likes["liked"];
+                // $arrcommnet=[];
+                // foreach ($comments as $comment){
+                //     $image =get_post_image("user",0,$comment->created_by,0,0,0);
+                //     $comment->avatar =$image[0]["image"];
+                //     $arrcommnet[]=$comment;
+                // }
+                // $post["comments"]=$arrcommnet;
             }
 
             $batchid =0;
@@ -280,7 +294,7 @@ switch ($action) {
 
             $userid =0;
 
-            $LOGGER->info($type ." | ".$post["verb"]." | ".$courseid." | ".$userid." | ".$postid." | ".$batchid." | ".$certificate);
+            //$LOGGER->info($type ." | ".$post["verb"]." | ".$courseid." | ".$userid." | ".$postid." | ".$batchid." | ".$certificate);
             $post["images"] = get_post_image($type,$courseid,$userid,$postid,$batchid,$certificate);
 
             if(isset($post["activities"][0]["actor"])){

@@ -134,26 +134,31 @@ echo $OUTPUT->header();
     text-decoration: none;
     border-radius: 0;
 }
+
+.input-group {
+    display: flex !important;
+}
+
     </style>
 <link rel="stylesheet" href="<?php echo $CFG->wwwroot?>/local/socialwall/socialwall.css">
 
 <div id="manage-socialwall">
-    <div class="container-fluid" style="margin-top: 20px;">
+    <div class="container-fluid" style="margin-top: 10px;">
         <!-- <button type="button" id="add-slider" class="button_base" style="margin-bottom: 20px;">Manage Slider</button> -->
         <div class="row">
             <div class="col-md-8">
                 <div class="input-group rediobtn" style="margin-top: 10px">
                     <label class="radio-inline">
-                        <input type="radio" name="optradio" class="radio-link" value="link" checked>Link
+                        <input type="radio" style="margin-left:10px;" name="optradio" class="radio-link" value="link" checked>Link
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="optradio" class="radio-link" value="attachment">Pictures
+                        <input type="radio" style="margin-left:10px;" name="optradio" class="radio-link" value="attachment">Pictures
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="optradio" class="radio-link" value="youtube">Youtube
+                        <input type="radio" style="margin-left:10px;" name="optradio" class="radio-link" value="youtube">Youtube
                     </label>
                     <label class="radio-inline">
-                        <input type="radio" name="optradio" class="radio-link" value="course">Course
+                        <input type="radio" style="margin-left:10px;" name="optradio" class="radio-link" value="course">Course
                     </label>
                 </div>
                 <div class="form-group">
@@ -164,10 +169,10 @@ echo $OUTPUT->header();
 
                 <div class="input-group" id="link-div">
                     <label id="basic-addon1">Link</label>
-                    <input type="text" class="form-control" id="link" placeholder="link" aria-describedby="basic-addon1">
+                    <input type="text" class="form-control" style= 'width:100% !important' id="link" placeholder="link" aria-describedby="basic-addon1">
                 </div>
 
-                <div class="input-group" id="course-div" style="display: none">
+                <div class="input-groups" id="course-div" style="display: none">
                     <label for="course-select">Course</label>
                     <select class="form-control" id="course-select">
                         <?php
@@ -204,29 +209,24 @@ echo $OUTPUT->header();
             </div>
 
             <div class="col-md-4 right-panel">
-            <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+            <!-- <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
-<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script> -->
 <!------ Include the above in your HEAD tag ---------->
-
-
-
-
-
+<!-- <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css"> -->
 <div class="container" style="margin-top:30px;">
     <div class="row">
-        <div class="col-md-4">
+        <!-- <div class="col-md-4"> -->
             <ul id="tree1">
-               
-                <li><a href="<?php echo $departmenttree->id ?>"><?php echo $departmenttree->name ?></a>
+                <li><a href="<?php echo $departmenttree->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i>  <?php echo $departmenttree->name ?></a>
                    <?php foreach ($departmenttree->children as $childcompany) { ?>
                    <ul>
-                        <li><a href="<?php echo $childcompany->id ?>"><?php echo $childcompany->name; ?></a>
+                        <li><a href="<?php echo $childcompany->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i> <?php echo $childcompany->name; ?></a>
                         <?php if(!empty($childcompany->children)){ 
                             foreach ($childcompany->children as $child) {
                             ?>
                             <ul>
-                                <li><a href="<?php echo $child->id ?>"><?php echo $child->name ?></a></li>
+                                <li><a href="<?php echo $child->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i> <?php echo $child->name ?></a></li>
                             </ul>
                          <?php } } ?>
                         </li>
@@ -234,8 +234,7 @@ echo $OUTPUT->header();
                     <?php } ?>
                 </li>
             </ul>
-        </div>
-
+        <!-- </div> -->
     </div>
 
             </div>
@@ -274,12 +273,13 @@ echo $OUTPUT->header();
     </div>
 </div>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.min.css" crossorigin="anonymous">
+<!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" crossorigin="anonymous"> -->
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.min.css" crossorigin="anonymous"> -->
     <link href="input_file/css/fileinput.css" media="all" rel="stylesheet" type="text/css"/>
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous">
+    <!-- <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" crossorigin="anonymous"> -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" crossorigin="anonymous"></script> -->
+
     <script src="input_file/js/plugins/buffer.min.js" type="text/javascript"></script>
     <script src="input_file/js/plugins/filetype.min.js" type="text/javascript"></script>
     <script src="input_file/js/plugins/piexif.js" type="text/javascript"></script>
@@ -294,7 +294,7 @@ echo $OUTPUT->header();
 
 <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.css" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"> 
+ <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"> -->
 <script src="<?php echo $CFG->wwwroot.'/local/socialwall/jquery.dataTables.min.js' ?>"></script>
 <script src="<?php echo $CFG->wwwroot.'/local/socialwall/js/platform.js' ?>"></script>
 <link href="<?php echo $CFG->wwwroot.'/local/socialwall/jquery.dataTables.min.css' ?>" rel="stylesheet">
@@ -303,7 +303,7 @@ echo $OUTPUT->header();
 $(document).ready(function() {
    
     $('a').click(function(e) {
-        e.preventDefault();
+       // e.preventDefault();
         var hrefValue = $(this).attr('href');
         values.push(hrefValue);
         console.log(values);
