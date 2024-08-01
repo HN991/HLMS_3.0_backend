@@ -199,7 +199,7 @@ class socialwall_helper
     {
         global $CFG;
         // $client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
-        $client = new GetStream\Stream\Client('96dsjrvg3ad2', 'a8kxs3773bmqra4ekdbmxavhkh8423u7eptc3a22m6fw67t9tjzme5kz3xfuvw57');
+        $client = new GetStream\Stream\Client('64yjwf9ykdbg', '9sjjkpgjzzhb3d78p7dbmq5j9bs3r8m8vrtdfafsk65r9qgfqsk8faum4hpnzdn3');
 
         $return = false;
         if ($node == 0) {
@@ -255,16 +255,22 @@ class socialwall_helper
             $start = $_POST['start'];
             $end = $_POST['end'];
         }else{
-            $node = 5;
+            $node = 9;
             $start = 0;
             $end = 5;
         }
         
         $limit = $end - $start;
-        $client = new GetStream\Stream\Client('96dsjrvg3ad2', 'a8kxs3773bmqra4ekdbmxavhkh8423u7eptc3a22m6fw67t9tjzme5kz3xfuvw57');
+        $client = new GetStream\Stream\Client('64yjwf9ykdbg', '9sjjkpgjzzhb3d78p7dbmq5j9bs3r8m8vrtdfafsk65r9qgfqsk8faum4hpnzdn3');
+
+        $userToken = $client->createUserSessionToken(9);
+       
+       
+
+        
 
 
-        $feed = $client->feed('node', $node);
+        $feed = $client->feed('node', 9);
        
         
         $data = $feed->getActivities($start,$limit);
