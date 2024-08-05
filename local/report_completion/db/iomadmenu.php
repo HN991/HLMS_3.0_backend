@@ -37,5 +37,16 @@ function local_report_completion_menu() {
                 'icon' => 'fa-check-square-o',
                 'iconsmall' => 'fa-bar-chart-o',
             ),
+            'completion' => array(
+                'category' => 'Reports',
+                'tab' => 8,
+                'name' => "Learn Report",
+                'url' => '/local/report_completion/learn_report.php',
+                'cap' => 'local/report_completion:view',
+                'icondefault' => 'report',
+                'style' => 'report',
+                'icon' => 'fa-check-square-o',
+                'iconsmall' => 'fa-bar-chart-o',
+            ),
         );
 }
