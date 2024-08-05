@@ -47,7 +47,7 @@ class course_table extends table_sql {
         if (!$this->is_downloading()) {
             $params['courseid'] = $row->id;
             $params['departmentid'] = $row->departmentid;
-            $courseuserslink = new moodle_url('/local/report_completion/index.php', $params);
+            $courseuserslink = new moodle_url('/local/report_completion/learn_report.php', $params);
             $coursemonthlylink = new moodle_url('/local/report_completion_monthly/index.php', $params);
             $courselicenselink = new moodle_url('/local/report_user_license_allocations/index.php', $params);
             $cell = html_writer::tag('h2', format_string($row->coursename, true, 1));
@@ -1550,7 +1550,6 @@ class course_table extends table_sql {
     }
 
     public function col_dashboard_usersummary($row) {
-        // var_dump($row->coursename);
           global $output, $CFG, $USER, $DB, $params, $childcompanies;
   
           // Is this rolled up or not?
