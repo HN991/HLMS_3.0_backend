@@ -5,18 +5,16 @@ if(isset($_POST['nodeid'])){
     $start = $_POST['start'];
     $end = $_POST['end'];
 }else{
-    $node = 1;
+    $node = 9;
     $start = 0;
-    $end = 5;
+    $end = 20;
 }
 $limit = $end - $start;
-require_once '../../config-fop.php';
 require_once('../../vendor/autoload.php');
 
 global $CFG;
 // LIVE SOCIAL WALL KEYS ADDED ********
-$client = new GetStream\Stream\Client('bzgfzvm6mvhv', '6va5sew77qdp3xemp5fj3s6xhkwcz8t3p8fh9857babkkp3y7qkdyfpy522cycuh');
-//$client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
+$client = new GetStream\Stream\Client('64yjwf9ykdbg', '9sjjkpgjzzhb3d78p7dbmq5j9bs3r8m8vrtdfafsk65r9qgfqsk8faum4hpnzdn3');
 $feed = $client->feed('node', $node);
 $data = $feed->getActivities($start,$limit);
 
