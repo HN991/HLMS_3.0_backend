@@ -77,7 +77,7 @@ if ($isfrontpage) {
     $PAGE->set_pagelayout('admin');
     course_require_view_participants($systemcontext);
 } else {
-    $PAGE->set_pagelayout('incourse');
+    $PAGE->set_pagelayout('custom');
     course_require_view_participants($context);
 }
 

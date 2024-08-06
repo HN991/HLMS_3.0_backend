@@ -43,7 +43,7 @@ require_capability('moodle/course:enrolreview', $context);
 $canconfig = has_capability('moodle/course:enrolconfig', $context);
 
 $PAGE->set_url('/enrol/instances.php', array('id'=>$course->id));
-$PAGE->set_pagelayout('admin');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title(get_string('enrolmentinstances', 'enrol'));
 $PAGE->set_heading($course->fullname);
 

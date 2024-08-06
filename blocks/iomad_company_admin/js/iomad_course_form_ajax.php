@@ -5,20 +5,23 @@ require_once($CFG->libdir.'/moodlelib.php');
 
 require_login();
 
-// Validate CSRF token
-// if (!confirm_sesskey()) {
-//     // CSRF token validation failed
-//     echo json_encode(array('error' => true, 'message' => 'CSRF token validation failed.'));
-//     exit;
-// }
-
+//Validate CSRF token
+if (!confirm_sesskey()) {
+    // CSRF token validation failed
+    echo json_encode(array('error' => true, 'message' => 'CSRF token validation failed.'));
+    exit;
+}
 
     // Validate and sanitize the course ID
     $courseid = optional_param('courseid', null, PARAM_INT);
-
+   
     // Check if the course ID is not null
     if (!is_null($courseid)) {
 
+        $course = $DB->get_record('course', array('id' => $courseid), '*', MUST_EXIST);
+        $context = context_course::instance($courseid);
+    // Check if the user has the capability to view the course
+    if (has_capability('moodle/course:view', $context)) {
         $sql = "SELECT c.fullname, c.summary, e.enrol 
                 FROM {course} c
                 JOIN {enrol} e ON c.id = e.courseid
@@ -41,6 +44,7 @@ require_login();
             $completionSetting = $CFG->wwwroot . '/course/completion.php?id='. $courseid;
             $reports = $CFG->wwwroot . '/report/view.php?courseid='. $courseid;
             $grade = $CFG->wwwroot . '/grade/report/grader/index.php?id='. $courseid;
+            $user_enrolls = $CFG->wwwroot .'/user/index.php?id='. $courseid;
             $imageUrl = \cache::make('core', 'course_image')->get($courseid);
 
             $courseimage = $imageUrl != NULL ? $imageUrl : $CFG->wwwroot . '/blocks/iomad_company_admin/pix/sample_course_cover.png';
@@ -57,17 +61,24 @@ require_login();
                 'badges' => $badgeUrl,
                 'completions' => $completionSetting,
                 'reports' => $reports,
-                'grade' => $grade
+                'grade' => $grade,
+                'userenrolls' => $user_enrolls
             ));
 
         } else {
             // Handle case where course information is not found
             echo json_encode(array('error' => true, 'message' => 'Course information not found.'));
         }
-    } else {
+    }else {
+        // Handle case where the user does not have the required capability
+        echo json_encode(array('error' => true, 'message' => 'Insufficient permissions to view this course.'));
+    
+    } 
+}else {
         // Handle case where course ID is not received
         echo json_encode(array('error' => true, 'message' => 'Course ID not received.'));
     }
+
 
 die();
 
