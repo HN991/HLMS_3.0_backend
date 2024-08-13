@@ -218,15 +218,15 @@ echo $OUTPUT->header();
     <div class="row">
         <!-- <div class="col-md-4"> -->
             <ul id="tree1">
-                <li><a href="<?php echo $departmenttree->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i>  <?php echo $departmenttree->name ?></a>
+                <li><a id="tr" href="<?php echo $departmenttree->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i>  <?php echo $departmenttree->name ?></a>
                    <?php foreach ($departmenttree->children as $childcompany) { ?>
                    <ul>
-                        <li><a href="<?php echo $childcompany->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i> <?php echo $childcompany->name; ?></a>
+                        <li><a id="tr" href="<?php echo $childcompany->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i> <?php echo $childcompany->name; ?></a>
                         <?php if(!empty($childcompany->children)){ 
                             foreach ($childcompany->children as $child) {
                             ?>
                             <ul>
-                                <li><a href="<?php echo $child->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i> <?php echo $child->name ?></a></li>
+                                <li><a id="tr" href="<?php echo $child->id ?>"><input type="checkbox" checked data-field-type="checkbox"><i class="fa fa-2x icon-checkbox"></i> <?php echo $child->name ?></a></li>
                             </ul>
                          <?php } } ?>
                         </li>
@@ -301,9 +301,10 @@ echo $OUTPUT->header();
 <script>
  var values = [];
 $(document).ready(function() {
-   
     $('a').click(function(e) {
-       // e.preventDefault();
+        if ($(e.target).is('#tr')) {
+            e.preventDefault();
+        }
         var hrefValue = $(this).attr('href');
         values.push(hrefValue);
         console.log(values);
