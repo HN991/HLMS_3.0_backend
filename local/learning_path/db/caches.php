@@ -1,0 +1,13 @@
+<?php
+/**
+ * Cache definitions.
+ *
+ * @package local_learning_path
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+$definitions = [
+    'learning_paths' => [
+        'mode' => cache_store::MODE_APPLICATION
+    ],
+];
