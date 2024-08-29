@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/learning_path/db" VERSION="2019032301" COMMENT="-"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd" >
+    <TABLES>
+        <TABLE NAME="learning_paths" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"                TYPE="int"  LENGTH="10"     NOTNULL="true" SEQUENCE="true" NEXT="name"                  />
+                <FIELD NAME="name"              TYPE="char" LENGTH="250"    NOTNULL="false" SEQUENCE="false" PREVIOUS="id"              />
+                <FIELD NAME="description"       TYPE="text" LENGTH="500"    NOTNULL="false" SEQUENCE="false" PREVIOUS="name"            />
+                <FIELD NAME="enrol_method"      TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="description"         />
+                <FIELD NAME="duration"          TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="enrol_method"     />
+                <FIELD NAME="step_count"        TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="duration"        />
+                <FIELD NAME="status"            TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="step_count"      />
+                <FIELD NAME="creatby"           TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="status"          />
+                <FIELD NAME="timecreated"       TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="creatby"         />
+                <FIELD NAME="timeupdated"       TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="timecreated"     />
+                <FIELD NAME="authorizedby"      TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="timeupdated" />
+                <FIELD NAME="authorizeddate"    TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="authorizedby" />
+                <FIELD NAME="company_id"        TYPE="int"  LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="authorizeddate" />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+        <TABLE NAME="learning_path_steps" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"                    TYPE="int"  LENGTH="10"     NOTNULL="true"   SEQUENCE="true"  NEXT="name"                />
+                <FIELD NAME="learning_path"         TYPE="int"  LENGTH="10"     NOTNULL="false"  SEQUENCE="false" PREVIOUS="id"              />
+                <FIELD NAME="name"                  TYPE="char" LENGTH="250"    NOTNULL="false"  SEQUENCE="false" PREVIOUS="learning_path"   />
+                <FIELD NAME="description"           TYPE="text" LENGTH="500"    NOTNULL="false"  SEQUENCE="false" PREVIOUS="name"            />
+                <FIELD NAME="steps_order"           TYPE="int"  LENGTH="10"     NOTNULL="false"  SEQUENCE="false" PREVIOUS="description"        />
+                <FIELD NAME="duration"              TYPE="int"  LENGTH="10"     NOTNULL="false"  SEQUENCE="false" PREVIOUS="order"              />
+                <FIELD NAME="completion_methods"    TYPE="int"  LENGTH="10"     NOTNULL="false"  SEQUENCE="false" PREVIOUS="duration"           />
+                <FIELD NAME="completion_data"       TYPE="text" LENGTH="500"    NOTNULL="false"  SEQUENCE="false" PREVIOUS="completion_methods" />
+                <FIELD NAME="timecreated"           TYPE="int"  LENGTH="10"     NOTNULL="false"  SEQUENCE="false" PREVIOUS="completion_data" />
+                <FIELD NAME="timeupdated"           TYPE="int"  LENGTH="11"     NOTNULL="false"  SEQUENCE="false" PREVIOUS="timecreated"     />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+        <TABLE NAME="learning_path_step_items" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"            TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" NEXT="stepid"             />
+                <FIELD NAME="stepid"        TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="id"            />
+                <FIELD NAME="courseid"      TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="stepid"        />
+                <FIELD NAME="timecreated"   TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="courseid"      />
+                <FIELD NAME="timeupdated"   TYPE="int" LENGTH="11" NOTNULL="false" SEQUENCE="false" PREVIOUS="timecreated"   />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+        <TABLE NAME="learning_path_users" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"            TYPE="int" LENGTH="10" NOTNULL="true"  SEQUENCE="true"  NEXT="stepid"                />
+                <FIELD NAME="learning_path" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="id"                />
+                <FIELD NAME="userid"        TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="learning_path"     />
+                <FIELD NAME="timestart"     TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="userid"            />
+                <FIELD NAME="timecompleted" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="timestart"         />
+                <FIELD NAME="enrol_method"  TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="timecompleted"     />
+                <FIELD NAME="enrol_status"  TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="enrol_method"      />
+                <FIELD NAME="createdby"     TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="enrol_status"      />
+                <FIELD NAME="timecreated"   TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="enrol_method"      />
+                <FIELD NAME="timeupdated"   TYPE="int" LENGTH="11" NOTNULL="false" SEQUENCE="false" PREVIOUS="timecreated"       />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+        <TABLE NAME="learning_path_progress" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"                TYPE="int"      LENGTH="10" NOTNULL="true" SEQUENCE="true" NEXT="learning_path"         />
+                <FIELD NAME="learning_path"     TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="id"               />
+                <FIELD NAME="userid"            TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="learning_path"    />
+                <FIELD NAME="stepid"            TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="userid"           />
+                <FIELD NAME="progress"          TYPE="number"   LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="stepid"           />
+                <FIELD NAME="status"            TYPE="int"      LENGTH="10"     NOTNULL="false" SEQUENCE="false" PREVIOUS="progress"     />
+                <FIELD NAME="completedtime"     TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="status"         />
+                <FIELD NAME="timecreated"       TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="completedtime"    />
+                <FIELD NAME="timeupdated"       TYPE="int"      LENGTH="11" NOTNULL="false" SEQUENCE="false" PREVIOUS="timecreated"      />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+        <TABLE NAME="learning_path_manual_stepup" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"                TYPE="int"      LENGTH="10" NOTNULL="true" SEQUENCE="true" NEXT="learning_path"         />
+                <FIELD NAME="learning_path"     TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="id"               />
+                <FIELD NAME="userid"            TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="learning_path"    />
+                <FIELD NAME="stepid"            TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="userid"           />
+                <FIELD NAME="stepupby"          TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="stepid"           />
+                <FIELD NAME="timecreated"       TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="updateby"         />
+                <FIELD NAME="timeupdated"       TYPE="int"      LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="timecreated"      />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+
+
+        <TABLE NAME="learning_path_users_deleted" COMMENT="-">
+            <FIELDS>
+                <FIELD NAME="id"            TYPE="int" LENGTH="10" NOTNULL="true"  SEQUENCE="true"  NEXT="enrolmentid"         />
+                <FIELD NAME="enrolmentid"   TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="id"              />
+                <FIELD NAME="pathid"        TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="enrolmentid"     />
+                <FIELD NAME="userid"        TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="pathid"          />
+                <FIELD NAME="deletedby"     TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="userid"          />
+                <FIELD NAME="timecreated"   TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" PREVIOUS="deletedby"       />
+                <FIELD NAME="timeupdated"   TYPE="int" LENGTH="11" NOTNULL="false" SEQUENCE="false" PREVIOUS="timecreated"     />
+            </FIELDS>
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+        </TABLE>
+    </TABLES>
+</XMLDB>
