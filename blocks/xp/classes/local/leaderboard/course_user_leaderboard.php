@@ -92,13 +92,16 @@ class course_user_leaderboard implements leaderboard {
             array $columns,
             ranker $ranker = null,
             $groupid = 0) {
-
+        global $USER;
         $this->db = $db;
         $this->levelsinfo = $levelsinfo;
         $this->courseid = $courseid;
         $this->ranker = $ranker;
         $this->groupid = $groupid;
         $this->columns = $columns;
+        $userid = $USER->id;
+        $companyId = $this->db->get_record('company_users',
+        ['userid' => $userid]);
 
         $params = [];
         $groupsql = '';
@@ -108,7 +111,7 @@ class course_user_leaderboard implements leaderboard {
                           AND gm.userid = x.userid";
             $params['groupid'] = $groupid;
         }
-
+    
         // We rename the user ID from fields() to 'useridunused' because the xp table
         // already contains the user ID as 'userid and Oracle would complain if we select
         // the same field twice with the same alias.
@@ -121,13 +124,16 @@ class course_user_leaderboard implements leaderboard {
                     ON x.userid = u.id
                   JOIN {context} ctx
                     ON ctx.instanceid = u.id
-                   AND ctx.contextlevel = :contextlevel";
-        $this->where = "x.courseid = :courseid";
+                   AND ctx.contextlevel = :contextlevel
+                   Join {company_users} c ON c.userid = u.id";
+        $this->where = "x.courseid = :courseid AND c.companyid = :companyid";
         $this->order = "x.xp DESC, x.userid ASC";
         $this->params = $params + [
             'contextlevel' => CONTEXT_USER,
             'courseid' => $this->courseid,
+            'companyid' => $companyId->companyid
         ];
+
     }
 
     /**
