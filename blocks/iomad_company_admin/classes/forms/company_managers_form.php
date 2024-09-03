@@ -105,24 +105,25 @@ class company_managers_form extends moodleform {
             $mform->addElement('html', '<table summary=""
                                         class="companymanagertable addremovetable generaltable generalbox boxaligncenter"
                                         cellspacing="0">
-                <tr>
-                  <td id="existingcell">');
+                                        <tr>
+            
+                       <td id="potentialcell">');
 
-            $mform->addElement('html', $this->currentusers->display(true));
+            $mform->addElement('html', $this->potentialusers->display(true));
 
             $mform->addElement('html', '
                   </td>
                   <td id="buttonscell">
                       <p class="arrow_button">
-                        <input name="add" id="add" type="submit" value="' . $output->larrow().'&nbsp;'.get_string('add') . '"
+                        <input name="add" id="add" type="submit" value="'.get_string('add') . '&nbsp;'.$output->rarrow(). '"
                                title="' . print_string('add') .'" class="btn btn-secondary"/><br />
-                        <input name="remove" id="remove" type="submit" value="'. get_string('remove').'&nbsp;'.$output->rarrow(). '"
+                        <input name="remove" id="remove" type="submit" value="'.$output->larrow(). '&nbsp;'. get_string('remove'). '"
                                title="'. print_string('remove') .'" class="btn btn-secondary"/><br />
                      </p>
                   </td>
-                  <td id="potentialcell">');
+                   <td id="existingcell">');
 
-            $mform->addElement('html', $this->potentialusers->display(true));
+            $mform->addElement('html', $this->currentusers->display(true));
 
             $mform->addElement('html', '
                   </td>
