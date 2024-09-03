@@ -78,7 +78,7 @@ $returnurl = $baseurl;
 // Print the page header.
 $PAGE->set_context($context);
 $PAGE->set_url($baseurl);
-$PAGE->set_pagelayout('report');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title($linktext);
 $PAGE->requires->jquery();
 $PAGE->set_other_editing_capability('local/report_users:redocertificates');
