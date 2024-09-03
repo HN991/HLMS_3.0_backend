@@ -721,7 +721,7 @@ $table = new \block_iomad_company_admin\tables\editusers_table('block_iomad_comp
                     <td><?php echo $data->email;?></td>
                     <td><?php echo $table->col_managertype($data);?></td>
                     <td><?php echo $table->col_department($data);?></td>
-                    <td><?php echo $data->lastaccess;?></td>
+                    <td><?php echo ($data->lastaccess == 0 || empty($data->lastaccess)) ? 'never' : date('Y-m-d H:i:s', $data->lastaccess); ?></td>
                     <td><?php echo $table->col_actions($data);?></td>
                        
                   </tr>

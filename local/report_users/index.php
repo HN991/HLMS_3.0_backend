@@ -358,7 +358,7 @@ $table->out($CFG->iomad_max_list_users, true);
 <script src='<?php echo "$CFG->wwwroot/blocks/iomad_company_admin/dist/js/adminlte.min.js"; ?>'></script> 
 <br>  
 <div class="card">
-              <div class="card-header" style ="background-color: #fbe8cd">
+              <div class="card-header" style ="background-color: #efefef">
                 <h3 class="card-title" >Manage Users</h3>
               </div>
               <!-- /.card-header -->

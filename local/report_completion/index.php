@@ -708,7 +708,7 @@ if (empty($courseid)) {
 <div class="container-fluid">
 
       <div class="card card-warning">
-        <div class="card-header" style ="background-color: #fbe8cd">
+        <div class="card-header" style ="background-color: #efefef">
           <h3 class="card-title">' . "$strcompletion".'
           </h3>
         </div>

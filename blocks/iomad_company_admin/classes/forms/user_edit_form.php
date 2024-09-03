@@ -96,7 +96,7 @@ $mform->addElement('html', '<section class="content">
           
             <div class="col-md-11">
               <div class="card card-warning">
-                <div class="card-header" style="background-color: #ced4da">
+                <div class="card-header" style="background-color: #efefef">
                   <h3 class="card-title">Create User</h3>
                 </div>
                 <div class="card-body">

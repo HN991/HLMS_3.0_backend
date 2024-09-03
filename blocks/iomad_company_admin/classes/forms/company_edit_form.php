@@ -83,7 +83,7 @@ class company_edit_form extends \company_moodleform {
           
             <div class="col-md-12">
               <div class="card card-warning">
-                <div class="card-header" style="background-color: #ced4da">
+                <div class="card-header" style="background-color: #efefef">
                   <h3 class="card-title">Add a new company</h3>
                 </div>
                 <div class="card-body">
@@ -219,8 +219,9 @@ class company_edit_form extends \company_moodleform {
         $mform->addHelpButton('emailprofileid', 'emailprofileid', 'block_iomad_company_admin');
 
         /* === end company email notifications === */
-         $mform->addElement('header', 'companyadvanced', get_string('companyadvanced', 'block_iomad_company_admin'));
-
+       if (is_siteadmin()) {
+        $mform->addElement('header', 'companyadvanced', get_string('companyadvanced', 'block_iomad_company_admin'));
+     
         $mform->addElement('textarea', 'companydomains', get_string('companydomains', 'block_iomad_company_admin'), array('display' => 'noofficial'));
         $mform->setType('companydomains', PARAM_NOTAGS);
         $mform->addHelpButton('companydomains', 'companydomains', 'block_iomad_company_admin');
@@ -237,7 +238,7 @@ class company_edit_form extends \company_moodleform {
         $templates = \company::get_role_templates($this->companyid);
         $mform->addElement('select', 'roletemplate', get_string('applyroletemplate', 'block_iomad_company_admin', $templates[$this->previousroletemplateid]), $templates);
         $mform->addHelpButton('roletemplate', 'roletemplate', 'block_iomad_company_admin');
-
+      
         if (iomad::has_capability('block/iomad_company_admin:company_add', $context)) {
             // Add in the template selector for the company.
             $templates = $DB->get_records_menu('company_role_templates', array(), 'name', 'id,name');
@@ -307,19 +308,19 @@ class company_edit_form extends \company_moodleform {
         $mform->setType('paymentaccount', PARAM_INT);
         $mform->setType('templates', PARAM_RAW);
 
-        // Add custom fields.
-        $mform->addElement('text', 'custom1',
-                            get_string('custom1', 'block_iomad_company_admin'),
-                            'maxlength="255" size="50"');
-        $mform->setType('custom1', PARAM_NOTAGS);
-        $mform->addElement('text', 'custom2',
-                            get_string('custom2', 'block_iomad_company_admin'),
-                            'maxlength="255" size="50"');
-        $mform->setType('custom2', PARAM_NOTAGS);
-        $mform->addElement('text', 'custom3',
-                            get_string('custom3', 'block_iomad_company_admin'),
-                            'maxlength="255" size="50"');
-        $mform->setType('custom3', PARAM_NOTAGS);
+        // // Add custom fields.
+        // $mform->addElement('text', 'custom1',
+        //                     get_string('custom1', 'block_iomad_company_admin'),
+        //                     'maxlength="255" size="50"');
+        // $mform->setType('custom1', PARAM_NOTAGS);
+        // $mform->addElement('text', 'custom2',
+        //                     get_string('custom2', 'block_iomad_company_admin'),
+        //                     'maxlength="255" size="50"');
+        // $mform->setType('custom2', PARAM_NOTAGS);
+        // $mform->addElement('text', 'custom3',
+        //                     get_string('custom3', 'block_iomad_company_admin'),
+        //                     'maxlength="255" size="50"');
+        // $mform->setType('custom3', PARAM_NOTAGS);
 
         // Add in the auto department signup profile field.
         if (!empty($this->companyid)) {
@@ -342,7 +343,7 @@ class company_edit_form extends \company_moodleform {
             $mform->addElement('select', 'departmentprofileid', get_string('departmentprofileid', 'block_iomad_company_admin'), $allmenufields, ['optional' => true]);
             $mform->addHelpButton('departmentprofileid', 'departmentprofileid', 'block_iomad_company_admin');
         }
-
+    }
         /* === User defaults === */
         $mform->addElement('header', 'userdefaults',
                             get_string('userdefaults', 'block_iomad_company_admin'));
@@ -412,7 +413,7 @@ class company_edit_form extends \company_moodleform {
 
 
         /* === end user defaults === */
-       // if(!is_siteadmin()){
+      
         $companytheme = $this->companyrecord->theme;
         $ischild = false;
         try {
@@ -492,6 +493,7 @@ class company_edit_form extends \company_moodleform {
                                     get_string('companyfavicon', 'block_iomad_company_admin'), null,
                                     ['maxfiles' => 1,
                                      'accepted_types' => ['image']]);
+                if (is_siteadmin()) {
 
                 $mform->addElement('textarea', 'customcss',
                                     get_string('customcss', 'block_iomad_company_admin'),
@@ -503,6 +505,7 @@ class company_edit_form extends \company_moodleform {
                 $mform->setType('maincolor', PARAM_CLEAN);
                 $mform->addElement('iomad_colourpicker', 'linkcolor', get_string('linkcolor', 'block_iomad_company_admin'), 'size="20"');
                 $mform->setType('linkcolor', PARAM_CLEAN);
+                }
             } else {
                 $mform->addElement('hidden', 'id_companylogo', $this->companyrecord->companylogo);
                 $mform->addElement('hidden', 'companylogo', $this->companyrecord->companylogo);
@@ -517,13 +520,14 @@ class company_edit_form extends \company_moodleform {
                 $mform->addElement('hidden', 'linkcolor');
                 $mform->setType('linkcolor', PARAM_CLEAN);
             }
-
+            if (is_siteadmin()) {
             // Company custom menu items.
             $mform->addElement('textarea', 'custommenuitems',
                                 get_string('custommenuitems', 'admin'),
                                 'wrap="virtual" rows="20" cols="75"');
             $mform->setType('customcss', PARAM_RAW);
             $mform->addElement('HTML', get_string('configcustommenuitems', 'admin'));
+            }
         } else {
                 $mform->addElement('hidden', 'theme', $this->companyrecord->theme);
                 $mform->setType('theme', PARAM_TEXT);
@@ -532,7 +536,7 @@ class company_edit_form extends \company_moodleform {
                 $mform->addElement('hidden', 'customcss');
                 $mform->setType('customcss', PARAM_RAW);
         }
-
+       // if (is_siteadmin()) {
         // Only show the certificate section if you have capability.
         if (iomad::has_capability('block/iomad_company_admin:company_edit_certificateinfo', $context)) {
             $mform->addElement('header', 'certificatedesign', get_string('certificatedesign', 'block_iomad_company_admin'));
@@ -610,6 +614,7 @@ class company_edit_form extends \company_moodleform {
             $mform->addElement('hidden', 'showgrade', $this->companyrecord->showgrade);
             $mform->setType('showgrade', PARAM_INT);
          }
+      //  }
         $submitlabel = null; // Default.
         if ($this->isadding) {
             $submitlabel = get_string('saveasnewcompany', 'block_iomad_company_admin');

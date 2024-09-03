@@ -109,7 +109,7 @@ $mform->set_data(file_prepare_standard_editor(
     $itemid
 ));
 
-$manageurl = new moodle_url('/blocks/iomad_company_admin/management.php');
+$manageurl = new moodle_url('/blocks/iomad_company_admin/course_category.php');
 if ($mform->is_cancelled()) {
     if ($id) {
         $manageurl->param('categoryid', $id);
