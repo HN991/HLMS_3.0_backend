@@ -37,3 +37,17 @@
 require(__DIR__ . '/../../config.php');
 
 \block_xp\di::get('router')->dispatch();
+
+if(!is_siteadmin()){
+?>
+<style>
+.moremenu.observed {
+    opacity: 0;!important
+}
+.more-nav,.secondary-navigation, .page-context-header{
+    display: none;
+}
+</style>
+<?php
+}
+?>
