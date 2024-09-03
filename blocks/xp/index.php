@@ -37,6 +37,8 @@
 require(__DIR__ . '/../../config.php');
 
 \block_xp\di::get('router')->dispatch();
+
+if(!is_siteadmin()){
 ?>
 <style>
 .moremenu.observed {
@@ -46,3 +48,6 @@ require(__DIR__ . '/../../config.php');
     display: none;
 }
 </style>
+<?php
+}
+?>
