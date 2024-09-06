@@ -72,15 +72,21 @@ $editoroptions = array('maxfiles' => EDITOR_UNLIMITED_FILES,
                        'noclean' => true);
 
 $mform = new block_iomad_company_admin\forms\course_edit_form($PAGE->url, $companyid, $editoroptions);
-
 if ($mform->is_cancelled()) {
     redirect($dashboardurl);
 
 } else if ($data = $mform->get_data()) {
+
+    var_dump($mform->get_data() );die();
+
+
     $data->userid = $USER->id;
 
     // Merge data with course defaults.
     $company = $DB->get_record('company', array('id' => $companyid));
+
+ 
+
     if (!empty($company->category)) {
         $data->category = $company->category;
     } else {
@@ -175,7 +181,7 @@ if ($mform->is_cancelled()) {
 
 ?>
 <style>
-#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label,#id_fullname_label,#id_shortname_label,#id_selfenrol_label     
+#id_summary_editor_label, #id_startdate_label, #id_enddate_label, #id_overviewfiles_filemanager_label,#id_fullname_label,#id_shortname_label,#id_selfenrol_label,#id_category_label     
 {
     display: none !important;
 }
@@ -202,6 +208,9 @@ if ($mform->is_cancelled()) {
     margin-left: -228px !important;
 }
 #fitem_id_selfenrol{
+    margin-left: -228px !important;
+}
+#fitem_id_category{
     margin-left: -228px !important;
 }
 </style>

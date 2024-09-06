@@ -43,6 +43,7 @@ class core_course_editcategory_form extends moodleform {
         $mform = $this->_form;
         $categoryid = $this->_customdata['categoryid'];
         $parent = $this->_customdata['parent'];
+        $strtitle=$this->_customdata['strtitle'];
 
         // Get list of categories to use as parents, with site as the first one.
         $options = array();
@@ -78,7 +79,7 @@ class core_course_editcategory_form extends moodleform {
              <div class="col-md-12">
                <div class="card card-warning">
                  <div class="card-header"  style="background-color: #ced4da">
-                   <h3 class="card-title">Add new category
+                   <h3 class="card-title">'.$strtitle.'
                    </h3>
                  </div>
                  <div class="card-body">

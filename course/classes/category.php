@@ -72,6 +72,7 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
         'depth' => array('dh', 1),
         'path' => array('ph', null),
         'theme' => null, // Not cached.
+        'companyid' => null, // Not cached.
     );
 
     /** @var int */
@@ -118,6 +119,9 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
 
     /** @var bool */
     protected $fromcache = false;
+
+    /** @var int */
+    protected $companyid = false;
 
     /**
      * Magic setter method, we do not want anybody to modify properties from the outside
@@ -518,6 +522,7 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
             $newcategory->visibleold = 1;
         }
 
+        $newcategory->companyid = $data->companyid;
         $newcategory->sortorder = 0;
         $newcategory->timemodified = time();
 
@@ -886,13 +891,15 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
      */
     protected static function get_records($whereclause, $params) {
         global $DB;
+        $companyid = iomad::get_my_companyid(context_system::instance());
         // Retrieve from DB only the fields that need to be stored in cache.
         $fields = array_keys(array_filter(self::$coursecatfields));
         $ctxselect = context_helper::get_preload_record_columns_sql('ctx');
         $sql = "SELECT cc.". join(',cc.', $fields). ", $ctxselect
                 FROM {course_categories} cc
                 JOIN {context} ctx ON cc.id = ctx.instanceid AND ctx.contextlevel = :contextcoursecat
-                WHERE ". $whereclause." ORDER BY cc.sortorder";
+                WHERE ". $whereclause." AND companyid = $companyid ORDER BY cc.sortorder";
+
         return $DB->get_records_sql($sql,
                 array('contextcoursecat' => CONTEXT_COURSECAT) + $params);
     }
@@ -2697,11 +2704,12 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
         if ($baselist === false) {
             // We don't have $baselist cached, retrieve it. Retrieve $thislist again in any case.
             $ctxselect = context_helper::get_preload_record_columns_sql('ctx');
+            $companyid = iomad::get_my_companyid(context_system::instance());
             $sql = "SELECT cc.id, cc.sortorder, cc.name, cc.visible, cc.parent, cc.path, $ctxselect
-                    FROM {course_categories} cc
-                    JOIN {context} ctx ON cc.id = ctx.instanceid AND ctx.contextlevel = :contextcoursecat
+                    FROM {course_categories} cc 
+                    JOIN {context} ctx ON cc.id = ctx.instanceid AND ctx.contextlevel = :contextcoursecat AND cc.companyid = :companyid
                     ORDER BY cc.sortorder";
-            $rs = $DB->get_recordset_sql($sql, array('contextcoursecat' => CONTEXT_COURSECAT));
+            $rs = $DB->get_recordset_sql($sql, array('contextcoursecat' => CONTEXT_COURSECAT, 'companyid' => $companyid));
             $baselist = array();
             $thislist = array();
             foreach ($rs as $record) {

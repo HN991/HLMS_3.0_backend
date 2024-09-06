@@ -147,23 +147,24 @@ $capabilities = array(
     'moodle/course:create',
     'moodle/site:approvecourse'
 );
-if ($category && !has_any_capability($capabilities, $systemcontext)) {
-    // If the user doesn't poses any of these system capabilities then we're going to mark the category link in the
-    // settings block as active, tell the page to ignore the active path and just build what the user would expect.
-    // This will at least give the page some relevant navigation.
-    navigation_node::override_active_url(new moodle_url('/course/index.php', array('categoryid' => $category->id)));
-    $PAGE->set_category_by_id($category->id);
-    $PAGE->navbar->ignore_active(true);
-} else {
-    // If user has system capabilities, make sure the "Category" item in Administration block is active.
-    navigation_node::require_admin_tree();
-    navigation_node::override_active_url(new moodle_url('/course/index.php'));
-}
-$PAGE->navbar->add(get_string('coursemgmt', 'admin'), $PAGE->url->out_omit_querystring());
-$PAGE->set_primary_active_tab('home');
+// if ($category && !has_any_capability($capabilities, $systemcontext)) {
+//     // If the user doesn't poses any of these system capabilities then we're going to mark the category link in the
+//     // settings block as active, tell the page to ignore the active path and just build what the user would expect.
+//     // This will at least give the page some relevant navigation.
+//     navigation_node::override_active_url(new moodle_url('/course/index.php', array('categoryid' => $category->id)));
+//     $PAGE->set_category_by_id($category->id);
+//     $PAGE->navbar->ignore_active(true);
+// } else {
+//     // If user has system capabilities, make sure the "Category" item in Administration block is active.
+//     navigation_node::require_admin_tree();
+//     navigation_node::override_active_url(new moodle_url('/course/index.php'));
+// }
+// $PAGE->navbar->add(get_string('coursemgmt', 'admin'), $PAGE->url->out_omit_querystring());
+// $PAGE->set_primary_active_tab('home');
 
 $notificationspass = array();
 $notificationsfail = array();
+
 
 if ($action !== false && confirm_sesskey()) {
     // Actions:
@@ -248,7 +249,7 @@ if ($action !== false && confirm_sesskey()) {
             /* @var core_course_management_renderer|core_renderer $renderer */
             $renderer = $PAGE->get_renderer('core_course', 'management');
             echo $renderer->header();
-            echo $renderer->heading(get_string('deletecategory', 'moodle', $category->get_formatted_name()));
+           // echo $renderer->heading(get_string('deletecategory', 'moodle', $category->get_formatted_name()));
 
             if ($data = $mform->get_data()) {
                 // The form has been submit handle it.
@@ -276,6 +277,13 @@ if ($action !== false && confirm_sesskey()) {
                 // Display the form.
                 $mform->display();
             }
+            ?>
+<style>
+    .secondary-navigation{
+    display:none !important;
+}
+</style>
+<?php
             // Finish output and exit.
             echo $renderer->footer();
             exit();
@@ -498,6 +506,7 @@ if ($displaycategorylisting) {
     echo $renderer->category_listing($category);
     echo $renderer->grid_column_end();
 }
+
 if ($displaycourselisting) {
     echo $renderer->grid_column_start($coursesize, 'course-listing');
     if (!$issearching) {
@@ -514,9 +523,16 @@ if ($displaycourselisting) {
         echo $renderer->grid_column_end();
     }
 }
+
 echo $renderer->grid_end();
 
 // End of the management form.
 echo $renderer->management_form_end();
 
 echo $renderer->footer();
+?>
+<style>
+    .secondary-navigation{
+    display:none !important;
+}
+</style>

@@ -173,8 +173,8 @@ function block_iomad_company_admin_menu() {
             'category' => array(
                 'category' => 'CourseAdmin',
                 'tab' => 3,
-                'name' => 'Create Category',
-                'url' => 'course_category.php',
+                'name' => 'Manage Category',
+                'url' => 'management.php',
                 'cap' => 'block/iomad_company_admin:createcourse',
                 'icondefault' => 'category',
                 'style' => 'category',
@@ -203,6 +203,17 @@ function block_iomad_company_admin_menu() {
                 'icon' => 'fa-file-text',
                 'iconsmall' => 'fa-gear',
             ),
+            // 'local_socialwall' => array(
+            //     'category' => 'CourseAdmin',
+            //     'tab' => 3,
+            //     'name' => 'Socialwall',
+            //     'url' => 'manage.php',
+            //     'cap' => 'local/socialwall:manage',
+            //     'icondefault' => 'managecoursesettings',
+            //     'style' => 'course',
+            //     'icon' => 'fa-file-text',
+            //     'iconsmall' => 'fa-gear',
+            // ),
             // 'assigntocompany' => array(
             //     'category' => 'CourseAdmin',
             //     'tab' => 3,
@@ -247,28 +258,28 @@ function block_iomad_company_admin_menu() {
             //     'icon' => 'fa-map-marker',
             //     'iconsmall' => 'fa-gear',
             // ),
-            'manageiomadlicenses' => array(
-                'category' => 'LicenseAdmin',
+            'Socialwall' => array(
+                'category' => 'tool',
                 'tab' => 4,
-                'name' => get_string('managelicenses', 'block_iomad_company_admin'),
-                'url' => 'company_license_list.php',
-                'cap' => 'block/iomad_company_admin:edit_my_licenses',
+                'name' => 'Socialwall',
+                'url' => 'manage.php',
+                'cap' => 'local/socialwall:manage',
                 'icondefault' => 'licensemanagement',
                 'style' => 'license',
                 'icon' => 'fa-legal',
                 'iconsmall' => 'fa-gear',
             ),
-            'licenseusers' => array(
-                'category' => 'LicenseAdmin',
-                'tab' => 4,
-                'name' => get_string('licenseusers', 'block_iomad_company_admin'),
-                'url' => 'company_license_users_form.php',
-                'cap' => 'block/iomad_company_admin:allocate_licenses',
-                'icondefault' => 'userlicenseallocations',
-                'style' => 'license',
-                'icon' => 'fa-legal',
-                'iconsmall' => 'fa-user'
-            ),
+            // 'licenseusers' => array(
+            //     'category' => 'LicenseAdmin',
+            //     'tab' => 4,
+            //     'name' => get_string('licenseusers', 'block_iomad_company_admin'),
+            //     'url' => 'company_license_users_form.php',
+            //     'cap' => 'block/iomad_company_admin:allocate_licenses',
+            //     'icondefault' => 'userlicenseallocations',
+            //     'style' => 'license',
+            //     'icon' => 'fa-legal',
+            //     'iconsmall' => 'fa-user'
+            // ),
             'iomadframeworksettings' => array(
                 'category' => 'CompetencyAdmin',
                 'tab' => 5,
@@ -313,5 +324,6 @@ function block_iomad_company_admin_menu() {
                 'icon' => 'fa-cubes',
                 'iconsmall' => 'fa-chevron-circle-right'
             ),
+            
         );
 }

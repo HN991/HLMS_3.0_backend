@@ -172,21 +172,22 @@ class helper {
     public static function get_category_listitem_actions(\core_course_category $category) {
         global $CFG;
 
-        $manageurl = new \moodle_url('/course/management.php', array('categoryid' => $category->id));
+        $manageurl = new \moodle_url('/blocks/iomad_company_admin/management.php', array('categoryid' => $category->id));
         $baseurl = new \moodle_url($manageurl, array('sesskey' => \sesskey()));
         $actions = array();
 
+        if(is_siteadmin()){
         // View link.
         $actions['view'] = [
             'url' => new \moodle_url('/course/index.php', ['categoryid' => $category->id]),
             'icon' => null,
             'string' => get_string('view')
         ];
-
-        // Edit.
+    }
+      // Edit.
         if ($category->can_edit()) {
             $actions['edit'] = array(
-                'url' => new \moodle_url('/course/editcategory.php', array('id' => $category->id)),
+                'url' => new \moodle_url('/blocks/iomad_company_admin/editcategory.php', array('id' => $category->id)),
                 'icon' => new \pix_icon('t/edit', new \lang_string('edit')),
                 'string' => new \lang_string('edit')
             );
@@ -223,7 +224,7 @@ class helper {
 
         if ($category->can_create_subcategory()) {
             $actions['createnewsubcategory'] = array(
-                'url' => new \moodle_url('/course/editcategory.php', array('parent' => $category->id)),
+                'url' => new \moodle_url('/blocks/iomad_company_admin/editcategory.php', array('parent' => $category->id)),
                 'icon' => new \pix_icon('i/withsubcat', new \lang_string('createnewsubcategory')),
                 'string' => new \lang_string('createnewsubcategory')
             );
@@ -261,7 +262,7 @@ class helper {
                 'string' => new \lang_string('delete')
             );
         }
-
+        if(is_siteadmin()){
         // Permissions.
         if ($category->can_review_permissions()) {
             $actions['permissions'] = array(
@@ -349,7 +350,7 @@ class helper {
                 'string' => get_string('contentbank')
             ];
         }
-
+    }
         return $actions;
     }
 
