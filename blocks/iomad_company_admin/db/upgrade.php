@@ -247,5 +247,15 @@ function xmldb_block_iomad_company_admin_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2023012801, 'block', 'iomad_company_admin');
     }
 
+
+    if ($oldversion < 2023021801){
+        $table = new xmldb_table('course_categories');
+
+        $field = new xmldb_field('companyid', XMLDB_TYPE_INTEGER, '10', null, null, false, null, 'theme');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+    }
+
     return true;
 }
