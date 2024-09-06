@@ -77,9 +77,6 @@ if ($mform->is_cancelled()) {
 
 } else if ($data = $mform->get_data()) {
 
-    var_dump($mform->get_data() );die();
-
-
     $data->userid = $USER->id;
 
     // Merge data with course defaults.
