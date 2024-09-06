@@ -47,6 +47,7 @@ class course_edit_form extends moodleform {
         $this->context = context_coursecat::instance($CFG->defaultrequestcategory);
         $this->editoroptions = $editoroptions;
         $this->companyrec = $DB->get_record('company', array('id' => $companyid));
+        $this->category = $DB->get_records('course_categories', array('companyid' => $companyid));
 
         parent::__construct($actionurl);
     }
@@ -58,6 +59,7 @@ class course_edit_form extends moodleform {
            $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
        $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
    $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+
     
         $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
        $mform->addElement('html', '<style>.btn-primary {
@@ -100,6 +102,23 @@ class course_edit_form extends moodleform {
                                 $mform->setType('shortname', PARAM_MULTILANG);
 
                         $mform->addElement('html', '</div>');
+
+
+                        foreach ($this->category as $key => $cat){
+                          
+                            $selectcat[$key] = $cat->name;
+                           
+                        }
+
+                        $mform->addElement('html', '<div class="form-group">');
+                        $mform->addElement('html','<label>Category Name &nbsp;<span style="color: red;">*</span></label>');
+                        $select = &$mform->addElement('select', 'category','category',
+                        $selectcat);
+                        $mform->addRule('category', 'category', 'required', null, 'client');
+                        $mform->addElement('html', '</div>');
+
+
+
                         $mform->addElement('html', '<div class="form-group">');
                         
                                 $selectarray = array();
@@ -152,8 +171,9 @@ class course_edit_form extends moodleform {
                             $date->modify('+1 day');
                             $mform->setDefault('startdate', $date->getTimestamp());
 
-
                         $mform->addElement('html', '</div>');
+
+
                         $mform->addElement('html',  '<div class="form-group">');
 
                         $mform->addElement('html','<label>'. get_string('enddate').'</label>');

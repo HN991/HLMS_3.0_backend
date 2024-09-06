@@ -27,7 +27,6 @@
  */
 
 require_once('../../config.php');
-
 require_once($CFG->dirroot.'/course/lib.php');
 
 require_login();
@@ -92,12 +91,14 @@ $PAGE->set_url($url);
 $PAGE->set_pagelayout('custom');
 $PAGE->set_title($title);
 //$PAGE->set_heading($fullname);
-
+$companyid = iomad::get_my_companyid($context);
 $mform = new core_course_editcategory_form(null, array(
     'categoryid' => $id,
     'parent' => $category->parent,
     'context' => $context,
-    'itemid' => $itemid
+    'itemid' => $itemid,
+    'strtitle' => $strtitle
+
 ));
 $mform->set_data(file_prepare_standard_editor(
     $category,
@@ -118,6 +119,8 @@ if ($mform->is_cancelled()) {
     }
     redirect($manageurl);
 } else if ($data = $mform->get_data()) {
+    $data->companyid = (int)$companyid;
+
     if (isset($coursecat)) {
         if ((int)$data->parent !== (int)$coursecat->parent && !$coursecat->can_change_parent($data->parent)) {
             throw new \moodle_exception('cannotmovecategory');
