@@ -144,7 +144,8 @@ if ($managersform->is_cancelled()) {
     echo $output->display_tree_selector($company, $parentlevel, $linkurl, $urlparams, $departmentid);
 
     echo html_writer::start_tag('div', array('class' => 'iomadclear'));
-    echo html_writer::start_tag('div', array('class' => 'fitem'));
+    echo html_writer::start_tag('div', array('class' => 'fitem', 'style' => 'margin-top: 25px;margin-bottom:25px; display: flex; align-items: center;'));
+    echo html_writer::tag('label', 'Select a Role: ', array('style' => 'margin-right: 10px;'));
     echo $output->render($managerselect);
     echo html_writer::end_tag('div');
     echo html_writer::end_tag('div');

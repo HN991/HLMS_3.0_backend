@@ -101,7 +101,7 @@
     require_once($CFG->dirroot.'/calendar/lib.php');    /// This is after login because it needs $USER
 
     // Must set layout before gettting section info. See MDL-47555.
-    $PAGE->set_pagelayout('course');
+    $PAGE->set_pagelayout('custom');
     $PAGE->add_body_class('limitedwidth');
 
     if ($section and $section > 0) {

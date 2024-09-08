@@ -100,7 +100,7 @@ class department_display_form extends company_moodleform {
         }
 
         if (count($departmentslist) == 1) {
-            $mform->addElement('html', "<h3>" . get_string('nodepartments', 'block_iomad_company_admin') . "</h3></br>");
+            $mform->addElement('html', "<h6>" . get_string('nodepartments', 'block_iomad_company_admin') . "</h6></br>");
         }
 
         if (!empty($this->action)) {

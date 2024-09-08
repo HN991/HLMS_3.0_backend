@@ -41,7 +41,7 @@ class admin_uploaduser_form1 extends company_moodleform {
           
             <div class="col-md-12">
               <div class="card card-warning">
-                <div class="card-header" style="background-color: #ced4da">
+                <div class="card-header" style="background-color: #efefef">
                   <h3 class="card-title">Upload users
                   </h3>
                 </div>
