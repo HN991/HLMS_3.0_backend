@@ -4938,13 +4938,13 @@ function course_get_popular_courses(int $userid = null, int $limit = 0, int $off
     $now = round(time(), -2); // Improves db caching.
     $params = ['contextlevel' => CONTEXT_COURSE] ;
 
-    $recentcourses = $DB->get_records_sql($sql, $params, $offset, $limit);
+    $popularcourses = $DB->get_records_sql($sql, $params, $offset, $limit);
 
     // Filter courses if last access field is hidden.
     $hiddenfields = array_flip(explode(',', $CFG->hiddenuserfields));
 
     if ($userid != $USER->id && isset($hiddenfields['lastaccess'])) {
-        $recentcourses = array_filter($recentcourses, function($course) {
+        $popularcourses = array_filter($popularcourses, function($course) {
             context_helper::preload_from_record($course);
             $context = context_course::instance($course->id, IGNORE_MISSING);
             // If last access was a hidden field, a user requesting info about another user would need permission to view hidden
@@ -4953,7 +4953,7 @@ function course_get_popular_courses(int $userid = null, int $limit = 0, int $off
         });
     }
 
-    return $recentcourses;
+    return $popularcourses;
 }
 /**
  * Calculate the course start date and offset for the given user ids.
