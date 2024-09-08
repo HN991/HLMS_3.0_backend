@@ -151,7 +151,7 @@ $urlparams = array('companyid' => $companyid);
 if ($returnurl) {
     $urlparams['returnurl'] = $returnurl;
 }
-$companylist = new moodle_url('/blocks/iomad_company_admin/index.php', $urlparams);
+$companylist = new moodle_url('/blocks/iomad_company_admin/company_edit_form.php', $urlparams);
 
 // Get the company logos etc.
 $draftcompanylogoid = file_get_submitted_draft_itemid('companylogo');

@@ -159,7 +159,7 @@ class company_edit_form extends \company_moodleform {
         if (!empty($CFG->country)) {
             $mform->setDefault('country', $CFG->country);
         }
-
+        if (is_siteadmin()) {
         /* === Company email notifications === */
          $mform->addElement('header', 'manageremails', get_string('manageremails', 'block_iomad_company_admin'));
 
@@ -219,7 +219,7 @@ class company_edit_form extends \company_moodleform {
         $mform->addHelpButton('emailprofileid', 'emailprofileid', 'block_iomad_company_admin');
 
         /* === end company email notifications === */
-       if (is_siteadmin()) {
+       //if (is_siteadmin()) {
         $mform->addElement('header', 'companyadvanced', get_string('companyadvanced', 'block_iomad_company_admin'));
      
         $mform->addElement('textarea', 'companydomains', get_string('companydomains', 'block_iomad_company_admin'), array('display' => 'noofficial'));
@@ -343,7 +343,7 @@ class company_edit_form extends \company_moodleform {
             $mform->addElement('select', 'departmentprofileid', get_string('departmentprofileid', 'block_iomad_company_admin'), $allmenufields, ['optional' => true]);
             $mform->addHelpButton('departmentprofileid', 'departmentprofileid', 'block_iomad_company_admin');
         }
-    }
+   
         /* === User defaults === */
         $mform->addElement('header', 'userdefaults',
                             get_string('userdefaults', 'block_iomad_company_admin'));
@@ -411,7 +411,7 @@ class company_edit_form extends \company_moodleform {
 
 
 
-
+    }
         /* === end user defaults === */
       
         $companytheme = $this->companyrecord->theme;
