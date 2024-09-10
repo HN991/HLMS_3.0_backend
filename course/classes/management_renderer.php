@@ -227,7 +227,8 @@ class core_course_management_renderer extends plugin_renderer_base {
             $checkboxclass = 'd-none';
         }
 
-        $viewcaturl = new moodle_url('/course/management.php', array('categoryid' => $category->id));
+        //$viewcaturl = new moodle_url('/course/management.php', array('categoryid' => $category->id));
+        $viewcaturl = new moodle_url('/blocks/iomad_company_admin/management.php', array('categoryid' => $category->id));
         if ($isexpanded) {
             $icon = $this->output->pix_icon('t/switch_minus', get_string('collapse'),
                     'moodle', array('class' => 'tree-icon', 'title' => ''));
@@ -343,7 +344,7 @@ class core_course_management_renderer extends plugin_renderer_base {
         }
 
         if ($cancreatecategory) {
-            $url = new moodle_url('/course/editcategory.php', array('parent' => $category->id));
+            $url = new moodle_url('/blocks/iomad_company_admin/course_category.php', array('parent' => $category->id));
             $actions[] = html_writer::link($url, get_string('createnewcategory'), array('class' => 'btn btn-secondary'));
         }
         if (core_course_category::can_approve_course_requests()) {
@@ -592,11 +593,16 @@ class core_course_management_renderer extends plugin_renderer_base {
         }
 
         if ($viewmode !== 'default') {
-            $baseurl = new moodle_url('/course/management.php', array('categoryid' => $category->id,
-                'view' => $viewmode));
+             $baseurl = new moodle_url('/blocks/iomad_company_admin/management.php', array('categoryid' => $category->id,
+                 'view' => $viewmode));
+            // $baseurl = new moodle_url('/course/management.php', array('categoryid' => $category->id,
+            //     'view' => $viewmode));
         } else {
-            $baseurl = new moodle_url('/course/management.php', array('categoryid' => $category->id));
+           // $baseurl = new moodle_url('/course/management.php', array('categoryid' => $category->id));
+           $baseurl = new moodle_url('/blocks/iomad_company_admin/management.php', array('categoryid' => $category->id));
         }
+
+        
 
         $html .= $this->output->paging_bar($totalcourses, $page, $perpage, $baseurl);
         return $html;
@@ -683,7 +689,7 @@ class core_course_management_renderer extends plugin_renderer_base {
     public function course_listing_actions(core_course_category $category, core_course_list_element $course = null, $perpage = 20) {
         $actions = array();
         if ($category->can_create_course()) {
-            $url = new moodle_url('/course/edit.php', array('category' => $category->id, 'returnto' => 'catmanage'));
+            $url = new moodle_url('/blocks/iomad_company_admin/company_course_create_form.php', array('category' => $category->id, 'returnto' => 'catmanage'));
             $actions[] = html_writer::link($url, get_string('createnewcourse'), array('class' => 'btn btn-secondary'));
         }
         if ($category->can_request_course()) {
@@ -695,7 +701,9 @@ class core_course_management_renderer extends plugin_renderer_base {
             $params = $this->page->url->params();
             $params['action'] = 'resortcourses';
             $params['sesskey'] = sesskey();
-            $baseurl = new moodle_url('/course/management.php', $params);
+          //  $baseurl = new moodle_url('/course/management.php', $params);
+            $baseurl = new moodle_url('/blocks/iomad_company_admin/management.php'
+            , $params);
             $fullnameurl = new moodle_url($baseurl, array('resort' => 'fullname'));
             $fullnameurldesc = new moodle_url($baseurl, array('resort' => 'fullnamedesc'));
             $shortnameurl = new moodle_url($baseurl, array('resort' => 'shortname'));
@@ -1263,7 +1271,7 @@ class core_course_management_renderer extends plugin_renderer_base {
         if ($course->can_access()) {
             if ($course->can_edit()) {
                 $actions[] = $this->output->action_icon(
-                    new moodle_url('/course/edit.php', array('id' => $course->id)),
+                    new moodle_url('/blocks/iomad_company_admin/company_course_create_form.php', array('id' => $course->id)),
                     new pix_icon('t/edit', get_string('edit')),
                     null,
                     array('class' => 'action-edit')
