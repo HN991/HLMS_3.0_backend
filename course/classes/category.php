@@ -283,11 +283,10 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
                 $coursecatrecordcache->set($id, $coursecat);
             }
         }
-
         if (!$coursecat) {
             // Course category not found.
             if ($strictness == MUST_EXIST) {
-                throw new moodle_exception('unknowncategory');
+               // throw new moodle_exception('unknowncategory');
             }
             $coursecat = null;
         } else if (!$alwaysreturnhidden && !$coursecat->is_uservisible($user)) {
@@ -521,7 +520,6 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
             // In case parent is hidden, when it changes visibility this new subcategory will automatically become visible too.
             $newcategory->visibleold = 1;
         }
-
         $newcategory->companyid = $data->companyid;
         $newcategory->sortorder = 0;
         $newcategory->timemodified = time();
@@ -539,12 +537,13 @@ class core_course_category implements renderable, cacheable_object, IteratorAggr
         if ($editoroptions) {
             $newcategory = file_postupdate_standard_editor($newcategory, 'description', $editoroptions, $categorycontext,
                                                            'coursecat', 'description', 0);
-
+            $companyid = iomad::get_my_companyid(context_system::instance());
             // Update only fields description and descriptionformat.
             $updatedata = new stdClass();
             $updatedata->id = $newcategory->id;
             $updatedata->description = $newcategory->description;
             $updatedata->descriptionformat = $newcategory->descriptionformat;
+            $updatedata->companyid = $companyid;
             $DB->update_record('course_categories', $updatedata);
         }
 
