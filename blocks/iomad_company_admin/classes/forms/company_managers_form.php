@@ -116,9 +116,9 @@ class company_managers_form extends moodleform {
                   <td id="buttonscell">
                       <p class="arrow_button">
                         <input name="add" id="add" type="submit" value="'.get_string('add') . '&nbsp;'.$output->rarrow(). '"
-                               title="' . print_string('add') .'" class="btn btn-secondary"/><br />
+                               class="btn btn-secondary"/><br />
                         <input name="remove" id="remove" type="submit" value="'.$output->larrow(). '&nbsp;'. get_string('remove'). '"
-                               title="'. print_string('remove') .'" class="btn btn-secondary"/><br />
+                               class="btn btn-secondary"/><br />
                      </p>
                   </td>
                    <td id="existingcell">');
@@ -129,11 +129,6 @@ class company_managers_form extends moodleform {
                   </td>
                 </tr>
               </table>');
-        } else {
-            $mform->addElement('html', get_string('nousers', 'block_iomad_company_admin').
-            ' <a href="'. new moodle_url('/blocks/iomad_company_admin/company_user_create_form.php?companyid='.
-            $this->selectedcompany).
-            '">Create one now</a>');
         }
     }
 

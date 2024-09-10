@@ -77,15 +77,15 @@ class user_edit_form extends \moodleform {
     public function definition() {
         global $CFG, $DB, $output;
 
-$systemcontext = \context_system::instance();
-$mform =& $this->_form;
-$mform->addElement('hidden', 'companyid', $this->selectedcompany);
-$mform->setType('companyid', PARAM_INT);
-$necessarynames = useredit_get_required_name_fields();
-$mform->addElement('html', '<style>.fdescription{display: none;}</style>');
-$mform->addElement('html', '<style>.text-danger{display: none;}</style>');
-$mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
-$mform->addElement('html', '<style>.btn-primary {
+    $systemcontext = \context_system::instance();
+    $mform =& $this->_form;
+    $mform->addElement('hidden', 'companyid', $this->selectedcompany);
+    $mform->setType('companyid', PARAM_INT);
+    $necessarynames = useredit_get_required_name_fields();
+    $mform->addElement('html', '<style>.fdescription{display: none;}</style>');
+    $mform->addElement('html', '<style>.text-danger{display: none;}</style>');
+    $mform->addElement('html', '<style>.fa-question-circle{display: none;}</style>');
+    $mform->addElement('html', '<style>.btn-primary {
     color: #fff;
     background-color: #7F2877 !important;
     border-color: #7F2877 !important;
