@@ -1090,8 +1090,11 @@ if (empty($courseid)) {
     }
 
     if (!$table->is_downloading()) {
+       
         echo html_writer::start_tag('div', array('class' => 'tablecontainer'));
+      
     }
+    if (!$table->is_downloading()) {
     echo '<br><section class="content">
 <div class="container-fluid">
 
@@ -1101,16 +1104,17 @@ if (empty($courseid)) {
           </h3>
         </div>
         ';
+    }
 
         $table->out(10, true);
-
+        if (!$table->is_downloading()) {
     echo '
      
           </div>
           </div>
           </div>';
 
-
+        }
 
     if (!$table->is_downloading()) {
         if (!empty($USER->editing)) {
@@ -1134,6 +1138,7 @@ if (empty($courseid)) {
         }
         echo html_writer::end_tag('div');
         echo html_writer::end_tag('div');
+       
 ?>
 <script>
 $(".checkbox").change(function() {

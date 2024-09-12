@@ -363,16 +363,15 @@ if ($mform->is_cancelled()) {
         $event = \block_iomad_company_admin\event\company_created::create(array('context' => context_system::instance(),
                                                                                 'userid' => $USER->id,
                                                                                 'objectid' => $companyid,
-                                                                                'other' => $eventother));
+                                                                                'other' => $eventother));                                                                                                                                                                
         $event->trigger();
-
         // Set up default department.
         company::initialise_departments($companyid);
         $data->id = $companyid;
-
         // Set up course category for company.
         $coursecat = new stdclass();
         $coursecat->name = $data->name;
+        $coursecat->companyid = $companyid;
         $coursecat->sortorder = 999;
         $coursecat->id = $DB->insert_record('course_categories', $coursecat);
         $coursecat->context = context_coursecat::instance($coursecat->id);
