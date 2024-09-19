@@ -823,4 +823,144 @@ class local_iomad_learningpath_external extends external_api {
         return true;
     }
 
+
+    public static function learningpath_parameters() {
+        return new external_function_parameters(
+            array(
+                'companyid' => new external_value(PARAM_INT, 'ID of Iomad Company'),
+                 'userid' => new external_value(PARAM_INT, 'User ID'),
+            )
+        );
+    }
+
+    /**
+     * Returns description of method result
+     * @return external_description
+     */
+    public static function learningpath_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                    'id' => new external_value(PARAM_INT, 'ID'),
+                    'name' => new external_value(PARAM_TEXT, 'Name'),
+                    'companyId' => new external_value(PARAM_INT, 'Company id'),
+                    'description' => new external_value(PARAM_TEXT, 'description'),
+                    'enrolMethod' => new external_value(PARAM_INT, 'enrolMethod'),
+                    'duration' => new external_value(PARAM_INT, 'duration'),
+                    'img' => new external_value(PARAM_TEXT, 'img'),
+                    'status' => new external_value(PARAM_INT, 'status'),
+                    'stepDetails' => new external_multiple_structure(
+                        new external_single_structure(
+                                array(
+                                    'stepId' => new external_value(PARAM_TEXT, 'step id'),
+                                    'stepName' => new external_value(PARAM_TEXT, 'step name'),
+                                    'courseDetails' => new external_multiple_structure(
+                                        new external_single_structure(
+                                                array(
+                                                'courseId' => new external_value(PARAM_TEXT, 'courseName'),
+                                                     'courseName' => new external_value(PARAM_TEXT, 'courseName'),
+                                                     'sequence' => new external_value(PARAM_TEXT, 'sequence'),
+                                                     'timeenrolled' => new external_value(PARAM_TEXT, 'timeenrolled'),
+                                                    'timestarted' => new external_value(PARAM_TEXT, 'timestarted'),
+                                                    'timecompleted' => new external_value(PARAM_TEXT, 'timecompleted'),
+                                                    'enrolled' => new external_value(PARAM_INT, 'enrolled'),
+                                                    'started' => new external_value(PARAM_INT, 'started'),
+                                                    'completed' => new external_value(PARAM_INT, 'completed')
+                                                )
+                                        )
+                                )
+
+
+                                )
+                        )
+                )
+                    
+                )
+            )
+        );
+    }
+
+
+
+    /**
+     * Get list of possible users
+     * @param int $companyid
+     * @param int $pathid
+     * @param int $filterPARAM_INT
+     * @throws invalid_parameter_exception
+     */
+    public static function learningpath($companyid, $userid) {
+        global $DB;
+
+
+
+        // Validate params
+        $params = self::validate_parameters(self::learningpath_parameters(),
+            ['companyid' => $companyid, 'userid' => $userid]);
+     
+            $sql = "SELECT lp.*, lu.pathid, lu.userid
+            FROM {iomad_learningpath} lp
+            JOIN {iomad_learningpathuser} lu ON lp.id = lu.pathid
+           WHERE lu.userid = :userid AND lp.company = :companyid  ORDER BY lp.id ASC";
+
+        $params = ['userid' => $userid, 'companyid' => $companyid];
+        $path = $DB->get_records_sql($sql, $params);
+            if (!$path) {
+                throw new invalid_parameter_exception("Company with company_id = {$params['companyid']} does not exist");
+            }
+    
+            //$lpath = new local_learning_path_external();
+            $list = [];
+            $udetail = [];
+            foreach ($path as $val) {
+                $list = new stdClass;
+                $list->id = $val->id;
+            $stepDetails =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val->id]);
+            $path = [];
+            $paths= [];
+                    foreach ($stepDetails as $step) {
+                        $path = new stdClass;
+                        $path->stepId = $step->id;
+                        $path->stepName = $step->name;
+                        
+                                $courseDetails = $DB->get_records('iomad_learningpathcourse', ['path' => $val->id,'groupid' => $step->id]);
+                                $udetail = [];
+                                $udetails=[];
+                                
+
+                                foreach ($courseDetails as $pro) {
+
+                                    $courseInfo = $DB->get_record('course', ['id' => $pro->course]);
+                                    $courseProgress = $DB->get_record('course_completions', ['id' => $pro->course, 'userid' => $userid]);
+                                    $udetail = new stdClass;
+                                    $udetail->courseId = $pro->course;
+                                    $udetail->courseName = $courseInfo->fullname;
+                                    $udetail->sequence = $pro->sequence;
+                                    $udetail->timeenrolled = $courseProgress->timeenrolled;
+                                    $udetail->timestarted = $courseProgress->timestarted;
+                                    $udetail->timecompleted = $courseProgress->timecompleted;
+                                    $udetail->enrolled = ($courseProgress->timeenrolled != 0) ? 1 : 0 ;
+                                    $udetail->started = ($courseProgress->timestarted != 0) ?  1 : 0 ;
+                                    $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
+                                    $udetails[] = $udetail;
+
+                                }
+                        $path->courseDetails= $udetails;       
+                        $paths[] = $path;
+                    }
+                $list->stepDetails = $paths;
+                $list->name = $val->name;
+                $list->companyId = $val->company;
+                $list->description = $val->description;
+                $list->enrolMethod = $val->active;
+                $list->duration = $val->duration;
+                $list->status = $val->active;
+                $list->img = "";
+                $lists[] = $list;
+            }
+        return $lists;
+    }
+
+
+
 }
