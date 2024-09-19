@@ -125,12 +125,21 @@ $functions = array(
         'ajax' => true,
     ),
 
-    'local_iomad_learningpath_removeusers' => array(
+    'local_iomad_learningpath_removeusers_we' => array(
         'classname' => 'local_iomad_learningpath_external',
         'methodname' => 'removeusers',
         'classpath' => 'local/iomad_learningpath/externallib.php',
         'description' => 'Remove users from learning path',
         'type' => 'write',
+        'ajax' => true,
+    ),
+
+    'local_learningpath' => array(
+        'classname' => 'local_iomad_learningpath_external',
+        'methodname' => 'learningpath',
+        'classpath' => 'local/iomad_learningpath/externallib.php',
+        'description' => 'learning path list',
+        'type' => 'read',
         'ajax' => true,
     ),
 
