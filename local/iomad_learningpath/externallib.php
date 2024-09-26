@@ -846,7 +846,7 @@ class local_iomad_learningpath_external extends external_api {
                     'companyId' => new external_value(PARAM_INT, 'Company id'),
                     'description' => new external_value(PARAM_TEXT, 'description'),
                     'enrolMethod' => new external_value(PARAM_INT, 'enrolMethod'),
-                    'duration' => new external_value(PARAM_INT, 'duration'),
+                   // 'duration' => new external_value(PARAM_INT, 'duration'),
                     'img' => new external_value(PARAM_TEXT, 'img'),
                     'status' => new external_value(PARAM_INT, 'status'),
                     'stepDetails' => new external_multiple_structure(
@@ -854,6 +854,7 @@ class local_iomad_learningpath_external extends external_api {
                                 array(
                                     'stepId' => new external_value(PARAM_TEXT, 'step id'),
                                     'stepName' => new external_value(PARAM_TEXT, 'step name'),
+                                    'duration' => new external_value(PARAM_INT, 'duration'),
                                     'courseDetails' => new external_multiple_structure(
                                         new external_single_structure(
                                                 array(
@@ -922,6 +923,7 @@ class local_iomad_learningpath_external extends external_api {
                         $path = new stdClass;
                         $path->stepId = $step->id;
                         $path->stepName = $step->name;
+                        $path->duration = $step->duration;
                         
                                 $courseDetails = $DB->get_records('iomad_learningpathcourse', ['path' => $val->id,'groupid' => $step->id]);
                                 $udetail = [];
@@ -952,8 +954,7 @@ class local_iomad_learningpath_external extends external_api {
                 $list->name = $val->name;
                 $list->companyId = $val->company;
                 $list->description = $val->description;
-                $list->enrolMethod = $val->active;
-                $list->duration = $val->duration;
+                $list->enrolMethod = $val->enrolmethod;
                 $list->status = $val->active;
                 $list->img = "";
                 $lists[] = $list;

@@ -56,6 +56,13 @@ class editpath_form extends moodleform {
         $mform->addHelpButton('description', 'description', 'local_iomad_learningpath');
         $mform->addRule('description', get_string('required'), 'required');
 
+        
+        //enrollement
+        $enrolementarray = array (
+        '1' => 'Open Access',
+        '0' => 'On Assignment only');
+        $mform->addElement('select', 'enrolmethod', 'Enrollement method', $enrolementarray);
+
         // Active
         $mform->addElement('selectyesno', 'active', get_string('active', 'local_iomad_learningpath'));
         $mform->setType('active', PARAM_INT);
