@@ -72,6 +72,7 @@ if ($form->is_cancelled()) {
     $path->name = $data->name;
     $path->description = $data->description['text'];
     $path->active = $data->active;
+    $path->enrolmethod = $data->enrolmethod;
     $path->timeupdated = time();
     if ($id == 0) {
         $path->timecreated = time();
