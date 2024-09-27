@@ -963,5 +963,59 @@ class local_iomad_learningpath_external extends external_api {
     }
 
 
+    public static function enrolled_parameters() {
+        return new external_function_parameters(
+            array(
+                 'userid' => new external_value(PARAM_INT, 'User ID'),
+                 'pathid' => new external_value(PARAM_INT, 'Path ID')
+            )
+        );
+    }
+
+    public static function enrolled_returns() {
+        return new external_value(PARAM_BOOL, 'True if users enrolled correctly');
+    }
+      /**
+     * Get list of possible users
+     * @param int $companyid
+     * @param int $pathid
+     * @param int $filterPARAM_INT
+     * @throws invalid_parameter_exception
+     */
+    public static function enrolled($userid, $pathid) {
+        global $DB;
+        
+
+        // Validate params
+        $params = self::validate_parameters(self::enrolled_parameters(),
+            ['userid' => $userid, 'pathid' => $pathid]);
+          
+            $sql = "SELECT lu.*, lp.*
+            FROM {iomad_learningpathuser} lu
+            JOIN {iomad_learningpathcourse} lp ON lu.pathid = lp.path
+            WHERE lu.userid = :userid AND lu.pathid = :pathid  ORDER BY lu.id ASC";
+
+        $params = ['userid' => $userid, 'pathid' => $pathid];
+        $path = $DB->get_records_sql($sql, $params);
+        
+            if (!$path) {
+                throw new invalid_parameter_exception("Company with pathid = {$params['pathid']} or userid = {$params['userid']}  does not exist");
+            }
+            $enrolled = [];
+            foreach ($path as $val) {
+                
+                $info = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->course));
+                if (empty($info)) {
+                    $enrolled = new stdClass;
+                    $enrolled->userid = $userid;
+                    $enrolled->course = $val->course;
+                    $enrolled->timeenrolled = time();
+                    $DB->insert_record( 'course_completions', $enrolled );
+                }     
+            }
+        return true;
+    }
+
+
 
 }

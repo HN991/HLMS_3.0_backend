@@ -143,7 +143,7 @@ $functions = array(
         'ajax' => true,
     ),
 
-    'local_learningpath_enroled' => array(
+    'local_learningpath_enrolled' => array(
         'classname' => 'local_iomad_learningpath_external',
         'methodname' => 'enroled',
         'classpath' => 'local/iomad_learningpath/externallib.php',
