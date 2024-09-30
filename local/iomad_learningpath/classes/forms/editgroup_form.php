@@ -49,7 +49,9 @@ class editgroup_form extends moodleform {
         $mform->setType('id', PARAM_INT);
 
         // Group name
-        $mform->addElement('text', 'name', get_string('groupname', 'local_iomad_learningpath'), ['size' => 50]);
+       // $mform->addElement('text', 'name', 'Schedule Code', ['placeholder' => 'Enter course schedule here...']);
+
+        $mform->addElement('text', 'name', get_string('groupname', 'local_iomad_learningpath'), ['placeholder' => 'Enter milestone name here...','size' => 50]);
         $mform->setType('name', PARAM_TEXT);
         $mform->addHelpButton('name', 'groupname', 'local_iomad_learningpath');
         $mform->addRule('name', get_string('required'), 'required');

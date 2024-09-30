@@ -145,7 +145,7 @@ $functions = array(
 
     'local_learningpath_enrolled' => array(
         'classname' => 'local_iomad_learningpath_external',
-        'methodname' => 'enroled',
+        'methodname' => 'enrolled',
         'classpath' => 'local/iomad_learningpath/externallib.php',
         'description' => 'learning path list',
         'type' => 'read',

@@ -943,7 +943,9 @@ class local_iomad_learningpath_external extends external_api {
                                     $udetail->timecompleted = $courseProgress->timecompleted;
                                     $udetail->enrolled = ($courseProgress->timeenrolled != 0) ? 1 : 0 ;
                                     $udetail->started = ($courseProgress->timestarted != 0) ?  1 : 0 ;
-                                    $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
+                                   // $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
+                                    $completed = \core_completion\progress::get_course_progress_percentage($courseInfo, $userid);
+                                    $udetail->completed = ($completed == 100) ? 1 : 0 ;
                                     $udetails[] = $udetail;
 
                                 }
@@ -953,7 +955,7 @@ class local_iomad_learningpath_external extends external_api {
                 $list->stepDetails = $paths;
                 $list->name = $val->name;
                 $list->companyId = $val->company;
-                $list->description = $val->description;
+                $list->description = strip_tags($val->description);
                 $list->enrolMethod = $val->enrolmethod;
                 $list->status = $val->active;
                 $list->img = "";

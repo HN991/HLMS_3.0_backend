@@ -116,6 +116,8 @@ class companypaths {
             $group = new \stdClass;
             $group->learningpath = $pathid;
             $group->name = get_string('untitledgroup', 'local_iomad_learningpath');
+            $group->name = "";
+
             $group->sequence = 0;
 
             return $group;
