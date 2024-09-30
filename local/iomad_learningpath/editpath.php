@@ -33,6 +33,7 @@ iomad::require_capability('local/iomad_learningpath:manage', $context);
 // Parameters
 $id = optional_param('id', 0, PARAM_INT);
 
+
 // Page boilerplate stuff.
 $url = new moodle_url('/local/iomad_learningpath/editpath.php', ['id' => $id]);
 $PAGE->set_context($context);
@@ -46,7 +47,12 @@ $companyid = iomad::get_my_companyid($context);
 $companypaths = new local_iomad_learningpath\companypaths($companyid, $context);
 $paths = $companypaths->get_paths();
 $company = new company($companyid);
-$PAGE->set_heading(get_string('pathcompany', 'local_iomad_learningpath', $company->get_name()));
+
+if ($id == 0) {
+$PAGE->set_heading("Create path for ". "'". $company->get_name()."'");
+
+}
+
 
 // Attempt to locate path
 $path = $companypaths->get_path($id);
@@ -89,7 +95,9 @@ if ($form->is_cancelled()) {
 
     redirect($exiturl);
 }
-
+if ($id != 0) {
+    $PAGE->set_heading("Edit path for ". "'".$path->name."'");    
+    }
 $path->description = ['text' => $path->description];
 $path->picture = $picturedraftid;
 $form->set_data($path);
