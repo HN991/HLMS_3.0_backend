@@ -91,7 +91,7 @@ function xmldb_local_iomad_learningpath_upgrade($oldversion) {
         // Iomad_learningpath savepoint reached.
         upgrade_plugin_savepoint(true, 2019040500, 'local', 'iomad_learningpath');
     }
-    if ($oldversion < 2024092419) {
+    if ($oldversion < 2024092420) {
 
         // Define field licenseid to be added to iomad_learningpath.
         $table = new xmldb_table('iomad_learningpath');
@@ -103,10 +103,10 @@ function xmldb_local_iomad_learningpath_upgrade($oldversion) {
         }
 
         // Iomad_learningpath savepoint reached.
-        upgrade_plugin_savepoint(true, 2024092419, 'local', 'iomad_learningpath');
+        upgrade_plugin_savepoint(true, 2024092420, 'local', 'iomad_learningpath');
     }
 
-    if ($oldversion < 2024092419) {
+    if ($oldversion < 2024092420) {
 
         // Define field licenseid to be added to iomad_learningpath.
         $table = new xmldb_table('iomad_learningpathgroup');
@@ -118,7 +118,7 @@ function xmldb_local_iomad_learningpath_upgrade($oldversion) {
         }
 
         // Iomad_learningpath savepoint reached.
-        upgrade_plugin_savepoint(true, 2024092419, 'local', 'iomad_learningpath');
+        upgrade_plugin_savepoint(true, 2024092420, 'local', 'iomad_learningpath');
     }
 
 
