@@ -902,14 +902,14 @@ class local_iomad_learningpath_external extends external_api {
             $sql = "SELECT lp.*, lu.pathid, lu.userid
             FROM {iomad_learningpath} lp
             JOIN {iomad_learningpathuser} lu ON lp.id = lu.pathid
-           WHERE lu.userid = :userid AND lp.company = :companyid  ORDER BY lp.id ASC";
+           WHERE lu.userid = :userid AND lp.company = :companyid AND lp.enrolmethod =:enrolmethod  ORDER BY lp.id ASC";
 
-        $params = ['userid' => $userid, 'companyid' => $companyid];
+        $params = ['userid' => $userid, 'companyid' => $companyid, 'enrolmethod' => 0];
         $path = $DB->get_records_sql($sql, $params);
             if (!$path) {
-                throw new invalid_parameter_exception("Company with company_id = {$params['companyid']} does not exist");
+                throw new invalid_parameter_exception("Company with company_id = {$params['companyid']} or userid ={$userid} does not exist");
             }
-    
+
             //$lpath = new local_learning_path_external();
             $list = [];
             $udetail = [];
@@ -934,6 +934,21 @@ class local_iomad_learningpath_external extends external_api {
 
                                     $courseInfo = $DB->get_record('course', ['id' => $pro->course]);
                                     $courseProgress = $DB->get_record('course_completions', ['id' => $pro->course, 'userid' => $userid]);
+
+                                    $sql_en = "SELECT u.*
+                                    FROM {enrol} e
+                                    JOIN {user_enrolments} u ON e.id = u.enrolid
+                                   WHERE e.courseid = :courseid AND u.userid = :userid AND u.status = 0";
+                                           $params_en = ['courseid' => $pro->course, 'userid' => $userid];
+                                           $enrolledinfo = $DB->get_records_sql($sql_en, $params_en);
+
+                                           if(!empty($enrolledinfo)){
+                                            $timeenrolled = 1;
+                                           }else{
+                                            $timeenrolled = 0;
+                                           }
+                                           
+
                                     $udetail = new stdClass;
                                     $udetail->courseId = $pro->course;
                                     $udetail->courseName = $courseInfo->fullname;
@@ -941,7 +956,7 @@ class local_iomad_learningpath_external extends external_api {
                                     $udetail->timeenrolled = $courseProgress->timeenrolled;
                                     $udetail->timestarted = $courseProgress->timestarted;
                                     $udetail->timecompleted = $courseProgress->timecompleted;
-                                    $udetail->enrolled = ($courseProgress->timeenrolled != 0) ? 1 : 0 ;
+                                    $udetail->enrolled = $timeenrolled;
                                     $udetail->started = ($courseProgress->timestarted != 0) ?  1 : 0 ;
                                    // $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
                                     $completed = \core_completion\progress::get_course_progress_percentage($courseInfo, $userid);
@@ -961,6 +976,82 @@ class local_iomad_learningpath_external extends external_api {
                 $list->img = "";
                 $lists[] = $list;
             }
+
+
+            $sql_openaccess = "SELECT lp.*
+            FROM {iomad_learningpath} lp
+           WHERE lp.company = :companyid AND lp.enrolmethod =:enrolmethod  ORDER BY lp.id ASC";
+
+            $params_op = ['companyid' => $companyid, 'enrolmethod' => 1];
+            $path_openaccess = $DB->get_records_sql($sql_openaccess, $params_op);
+
+            $list_op = [];
+            $udetail_op = [];
+            foreach ($path_openaccess as $val_op) {
+                $list_op = new stdClass;
+                $list_op->id = $val_op->id;
+            $stepDetails_op =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val_op->id]);
+            $path_op = [];
+            $paths_op= [];
+                    foreach ($stepDetails_op as $step_op) {
+                        $path_op = new stdClass;
+                        $path_op->stepId = $step_op->id;
+                        $path_op->stepName = $step_op->name;
+                        $path_op->duration = $step_op->duration;
+                        
+                                $courseDetails_op = $DB->get_records('iomad_learningpathcourse', ['path' => $val_op->id,'groupid' => $step_op->id]);
+                                $udetail_op = [];
+                                $udetails_op=[];
+                                
+
+                                foreach ($courseDetails_op as $pro_op) {
+
+                                    $courseInfo_op = $DB->get_record('course', ['id' => $pro_op->course]);
+                                    $courseProgress_op = $DB->get_record('course_completions', ['id' => $pro_op->course, 'userid' => $userid]);
+
+                                    $sql_en_op = "SELECT u.*
+                                    FROM {enrol} e
+                                    JOIN {user_enrolments} u ON e.id = u.enrolid
+                                   WHERE e.courseid = :courseid AND u.userid = :userid AND u.status = 0";
+                                           $params_en_op = ['courseid' => $pro_op->course, 'userid' => $userid];
+                                           $enrolledinfo_op = $DB->get_records_sql($sql_en_op, $params_en_op);
+
+                                           if(!empty($enrolledinfo_op)){
+                                            $timeenrolled_op = 1;
+                                           }else{
+                                            $timeenrolled_op = 0;
+                                           }
+                                           
+
+                                    $udetail_op = new stdClass;
+                                    $udetail_op->courseId = $pro_op->course;
+                                    $udetail_op->courseName = $courseInfo_op->fullname;
+                                    $udetail_op->sequence = $pro_op->sequence;
+                                    $udetail_op->timeenrolled = $courseProgress_op->timeenrolled;
+                                    $udetail_op->timestarted = $courseProgress_op->timestarted;
+                                    $udetail_op->timecompleted = $courseProgress_op->timecompleted;
+                                    $udetail_op->enrolled = $timeenrolled_op;
+                                    $udetail_op->started = ($courseProgress_op->timestarted != 0) ?  1 : 0 ;
+                                   // $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
+                                    $completed_op = \core_completion\progress::get_course_progress_percentage($courseInfo_op, $userid);
+                                    $udetail_op->completed = ($completed_op == 100) ? 1 : 0 ;
+                                    $udetails_op[] = $udetail_op;
+
+                                }
+                        $path_op->courseDetails= $udetails_op;       
+                        $paths_op[] = $path_op;
+                    }
+                $list_op->stepDetails = $paths_op;
+                $list_op->name = $val_op->name;
+                $list_op->companyId = $val_op->company;
+                $list_op->description = strip_tags($val_op->description);
+                $list_op->enrolMethod = $val_op->enrolmethod;
+                $list_op->status = $val_op->active;
+                $list_op->img = "";
+                $lists[] = $list_op;
+            }
+
+
         return $lists;
     }
 
