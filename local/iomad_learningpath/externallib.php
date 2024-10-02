@@ -1100,32 +1100,45 @@ class local_iomad_learningpath_external extends external_api {
     public static function enrolled($userid, $pathid) {
         global $DB;
         
-
         // Validate params
         $params = self::validate_parameters(self::enrolled_parameters(),
             ['userid' => $userid, 'pathid' => $pathid]);
-          
-            $sql = "SELECT lu.*, lp.*
-            FROM {iomad_learningpathuser} lu
-            JOIN {iomad_learningpathcourse} lp ON lu.pathid = lp.path
-            WHERE lu.userid = :userid AND lu.pathid = :pathid  ORDER BY lu.id ASC";
 
-        $params = ['userid' => $userid, 'pathid' => $pathid];
-        $path = $DB->get_records_sql($sql, $params);
-        
-            if (!$path) {
-                throw new invalid_parameter_exception("Company with pathid = {$params['pathid']} or userid = {$params['userid']}  does not exist");
+        $sql = "SELECT me.*
+        FROM {iomad_learningpath} l
+        JOIN {iomad_learningpathcourse} lp ON l.id = lp.path
+        JOIN {enrol} me ON lp.course = me.courseid
+        WHERE l.id = :pathid AND me.enrol = 'manual'  ORDER BY l.id ASC";
+            $params_en = ['pathid' => $pathid ];
+            $enrolments = $DB->get_records_sql($sql, $params_en);
+
+            if (!$enrolments) {
+                throw new invalid_parameter_exception("Company with pathid = {$params['pathid']} does not exist");
             }
             $enrolled = [];
-            foreach ($path as $val) {
-                
-                $info = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->course));
+            $CFGcourseEnrolled =[];
+            foreach ($enrolments as $val) {
+                $info = $DB->get_record('user_enrolments', array('userid' => $userid, 'enrolid' => $val->id));
+                $completion = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->courseid));
+
                 if (empty($info)) {
                     $enrolled = new stdClass;
                     $enrolled->userid = $userid;
-                    $enrolled->course = $val->course;
-                    $enrolled->timeenrolled = time();
-                    $DB->insert_record( 'course_completions', $enrolled );
+                    $enrolled->enrolid = $val->id;
+                    $enrolled->status = 0;
+                    $enrolled->timestart = 0;
+                    $enrolled->timeend = 0;
+                    $enrolled->modifierid = $userid;
+                    $enrolled->timecreated = time();
+                    $enrolled->timemodified = time();
+                    $saveData = $DB->insert_record( 'user_enrolments', $enrolled );
+                    if (empty($completion) && $saveData) {
+                        $courseEnrolled = new stdClass;
+                        $courseEnrolled->userid = $userid;
+                        $courseEnrolled->course = $val->courseid;
+                        $courseEnrolled->timeenrolled = time();
+                        $DB->insert_record( 'course_completions', $courseEnrolled );
+                    }     
                 }     
             }
         return true;
