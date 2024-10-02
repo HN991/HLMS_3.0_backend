@@ -672,7 +672,7 @@ class local_iomad_learningpath_external extends external_api {
      * @throws invalid_parameter_exception
      */
     public static function addusers($pathid, $userids) {
-        global $DB;
+        global $DB, $USER;
 
         // Validate params
         $params = self::validate_parameters(self::addusers_parameters(), ['pathid' => $pathid, 'userids' => $userids]);
@@ -693,10 +693,32 @@ class local_iomad_learningpath_external extends external_api {
         self::validate_context($context);
         iomad::require_capability('local/iomad_learningpath:manage', $context, $companyid);
 
+       // user assign - mdl_user_enrolments table
+        $sql = "SELECT me.*
+        FROM {iomad_learningpath} l
+        JOIN {iomad_learningpathcourse} lp ON l.id = lp.path
+        JOIN {enrol} me ON lp.course = me.courseid
+        WHERE l.id = :pathid AND me.enrol = 'manual'  ORDER BY l.id ASC";
+            $params_en = ['pathid' => $pathid ];
+            $enrolments = $DB->get_records_sql($sql, $params_en);
+            foreach ($enrolments as $val) {
+                $info = $DB->get_record('user_enrolments', array('userid' => $userids[0], 'enrolid' => $val->id));
+                if (empty($info)) {
+                    $enrolled = new stdClass;
+                    $enrolled->userid = $userids[0];
+                    $enrolled->enrolid = $val->id;
+                    $enrolled->status = 0;
+                    $enrolled->timestart = 0;
+                    $enrolled->timeend = 0;
+                    $enrolled->modifierid = $USER->id;
+                    $enrolled->timecreated = time();
+                    $enrolled->timemodified = time();
+                    $DB->insert_record( 'user_enrolments', $enrolled );
+                }     
+            }
         // Add users
         $companypaths = new local_iomad_learningpath\companypaths($companyid, $context);
         $companypaths->add_users($params['pathid'], $params['userids']);
-
         return true;
     }
 
