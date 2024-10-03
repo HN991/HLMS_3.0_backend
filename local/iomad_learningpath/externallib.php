@@ -1097,7 +1097,7 @@ class local_iomad_learningpath_external extends external_api {
         return new external_multiple_structure(
             new external_single_structure(
                 array(
-                     'status' => new external_value(PARAM_BOOL, 'Companid ID'),
+                     'status' => new external_value(PARAM_BOOL, 'Status'),
                 )
             )
         );
