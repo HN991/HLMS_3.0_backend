@@ -1087,8 +1087,20 @@ class local_iomad_learningpath_external extends external_api {
         );
     }
 
+
+
+    // public static function enrolled_returns() {
+    //     return new external_value(PARAM_BOOL, 'True if users enrolled correctly');
+    // }
+
     public static function enrolled_returns() {
-        return new external_value(PARAM_BOOL, 'True if users enrolled correctly');
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                     'status' => new external_value(PARAM_BOOL, 'Companid ID'),
+                )
+            )
+        );
     }
       /**
      * Get list of possible users
@@ -1116,7 +1128,9 @@ class local_iomad_learningpath_external extends external_api {
                 throw new invalid_parameter_exception("Company with pathid = {$params['pathid']} does not exist");
             }
             $enrolled = [];
-            $CFGcourseEnrolled =[];
+            $enrolledInfo=[];
+            $enrolledInfo = new stdClass;
+            $status = false;
             foreach ($enrolments as $val) {
                 $info = $DB->get_record('user_enrolments', array('userid' => $userid, 'enrolid' => $val->id));
                 $completion = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->courseid));
@@ -1138,10 +1152,14 @@ class local_iomad_learningpath_external extends external_api {
                         $courseEnrolled->course = $val->courseid;
                         $courseEnrolled->timeenrolled = time();
                         $DB->insert_record( 'course_completions', $courseEnrolled );
+                        $status = true;
+                        
                     }     
                 }     
             }
-        return true;
+            $enrolledInfo->status = $status;
+            $details[] = $enrolledInfo;
+           return $details;
     }
 
 
