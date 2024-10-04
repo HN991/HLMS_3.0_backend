@@ -928,11 +928,8 @@ class local_iomad_learningpath_external extends external_api {
 
         $params = ['userid' => $userid, 'companyid' => $companyid, 'enrolmethod' => 0];
         $path = $DB->get_records_sql($sql, $params);
-            if (!$path) {
-                throw new invalid_parameter_exception("Company with company_id = {$params['companyid']} or userid ={$userid} does not exist");
-            }
-
-            //$lpath = new local_learning_path_external();
+          
+            if (!empty($path)) {
             $list = [];
             $udetail = [];
             foreach ($path as $val) {
@@ -999,13 +996,17 @@ class local_iomad_learningpath_external extends external_api {
                 $lists[] = $list;
             }
 
-
+        }
             $sql_openaccess = "SELECT lp.*
             FROM {iomad_learningpath} lp
            WHERE lp.company = :companyid AND lp.enrolmethod =:enrolmethod  ORDER BY lp.id ASC";
 
             $params_op = ['companyid' => $companyid, 'enrolmethod' => 1];
             $path_openaccess = $DB->get_records_sql($sql_openaccess, $params_op);
+
+            if (!$path && !$path_openaccess) {
+                throw new invalid_parameter_exception("Company with company_id = {$params['companyid']} or userid ={$userid} does not exist");
+            }
 
             $list_op = [];
             $udetail_op = [];

@@ -106,3 +106,14 @@ echo $OUTPUT->header();
 echo $output->render($editgroup_page);
 
 echo $OUTPUT->footer();
+
+?>
+<style>
+.yui3-widget-positioned{
+    left: 664px !important;
+    top: 61px !important;
+    z-index: 1 !important;
+}
+
+</style>
+
