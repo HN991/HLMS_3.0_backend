@@ -63,3 +63,11 @@ echo $OUTPUT->header();
 echo $output->render($courselist_page);
 
 echo $OUTPUT->footer();
+?>
+
+<style>
+.btn-secondary{
+    display: none;
+}
+
+</style>
