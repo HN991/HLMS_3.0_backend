@@ -77,15 +77,7 @@ if ($form->is_cancelled()) {
 } else if ($data = $form->get_data()) {
     $group->name = $data->name;
     $group->sequence = $data->sequence;
-
-    $from = date('Y-m-d',$data->from);
-    $to = date('Y-m-d',$data->to);
-
-    $date1 = strtotime($from);
-    $date2 = strtotime($to);
-    $difference = $date2 - $date1;
-    $days = floor($difference / (60 * 60 * 24));
-    $group->duration = $days;
+    $group->duration = $data->duration;
 
     if ($id == 0) {
         $id = $DB->insert_record('iomad_learningpathgroup', $group);
