@@ -693,28 +693,77 @@ class local_iomad_learningpath_external extends external_api {
         self::validate_context($context);
         iomad::require_capability('local/iomad_learningpath:manage', $context, $companyid);
 
-       // user assign - mdl_user_enrolments table
-        $sql = "SELECT me.*
+        $sql = "SELECT me.*,lp.groupid,lg.duration
         FROM {iomad_learningpath} l
         JOIN {iomad_learningpathcourse} lp ON l.id = lp.path
+        JOIN {iomad_learningpathgroup} lg ON lp.groupid = lg.id
         JOIN {enrol} me ON lp.course = me.courseid
         WHERE l.id = :pathid AND me.enrol = 'manual'  ORDER BY l.id ASC";
             $params_en = ['pathid' => $pathid ];
             $enrolments = $DB->get_records_sql($sql, $params_en);
+
+            $setarray =[];
+            $group = [];
+            $enrolled = [];
+            $enrolledInfo=[];
+            $enrolledInfo = new stdClass;
+            $status = false;
+            $end="";
+
             foreach ($enrolments as $val) {
+
+                if(!empty($setarray)){
+
+                    if(!in_array($val->groupid, $setarray)){
+
+                        $timeArray = explode(",", $end);
+                        $lastTime = end($timeArray);
+                        $startDate  = $lastTime;
+                        $startDateSet = date('Y-m-d',$lastTime);
+                        $endDate = strtotime($startDateSet .' +'.$val->duration .' days');
+                        $endT = ",".$endDate;
+                    
+                    }else{
+                        foreach ($groups as $inf) {
+                            if($inf["id"] == $val->groupid){
+                                $startDate = $inf['start'];
+                                $endDate = $inf['end'];
+                            }
+                        }
+                    }
+
+                }else{
+                    $startDate = time();
+                    $toDate = date('Y-m-d',time());
+                    $endDate = strtotime($toDate .' +'.$val->duration .' days');
+                    $endT = $endDate;
+                }  
+
+                    $duration = $val->duration;
+                    $startTime =  $startDate;
+                    $endTime =  $endDate;
+                    $end .= $endT;
+                    $setarray[] = $val->groupid;
+                    $group['id'] = $val->groupid;  
+                    $group['start'] = $startDate;  
+                    $group['end'] = $endDate;  
+                    $groups[]= $group;
+
+
                 $info = $DB->get_record('user_enrolments', array('userid' => $userids[0], 'enrolid' => $val->id));
                 if (empty($info)) {
                     $enrolled = new stdClass;
                     $enrolled->userid = $userids[0];
                     $enrolled->enrolid = $val->id;
                     $enrolled->status = 0;
-                    $enrolled->timestart = 0;
-                    $enrolled->timeend = 0;
+                    $enrolled->timestart = $startTime;
+                    $enrolled->timeend = $endTime;
                     $enrolled->modifierid = $USER->id;
                     $enrolled->timecreated = time();
                     $enrolled->timemodified = time();
                     $DB->insert_record( 'user_enrolments', $enrolled );
                 }     
+
             }
         // Add users
         $companypaths = new local_iomad_learningpath\companypaths($companyid, $context);
@@ -1117,12 +1166,12 @@ class local_iomad_learningpath_external extends external_api {
         $params = self::validate_parameters(self::enrolled_parameters(),
             ['userid' => $userid, 'pathid' => $pathid]);
 
-        $sql = "SELECT me.*,lp.groupid,lg.duration
-        FROM {iomad_learningpath} l
-        JOIN {iomad_learningpathcourse} lp ON l.id = lp.path
-        JOIN {iomad_learningpathgroup} lg ON lp.groupid = lg.id
-        JOIN {enrol} me ON lp.course = me.courseid
-        WHERE l.id = :pathid AND me.enrol = 'manual'  ORDER BY l.id ASC";
+            $sql = "SELECT me.*,lp.groupid,lg.duration
+            FROM {iomad_learningpath} l
+            JOIN {iomad_learningpathcourse} lp ON l.id = lp.path
+            JOIN {iomad_learningpathgroup} lg ON lp.groupid = lg.id
+            JOIN {enrol} me ON lp.course = me.courseid
+            WHERE l.id = :pathid AND me.enrol = 'manual'  ORDER BY l.id ASC";
             $params_en = ['pathid' => $pathid ];
             $enrolments = $DB->get_records_sql($sql, $params_en);
             
