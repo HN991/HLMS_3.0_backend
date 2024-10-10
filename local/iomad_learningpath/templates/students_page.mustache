@@ -6,7 +6,7 @@
     Howard Miller 2018
 }}
 
-<h2>{{ path.name }}</h2>
+<h4><b>{{ path.name }}</b></h4>
 
 <div class="row">
     <div class="col-sm-6">
@@ -19,9 +19,9 @@
         <div class="form-group">
             <select id="profilefieldid" class="form-control" name="profilefieldid">
             <option value=0>{{# str}}user{{/ str }}</option>
-            {{# profilefields }}
+        <!--    {{# profilefields }}
                 <option value={{ id }}>{{ title }}</option>
-            {{/ profilefields }}
+            {{/ profilefields }} -->
             </select>
         </div>
     </div>

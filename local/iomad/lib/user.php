@@ -1446,8 +1446,22 @@ class iomad_user_filter_form_get extends moodleform {
 
         //$mform->addElement('header', 'usersearchfields', format_string(get_string('usersearchfields', 'local_iomad')));
 
-        $mform->addElement('text', 'firstname', 'First name', 'size="20"');
 
+        $db = di::get('db');
+        $sql = 'SELECT x.id, x.fullname
+        FROM {course} x
+        JOIN {company_course} u
+        ON x.id = u.courseid
+         WHERE u.companyid = :companyid ORDER BY x.id ASC';
+  
+       $courses = $db->get_recordset_sql($sql, array('companyid' => $this->_customdata['companyid']));
+  
+       foreach ($courses as $key => $course) {
+  
+         $select[$key] = $course->fullname;
+         
+        }
+        $mform->addElement('select', 'user_course', 'Course Name', $select);
         if (!$useshowall) {
             $mform->addElement('hidden', 'showall');
             $mform->setType('showall', PARAM_BOOL);
@@ -1465,7 +1479,7 @@ class iomad_user_filter_form_get extends moodleform {
 
         $mform->addElement('html', '</div><div class="col-sm-4">');
 
-        $mform->addElement('text', 'lastname', 'Last name', 'size="20"');
+        $mform->addElement('text', 'firstname', 'First name', 'size="20"');
 
         if (iomad::has_capability('block/iomad_company_admin:viewsuspendedusers', context_system::instance())) {
             $mform->addElement('checkbox', 'showsuspended', get_string('show_suspended_users', 'local_iomad'));
@@ -1483,23 +1497,9 @@ class iomad_user_filter_form_get extends moodleform {
 
       //  $mform->addElement('text', 'email', 'Email address', 'size="20"');
 
-      $db = di::get('db');
-      $sql = 'SELECT x.id, x.fullname
-      FROM {course} x
-      JOIN {company_course} u
-      ON x.id = u.courseid
-       WHERE u.companyid = :companyid ORDER BY x.id DESC';
+      $mform->addElement('text', 'lastname', 'Last name', 'size="20"');
 
-     $courses = $db->get_recordset_sql($sql, array('companyid' => $this->_customdata['companyid']));
 
-     foreach ($courses as $key => $course) {
-
-       $select[$key] = $course->fullname;
-       
-      }
-      
-
-      $mform->addElement('select', 'user_course', 'Course Name', $select);
 
         $mform->addElement('html', '</div>');
 
@@ -1523,45 +1523,45 @@ class iomad_user_filter_form_get extends moodleform {
         $mform->setExpanded('usersearchfields', false);
 
         // Get company category.
-        if ($category = $DB->get_record_sql('SELECT uic.id, uic.name
-                                             FROM {user_info_category} uic, {company} c
-                                             WHERE c.id = '.$this->_customdata['companyid'].'
-                                             AND c.profileid=uic.id')) {
-            // Get fields from company category.
-            if ($fields = $DB->get_records('user_info_field', array('categoryid' => $category->id))) {
-                // Display the header and the fields.
-                foreach ($fields as $field) {
-                    require_once($CFG->dirroot.'/user/profile/field/'.$field->datatype.'/field.class.php');
-                    $newfield = 'profile_field_'.$field->datatype;
-                    $formfield = new $newfield($field->id);
-                    if ($field->datatype == 'datetime') {
-                        $formfield->field->required = false;
-                    }
-                    $formfield->edit_field($mform);
-                }
-            }
-        }
+        // if ($category = $DB->get_record_sql('SELECT uic.id, uic.name
+        //                                      FROM {user_info_category} uic, {company} c
+        //                                      WHERE c.id = '.$this->_customdata['companyid'].'
+        //                                      AND c.profileid=uic.id')) {
+        //     // Get fields from company category.
+        //     if ($fields = $DB->get_records('user_info_field', array('categoryid' => $category->id))) {
+        //         // Display the header and the fields.
+        //         foreach ($fields as $field) {
+        //             require_once($CFG->dirroot.'/user/profile/field/'.$field->datatype.'/field.class.php');
+        //             $newfield = 'profile_field_'.$field->datatype;
+        //             $formfield = new $newfield($field->id);
+        //             if ($field->datatype == 'datetime') {
+        //                 $formfield->field->required = false;
+        //             }
+        //             $formfield->edit_field($mform);
+        //         }
+        //     }
+        // }
 
         // Deal with non company categories.
-        if ($categories = $DB->get_records_sql("SELECT id FROM {user_info_category}
-                                                WHERE id NOT IN (
-                                                 SELECT profileid FROM {company})")) {
-            foreach ($categories as $category) {
-                // Get fields from company category.
-                if ($fields = $DB->get_records('user_info_field', array('categoryid' => $category->id))) {
-                    // Display the header and the fields.
-                    foreach ($fields as $field) {
-                        require_once($CFG->dirroot.'/user/profile/field/'.$field->datatype.'/field.class.php');
-                        $newfield = 'profile_field_'.$field->datatype;
-                        $formfield = new $newfield($field->id);
-                        if ($field->datatype == 'datetime') {
-                            $formfield->field->required = false;
-                        }
-                        $formfield->edit_field($mform);
-                    }
-                }
-            }
-        }
+        // if ($categories = $DB->get_records_sql("SELECT id FROM {user_info_category}
+        //                                         WHERE id NOT IN (
+        //                                          SELECT profileid FROM {company})")) {
+        //     foreach ($categories as $category) {
+        //         // Get fields from company category.
+        //         if ($fields = $DB->get_records('user_info_field', array('categoryid' => $category->id))) {
+        //             // Display the header and the fields.
+        //             foreach ($fields as $field) {
+        //                 require_once($CFG->dirroot.'/user/profile/field/'.$field->datatype.'/field.class.php');
+        //                 $newfield = 'profile_field_'.$field->datatype;
+        //                 $formfield = new $newfield($field->id);
+        //                 if ($field->datatype == 'datetime') {
+        //                     $formfield->field->required = false;
+        //                 }
+        //                 $formfield->edit_field($mform);
+        //             }
+        //         }
+        //     }
+        // }
 
         if ($useusertype) {
             $usertypearray = array ('a' => get_string('any'),

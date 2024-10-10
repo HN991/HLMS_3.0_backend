@@ -134,4 +134,22 @@ $functions = array(
         'ajax' => true,
     ),
 
+    'local_learningpath' => array(
+        'classname' => 'local_iomad_learningpath_external',
+        'methodname' => 'learningpath',
+        'classpath' => 'local/iomad_learningpath/externallib.php',
+        'description' => 'learning path list',
+        'type' => 'read',
+        'ajax' => true,
+    ),
+
+    'local_learningpath_enrolled' => array(
+        'classname' => 'local_iomad_learningpath_external',
+        'methodname' => 'enrolled',
+        'classpath' => 'local/iomad_learningpath/externallib.php',
+        'description' => 'learning path list',
+        'type' => 'read',
+        'ajax' => true,
+    ),
+
 );

@@ -7,8 +7,6 @@
 }}
 
 <h2>{{ path.name }}</h2>
-
-
 <div class="row">
     <div class="col-sm-6">
         <a href="editgroup.php?learningpath={{ path.id }}">
@@ -17,8 +15,8 @@
         </a>
     </div>
     <div class="col-sm-6">
-        <form class="form-inline">
-            <div class="form-group">
+        <form class="form-inline" onsubmit="event.preventDefault();">
+            <div class="form-group" style="display: block !important; margin-bottom: 10px;">
                 <label for="category">{{# str }}licenseprogram, block_iomad_company_admin {{/ str }}</label>
                 <select id="program" class="form-control">
                     {{# programlicenses }}
@@ -26,11 +24,13 @@
                     {{/ programlicenses }}
                 </select>
             </div>
-            <div class="form-group">
+            <br>
+            <div class="form-group" style="display: block !important; margin-bottom: 10px;">
                 <label for="coursefilter">{{# str }}filter, local_iomad_learningpath{{/ str }}</label>
                 <input id="coursefilter" class="form-control" type="text" name="coursefilter">
             </div>
-            <div class="form-group">
+             <br>
+            <div class="form-group" style="display: block !important; margin-bottom: 10px;">
                 <label for="category">{{# str }}category {{/ str }}</label>
                 <select id="category" class="form-control">
                     {{# categories }}

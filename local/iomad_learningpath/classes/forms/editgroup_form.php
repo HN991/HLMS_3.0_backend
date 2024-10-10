@@ -49,12 +49,20 @@ class editgroup_form extends moodleform {
         $mform->setType('id', PARAM_INT);
 
         // Group name
-        $mform->addElement('text', 'name', get_string('groupname', 'local_iomad_learningpath'), ['size' => 50]);
+       // $mform->addElement('text', 'name', 'Schedule Code', ['placeholder' => 'Enter course schedule here...']);
+
+        $mform->addElement('text', 'name', get_string('groupname', 'local_iomad_learningpath'), ['placeholder' => 'Enter milestone name here...','size' => 50]);
         $mform->setType('name', PARAM_TEXT);
         $mform->addHelpButton('name', 'groupname', 'local_iomad_learningpath');
         $mform->addRule('name', get_string('required'), 'required');
         $mform->addElement('selectyesno', 'sequence', get_string('sequential', 'local_iomad_learningpath'));
 
+        
+        $mform->addElement('text', 'duration', 'Duration', 'maxlength="3" size="2" minlength="1"');
+        $mform->setType('duration', PARAM_TEXT);
+        $mform->addRule('duration', 'Missing Duration', 'required', null, 'server');
+        $mform->addRule('duration', 'Duration must be numeric', 'numeric', null, 'server');    
+        
         // Buttons
         $this->add_action_buttons();
     }

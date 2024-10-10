@@ -40,7 +40,7 @@ $url = new moodle_url('/local/iomad_learningpath/editgroup.php', ['id' => $id, '
 $exiturl = new moodle_url('/local/iomad_learningpath/courselist.php', ['id' => $learningpath]);
 $PAGE->set_context($context);
 $PAGE->set_url($url);
-$PAGE->set_pagelayout('base');
+$PAGE->set_pagelayout('custom');
 $PAGE->set_title(get_string('grouptitle', 'local_iomad_learningpath'));
 $PAGE->set_heading(get_string('grouptitle', 'local_iomad_learningpath'));
 $output = $PAGE->get_renderer('local_iomad_learningpath');
@@ -77,6 +77,8 @@ if ($form->is_cancelled()) {
 } else if ($data = $form->get_data()) {
     $group->name = $data->name;
     $group->sequence = $data->sequence;
+    $group->duration = $data->duration;
+
     if ($id == 0) {
         $id = $DB->insert_record('iomad_learningpathgroup', $group);
     } else {
@@ -96,3 +98,14 @@ echo $OUTPUT->header();
 echo $output->render($editgroup_page);
 
 echo $OUTPUT->footer();
+
+?>
+<style>
+.yui3-widget-positioned{
+    left: 664px !important;
+    top: 61px !important;
+    z-index: 1 !important;
+}
+
+</style>
+

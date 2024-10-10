@@ -91,6 +91,36 @@ function xmldb_local_iomad_learningpath_upgrade($oldversion) {
         // Iomad_learningpath savepoint reached.
         upgrade_plugin_savepoint(true, 2019040500, 'local', 'iomad_learningpath');
     }
+    if ($oldversion < 2024092420) {
+
+        // Define field licenseid to be added to iomad_learningpath.
+        $table = new xmldb_table('iomad_learningpath');
+        $field = new xmldb_field('enrolmethod', XMLDB_TYPE_INTEGER, '20', null, XMLDB_NOTNULL, null, '0', 'licenseid');
+
+        // Conditionally launch add field licenseid.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Iomad_learningpath savepoint reached.
+        upgrade_plugin_savepoint(true, 2024092420, 'local', 'iomad_learningpath');
+    }
+
+    if ($oldversion < 2024092420) {
+
+        // Define field licenseid to be added to iomad_learningpath.
+        $table = new xmldb_table('iomad_learningpathgroup');
+        $field = new xmldb_field('duration', XMLDB_TYPE_INTEGER, '20', null, XMLDB_NOTNULL, null, '0', 'sequence');
+
+        // Conditionally launch add field licenseid.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Iomad_learningpath savepoint reached.
+        upgrade_plugin_savepoint(true, 2024092420, 'local', 'iomad_learningpath');
+    }
+
 
     return $result;
 }
