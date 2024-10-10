@@ -791,6 +791,7 @@ class block_iomad_company_admin_external extends external_api
                     new external_single_structure(
                         array(
                             'companyid' => new external_value(PARAM_INT, 'the company id', VALUE_DEFAULT, 0),
+                            'userid' => new external_value(PARAM_INT, 'the user id', VALUE_DEFAULT, 0),
                             'shared' => new  external_value(PARAM_INT, 'Show all of the shared courses availabe to the company', VALUE_DEFAULT, 0),
                         )
                     )
@@ -834,7 +835,27 @@ class block_iomad_company_admin_external extends external_api
         foreach ($companies as $companyid => $company) {
             $comp = new company($company->id);
             $companycourses = [];
-            $courses = $comp->get_menu_courses($params['shared'], false, false, false);
+           
+
+             if(isset($CFG->autoenrol_companyid) && ($CFG->autoenrol_courseid) && ($CFG->autoenrol_companyid==iomad::get_my_companyid(context_system::instance()))){
+               
+                $course = $DB->get_record('course', array('id' => $CFG->autoenrol_courseid));
+ 
+                $progress = \core_completion\progress::get_course_progress_percentage($course,$params['userid']);
+                if($progress < 100){
+
+                    $autoenrolcourses = $comp->get_menu_courses($params['shared'], false, false, false); 
+                    $courses = array($CFG->autoenrol_courseid => $autoenrolcourses[$CFG->autoenrol_courseid]);  
+                   
+                }else{
+                    $courses = $comp->get_menu_courses($params['shared'], false, false, false); 
+                }
+             
+            }else{
+
+                $courses = $comp->get_menu_courses($params['shared'], false, false, false);
+            }
+         
             foreach ($courses as $courseid => $course) {
                 $imageUrl = \cache::make('core', 'course_image')->get($courseid);
                 $activityCount = $DB->get_record_sql(

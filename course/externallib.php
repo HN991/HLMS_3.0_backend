@@ -1876,7 +1876,6 @@ class core_course_external extends external_api {
         // We need to sort the categories by path.
         // The parent cats need to be checked by the algo first.
         usort($categories, "core_course_external::compare_categories_by_path");
-
         foreach ($categories as $category) {
 
             // Check if the category is a child of an excluded category, if yes exclude it too (excluded => do not return).
@@ -3125,7 +3124,8 @@ class core_course_external extends external_api {
                     idnumber: course id number
                     category: category id the course belongs to
                 ', VALUE_DEFAULT, ''),
-                'value' => new external_value(PARAM_RAW, 'The value to match', VALUE_DEFAULT, '')
+                'value' => new external_value(PARAM_RAW, 'The value to match', VALUE_DEFAULT, ''),
+                'userid' => new external_value(PARAM_INT, 'User id.'),
             )
         );
     }
@@ -3140,7 +3140,7 @@ class core_course_external extends external_api {
      * @throws  invalid_parameter_exception
      * @since Moodle 3.2
      */
-    public static function get_courses_by_field($field = '', $value = '') {
+    public static function get_courses_by_field($field = '', $value = '',$userid='') {
         global $DB, $CFG;
         require_once($CFG->dirroot . '/course/lib.php');
         require_once($CFG->libdir . '/filterlib.php');
@@ -3149,6 +3149,7 @@ class core_course_external extends external_api {
             array(
                 'field' => $field,
                 'value' => $value,
+                'userid'=> $userid,
             )
         );
         $warnings = array();
@@ -3180,20 +3181,30 @@ class core_course_external extends external_api {
                 list ($listsql, $listparams) = $DB->get_in_or_equal($courseids);
                 $categoryids = $DB->get_fieldset_sql("
                         SELECT DISTINCT cc.id
-                          FROM {course} c
-                          JOIN {course_categories} cc ON cc.id = c.category
-                         WHERE c.id $listsql", $listparams);
+                        FROM {course} c
+                        JOIN {course_categories} cc ON cc.id = c.category
+                        WHERE c.id $listsql", $listparams);
                 core_course_category::get_many($categoryids);
 
                 // Load and validate all courses. This is called because it loads the courses
                 // more efficiently.
                 list ($courses, $warnings) = external_util::validate_courses($courseids, [],
                         false, true);
-            } else {
+            }else if(isset($CFG->autoenrol_companyid) && ($CFG->autoenrol_courseid) && ($CFG->autoenrol_companyid==iomad::get_my_companyid(context_system::instance()))){
+                $autoEnrolCourse = $DB->get_record('course', array('id' => $CFG->autoenrol_courseid,$params['field'] => $value),  '*', IGNORE_MULTIPLE);
+                $progress = \core_completion\progress::get_course_progress_percentage($autoEnrolCourse,$params['userid']);
+      
+                if($progress < 100){
+                    $courses =  $DB->get_records('course', array('id' => $CFG->autoenrol_courseid,$params['field'] => $value)); 
+                }else{
+                    $courses = $DB->get_records('course', array($params['field'] => $value), 'id ASC');
+                }
+              
+            }
+            else {
                 $courses = $DB->get_records('course', array($params['field'] => $value), 'id ASC');
             }
-        }
-
+        }      
         $coursesdata = array();
         foreach ($courses as $course) {
             $context = context_course::instance($course->id);
