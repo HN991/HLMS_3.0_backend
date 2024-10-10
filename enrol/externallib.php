@@ -312,6 +312,18 @@ class core_enrol_external extends external_api {
         $returnusercount = $params['returnusercount'];
 
         $courses = enrol_get_users_courses($userid, true, '*');
+
+        if(isset($CFG->autoenrol_companyid) && ($CFG->autoenrol_courseid) && ($CFG->autoenrol_companyid==iomad::get_my_companyid(context_system::instance()))){
+            $progress = \core_completion\progress::get_course_progress_percentage($courses[$CFG->autoenrol_courseid], $userid);
+           
+            if($progress < 100){
+                $courses = array($CFG->autoenrol_courseid => $courses[$CFG->autoenrol_courseid]);
+               
+            }else{
+                $courses = $courses;
+            }      
+        }
+   
         $result = array();
 
         // Get user data including last access to courses.
