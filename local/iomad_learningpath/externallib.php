@@ -736,7 +736,7 @@ class local_iomad_learningpath_external extends external_api {
                     $startDate = time();
                     $toDate = date('Y-m-d',time());
                     $endDate = strtotime($toDate .' +'.$val->duration .' days');
-                    $endT = $endDate;
+                    $endT = ",".$endDate;
                 }  
 
                     $duration = $val->duration;
