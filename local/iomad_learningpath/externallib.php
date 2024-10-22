@@ -997,7 +997,7 @@ class local_iomad_learningpath_external extends external_api {
                     $linkthumbnail = \moodle_url::make_pluginfile_url_learningpath($thumb->get_contextid(), $thumb->get_component(), $thumb->get_filearea(),
                         $thumb->get_itemid(), $thumb->get_filepath(), $thumb->get_filename());
                 } else {
-                    $linkthumbnail = $output->image_url('learningpath', 'local_iomad_learningpath');
+                    $linkthumbnail = "";
                 }
 
             $stepDetails =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val->id]);
@@ -1078,6 +1078,18 @@ class local_iomad_learningpath_external extends external_api {
             foreach ($path_openaccess as $val_op) {
                 $list_op = new stdClass;
                 $list_op->id = $val_op->id;
+
+
+                $thumb = $fs->get_file($context->id, 'local_iomad_learningpath', 'thumbnail', $val_op->id, '/', 'thumbnail.png');
+                $val_op->linkedit = new \moodle_url('/local/iomad_learningpath/editpath.php', ['id' => $val_op->id]);
+
+                if ($thumb) {
+                    $linkthumbnail_op = \moodle_url::make_pluginfile_url_learningpath($thumb->get_contextid(), $thumb->get_component(), $thumb->get_filearea(),
+                        $thumb->get_itemid(), $thumb->get_filepath(), $thumb->get_filename());
+                } else {
+                    $linkthumbnail_op = "";
+                }
+                
             $stepDetails_op =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val_op->id]);
             $path_op = [];
             $paths_op= [];
@@ -1135,7 +1147,7 @@ class local_iomad_learningpath_external extends external_api {
                 $list_op->description = strip_tags($val_op->description);
                 $list_op->enrolMethod = $val_op->enrolmethod;
                 $list_op->status = $val_op->active;
-                $list_op->img = "";
+                $list_op->img = $linkthumbnail_op;
                 $lists[] = $list_op;
             }
 
