@@ -981,9 +981,25 @@ class local_iomad_learningpath_external extends external_api {
             if (!empty($path)) {
             $list = [];
             $udetail = [];
+
+            $context = context_system::instance();
+
+            $fs = get_file_storage();
             foreach ($path as $val) {
                 $list = new stdClass;
                 $list->id = $val->id;
+
+
+                $thumb = $fs->get_file($context->id, 'local_iomad_learningpath', 'thumbnail', $val->id, '/', 'thumbnail.png');
+                $val->linkedit = new \moodle_url('/local/iomad_learningpath/editpath.php', ['id' => $val->id]);
+
+                if ($thumb) {
+                    $linkthumbnail = \moodle_url::make_pluginfile_url_learningpath($thumb->get_contextid(), $thumb->get_component(), $thumb->get_filearea(),
+                        $thumb->get_itemid(), $thumb->get_filepath(), $thumb->get_filename());
+                } else {
+                    $linkthumbnail = $output->image_url('learningpath', 'local_iomad_learningpath');
+                }
+
             $stepDetails =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val->id]);
             $path = [];
             $paths= [];
@@ -1041,7 +1057,7 @@ class local_iomad_learningpath_external extends external_api {
                 $list->description = strip_tags($val->description);
                 $list->enrolMethod = $val->enrolmethod;
                 $list->status = $val->active;
-                $list->img = "";
+                $list->img = $linkthumbnail;
                 $lists[] = $list;
             }
 
