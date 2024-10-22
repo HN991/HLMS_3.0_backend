@@ -974,6 +974,7 @@ class local_iomad_learningpath_external extends external_api {
             FROM {iomad_learningpath} lp
             JOIN {iomad_learningpathuser} lu ON lp.id = lu.pathid
            WHERE lu.userid = :userid AND lp.company = :companyid AND lp.enrolmethod =:enrolmethod  ORDER BY lp.id ASC";
+        $fs = get_file_storage();
 
         $params = ['userid' => $userid, 'companyid' => $companyid, 'enrolmethod' => 0];
         $path = $DB->get_records_sql($sql, $params);
@@ -984,7 +985,6 @@ class local_iomad_learningpath_external extends external_api {
 
             $context = context_system::instance();
 
-            $fs = get_file_storage();
             foreach ($path as $val) {
                 $list = new stdClass;
                 $list->id = $val->id;
