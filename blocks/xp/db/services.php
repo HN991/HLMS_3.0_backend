@@ -89,4 +89,11 @@ $functions = [
         'type' => 'write',
         'ajax' => true,
     ],
+    'block_xp_set_levels_info' => [
+        'classname' => 'block_xp\external\set_levels_info_user',
+        'methodname' => 'execute',
+        'description' => 'Set the levels info user',
+        'type' => 'write',
+        'ajax' => true,
+    ],
 ];
