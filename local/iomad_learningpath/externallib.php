@@ -751,8 +751,8 @@ class local_iomad_learningpath_external extends external_api {
 
 
                 $info = $DB->get_record('user_enrolments', array('userid' => $userids[0], 'enrolid' => $val->id));
+                $enrolled = new stdClass;
                 if (empty($info)) {
-                    $enrolled = new stdClass;
                     $enrolled->userid = $userids[0];
                     $enrolled->enrolid = $val->id;
                     $enrolled->status = 0;
@@ -762,6 +762,14 @@ class local_iomad_learningpath_external extends external_api {
                     $enrolled->timecreated = time();
                     $enrolled->timemodified = time();
                     $DB->insert_record( 'user_enrolments', $enrolled );
+                }else{
+
+                    $enrolled->id = $info->id;
+                    $enrolled->modifierid = $USER->id;
+                    $enrolled->timeend = $endTime;
+                    $enrolled->timemodified = time();
+                    $DB->update_record('user_enrolments', $enrolled);
+
                 }     
 
             }
@@ -1252,14 +1260,10 @@ class local_iomad_learningpath_external extends external_api {
                     $group['start'] = $startDate;  
                     $group['end'] = $endDate;  
                     $groups[]= $group;
-
-                    //var_dump($val->groupid.">>>".$startTime."-----".$endTime);
-
                                     $info = $DB->get_record('user_enrolments', array('userid' => $userid, 'enrolid' => $val->id));
                                     $completion = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->courseid));
-                                
+                                    $enrolled = new stdClass;
                                     if (empty($info)) {
-                                        $enrolled = new stdClass;
                                         $enrolled->userid = $userid;
                                         $enrolled->enrolid = $val->id;
                                         $enrolled->status = 0;
@@ -1275,17 +1279,21 @@ class local_iomad_learningpath_external extends external_api {
                                             $courseEnrolled->course = $val->courseid;
                                             $courseEnrolled->timeenrolled = time();
                                             $DB->insert_record( 'course_completions', $courseEnrolled );
-                                            $status = true;
-                                            
+                                            $status = true; 
                                         }     
-                                    }     
+                                    }else{
+                                        $enrolled->id = $info->id;
+                                        $enrolled->modifierid = $userid;
+                                        $enrolled->timeend = $endTime;
+                                        $enrolled->timemodified = time();
+                                        $DB->update_record('user_enrolments', $enrolled);
+                                        $status = true; 
+                                    }
                                 }
-                              
+
                                 $enrolledInfo->status = $status;
                                 $details[] = $enrolledInfo;
                             return $details;
                         }
-
-
 
 }
