@@ -1,0 +1,271 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Web service declarations
+ *
+ * @package    local_iomadlearninpath
+ * @copyright  2018 Howard Miller (howardsmiller@gmail.com)
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+defined('MOODLE_INTERNAL') || die();
+
+require_once($CFG->libdir . '/externallib.php');
+require_once($CFG->dirroot . '/local/iomad/lib/iomad.php');
+
+class local_iomad_socialwall_external extends external_api {
+
+    /**
+     * Returns description of method parameters
+     * @return external_function_parameters
+     */
+    public static function like_parameters() {
+        return new external_function_parameters(
+            array(
+                'companyid' => new external_value(PARAM_INT, 'Company id'),
+                'userid' => new external_value(PARAM_INT, 'User id'),
+                'postid' => new external_value(PARAM_INT, 'Post id')
+            )
+        );
+    }
+
+
+    public static function like_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                     'status' => new external_value(PARAM_BOOL, 'Status'),
+                )
+            )
+        );
+    }
+
+    /**
+     * socialwall like
+     * @param int $userid
+     * @param int $postid
+     * @param int $companyid
+     * @throws invalid_parameter_exception
+     */
+    public static function like($companyid, $userid, $postid) {
+        global $DB,$USER;
+
+        // Validate params
+        $params = self::validate_parameters(self::like_parameters(), ['companyid' => $companyid, 'userid' => $userid, 'postid' => $postid]);
+
+        // Find the learning path.
+        if (!$path = $DB->get_record('local_social_wall_post', array('id' => $params['postid']))) {
+            throw new invalid_parameter_exception("Socialwall Post with id = $postid does not exist");
+        }
+
+        $department = $DB->get_record('department', array('company' => $companyid, 'name' => $USER->department));
+        $exdata = $DB->get_record("local_social_wall_post_like", ["postid" => $postid, "created_by" => $userid]);
+        $status = false;
+        $likeArry = new stdClass;
+        if ($exdata) {
+            $status = false;
+        }else{
+            $data = new stdClass();
+            $data->postid = $postid;
+            $data->node = $department->id;
+            $data->likes = 1;
+            $data->created_by = $userid;
+            $data->created = time();
+            $data->updated = time();
+           
+            $rep = $DB->insert_record('local_social_wall_post_like', $data);
+            if ($rep) {
+                $status = true;
+            } else {
+                $status = false;
+            }
+        } 
+        $likeArry->status = $status;
+        $details[] = $likeArry;
+        return $details;
+    }
+
+     /**
+     * Returns description of method parameters
+     * @return external_function_parameters
+     */
+    public static function unlike_parameters() {
+        return new external_function_parameters(
+            array(
+                'userid' => new external_value(PARAM_INT, 'User id'),
+                'postid' => new external_value(PARAM_INT, 'Post id')
+            )
+        );
+    }
+
+
+    public static function unlike_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                     'status' => new external_value(PARAM_BOOL, 'Status'),
+                )
+            )
+        );
+    }
+
+    /**
+     * socialwall unlike
+     * @param int $userid
+     * @param int $postid
+     * @throws invalid_parameter_exception
+     */
+    public static function unlike($userid, $postid) {
+        global $DB,$USER;
+
+        // Validate params
+        $params = self::validate_parameters(self::unlike_parameters(), ['userid' => $userid, 'postid' => $postid]);
+
+        // Find the learning path.
+        if (!$path = $DB->get_record('local_social_wall_post', array('id' => $params['postid']))) {
+            throw new invalid_parameter_exception("Socialwall Post with id = $postid does not exist");
+        }
+        $exdata = $DB->get_record("local_social_wall_post_like", ["postid" => $postid, "created_by" => $userid]);
+        $unlikeArry = new stdClass;
+
+        if (empty($exdata)) {
+            $status = false;
+        }else{
+            $rep = $DB->delete_records('local_social_wall_post_like', ["postid" => $postid, "created_by" => $userid]);
+
+            if ($rep) {
+                $status = true;
+            } else {
+                $status = false;
+            }
+        } 
+        $unlikeArry->status = $status;
+        $details[] = $unlikeArry;
+        return $details;
+    }
+
+
+    public static function createcomment_parameters() {
+        return new external_function_parameters(
+            array(
+                'userid' => new external_value(PARAM_INT, 'User id'),
+                'postid' => new external_value(PARAM_INT, 'Post id'),
+                'comment' => new external_value(PARAM_TEXT, 'Comment')
+            )
+        );
+    }
+
+
+    public static function createcomment_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                     'status' => new external_value(PARAM_BOOL, 'Status'),
+                )
+            )
+        );
+    }
+
+    /**
+     * socialwall create comment
+     * @param int $userid
+     * @param int $postid
+     * @param int $comment
+     * @throws invalid_parameter_exception
+     */
+    public static function createcomment($userid, $postid, $comment) {
+        global $DB,$USER;
+
+        // Validate params
+        $params = self::validate_parameters(self::createcomment_parameters(), ['userid' => $userid, 'postid' => $postid, 'comment' => $comment]);
+
+        // Find the learning path.
+        if (!$path = $DB->get_record('local_social_wall_post', array('id' => $params['postid']))) {
+            throw new invalid_parameter_exception("Socialwall Post with id = $postid does not exist");
+        }
+
+        $department = $DB->get_record('department', array('name' => $USER->department));
+        $status = false;
+        $createObj = new stdClass;
+
+        $data = new stdClass();
+        $data->postid = $postid;
+        $data->node = $department->id;
+        $data->comment = $comment;
+        $data->created_by = $userid;
+        $data->created = time();
+        $data->updated = time();
+        $rep = $DB->insert_record('local_social_wall_postcommnt', $data);
+            if ($rep) {
+                $status = true;
+            } else {
+                $status = false;
+            }
+        $createObj->status = $status;
+        $details[] = $createObj;
+        return $details;
+    }
+
+    public static function deletecomment_parameters() {
+        return new external_function_parameters(
+            array(
+                'userid' => new external_value(PARAM_INT, 'User id'),
+                'commentid' => new external_value(PARAM_INT, 'Comment id')
+            )
+        );
+    }
+
+
+    public static function deletecomment_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                     'status' => new external_value(PARAM_BOOL, 'Status'),
+                )
+            )
+        );
+    }
+
+    /**
+     * socialwall delete comment
+     * @param int $userid
+     * @param int $commentid
+     * @throws invalid_parameter_exception
+     */
+    public static function deletecomment($userid, $commentid) {
+        global $DB;
+
+        // Validate params
+        $params = self::validate_parameters(self::deletecomment_parameters(), ['userid' => $userid, 'commentid' => $commentid]);
+
+        // Find the learning path.
+        if (!$comment = $DB->get_record('local_social_wall_postcommnt', array('id' => $params['commentid']))) {
+            throw new invalid_parameter_exception("Socialwall Comment with id = $commentid does not exist");
+        }
+        $commentObj = new stdClass;
+        $data = $DB->get_record("local_social_wall_postcommnt", ["id" => $commentid, "created_by" => $userid]);
+        if ($data) {
+            $status = $DB->delete_records('local_social_wall_postcommnt', ["id" => $commentid]);
+        } else {
+            $status = false;
+        }
+        $commentObj->status = $status;
+        $details[] = $commentObj;
+        return $details;
+    }
+
+}
