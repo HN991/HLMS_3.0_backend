@@ -719,7 +719,7 @@ class local_iomad_learningpath_external extends external_api {
                         $timeArray = explode(",", $end);
                         $lastTime = end($timeArray);
                         $startDate  = $lastTime;
-                        $startDateSet = date('Y-m-d',$lastTime);
+                        $startDateSet = date('Y-m-d H:i:s',$lastTime);
                         $endDate = strtotime($startDateSet .' +'.$val->duration .' days');
                         $endT = ",".$endDate;
                     
@@ -734,7 +734,7 @@ class local_iomad_learningpath_external extends external_api {
 
                 }else{
                     $startDate = time();
-                    $toDate = date('Y-m-d',time());
+                    $toDate = date('Y-m-d H:i:s',time());
                     $endDate = strtotime($toDate .' +'.$val->duration .' days');
                     $endT = ",".$endDate;
                 }  
@@ -1222,7 +1222,7 @@ class local_iomad_learningpath_external extends external_api {
                             $lastTime = end($timeArray);
 
                             $startDate  = $lastTime;
-                            $startDateSet = date('Y-m-d',$lastTime);
+                            $startDateSet = date('Y-m-d H:i:s',$lastTime);
                             $endDate = strtotime($startDateSet .' +'.$val->duration .' days');
                             $endT = ",".$endDate;
                         
@@ -1236,7 +1236,7 @@ class local_iomad_learningpath_external extends external_api {
                     }
                     }else{
                         $startDate = time();
-                        $toDate = date('Y-m-d',time());
+                        $toDate = date('Y-m-d H:i:s',time());
                         $endDate = strtotime($toDate .' +'.$val->duration .' days');
                         $endT = $endDate;
                     }  
