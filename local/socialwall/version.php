@@ -4,7 +4,7 @@
  * @developer   Databox Technologies Pvt Ltd
  */
 
-$plugin->version =  2024102511;
+$plugin->version =  2024102512;
 $plugin->requires = 2012062500;
 
 $plugin->component = 'local_socialwall';
