@@ -268,4 +268,130 @@ class local_iomad_socialwall_external extends external_api {
         return $details;
     }
 
+
+    public static function updatecomment_parameters() {
+        return new external_function_parameters(
+            array(
+                'userid' => new external_value(PARAM_INT, 'User id'),
+                'commentid' => new external_value(PARAM_INT, 'Comment id'),
+                'comment' => new external_value(PARAM_TEXT, 'Comment')
+            )
+        );
+    }
+
+
+    public static function updatecomment_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                     'status' => new external_value(PARAM_BOOL, 'Status'),
+                )
+            )
+        );
+    }
+
+    /**
+     * socialwall create comment
+     * @param int $userid
+     * @param int $postid
+     * @param int $comment
+     * @throws invalid_parameter_exception
+     */
+    public static function updatecomment($userid, $commentid, $comment) {
+        global $DB,$USER;
+
+        // Validate params
+        $params = self::validate_parameters(self::updatecomment_parameters(), ['userid' => $userid, 'commentid' => $commentid, 'comment' => $comment]);
+
+        // Find the learning path.
+        if (!$path = $DB->get_record('local_social_wall_postcommnt', array('id' => $params['commentid'], 'created_by' => $params['userid']))) {
+            throw new invalid_parameter_exception("Socialwall post comment with id = $postid does not exist");
+        }
+
+        $status = false;
+        $createObj = new stdClass;
+        $data = new stdClass();
+        $data->id = $commentid;
+        $data->comment = $comment;
+        $data->updated = time();
+        $rep = $DB->update_record('local_social_wall_postcommnt', $data);
+            if ($rep) {
+                $status = true;
+            } else {
+                $status = false;
+            }
+        $createObj->status = $status;
+        $details[] = $createObj;
+        return $details;
+    }
+
+    public static function getcomment_parameters() {
+        return new external_function_parameters(
+            array(
+                'postid' => new external_value(PARAM_INT, 'Post id')
+            )
+        );
+    }
+
+
+    public static function getcomment_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                    'LikeCount' => new external_value(PARAM_TEXT, 'Name'),
+                    'commentList' => new external_multiple_structure(
+                        new external_single_structure(
+                                array(
+                                    'id' => new external_value(PARAM_INT, 'step id'),
+                                    'postid' => new external_value(PARAM_INT, 'step name'),
+                                    'userId' => new external_value(PARAM_INT, 'duration'),
+                                    'comment' => new external_value(PARAM_TEXT, 'duration'),
+                                    'time' => new external_value(PARAM_TEXT, 'duration')
+                                )
+                        )
+                )
+                    
+                )
+            )
+        );
+    }
+
+    /**
+     * socialwall like
+     * @param int $userid
+     * @param int $postid
+     * @param int $companyid
+     * @throws invalid_parameter_exception
+     */
+    public static function getcomment($postid) {
+        global $DB,$USER;
+
+        // Validate params
+        $params = self::validate_parameters(self::getcomment_parameters(), ['postid' => $postid]);
+
+        // Find the learning path.
+        if (!$path = $DB->get_record('local_social_wall_post', array('id' => $params['postid']))) {
+            throw new invalid_parameter_exception("Socialwall Post with id = $postid does not exist");
+        }
+
+        $comments = $DB->get_records('local_social_wall_postcommnt', ["postid" => $postid]);
+        $like = $DB->get_records("local_social_wall_post_like", ["postid" => $postid]);
+        $commentDetails=[];
+        $commentInfo=[];
+        $details= new stdClass;
+        foreach ($comments as $val) {
+            $comment = new stdClass;
+            $comment->id = $val->id;
+            $comment->postid = $val->postid;
+            $comment->comment = $val->comment;
+            $comment->userId = $val->created_by;
+            $comment->time =  date('Y-m-d H:i:s',$val->created);
+            $commentDetails[] = $comment;
+        }
+        $details->LikeCount= count($like);    
+        $details->commentList= $commentDetails;       
+        $commentInfo[] = $details;
+        return $commentInfo;
+    }
+
 }
