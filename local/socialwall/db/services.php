@@ -61,5 +61,22 @@ $functions = array(
         'type' => 'read',
         'ajax' => true,
     ),
+    'local_iomad_socialwall_updatecomment' => array(
+        'classname' => 'local_iomad_socialwall_external',
+        'methodname' => 'updatecomment',
+        'classpath' => 'local/socialwall/externallib.php',
+        'description' => 'delete comment to socialwall',
+        'type' => 'read',
+        'ajax' => true,
+    ),
+    'local_iomad_socialwall_getcomment' => array(
+        'classname' => 'local_iomad_socialwall_external',
+        'methodname' => 'getcomment',
+        'classpath' => 'local/socialwall/externallib.php',
+        'description' => 'delete comment to socialwall',
+        'type' => 'read',
+        'ajax' => true,
+    ),
+
 
 );
