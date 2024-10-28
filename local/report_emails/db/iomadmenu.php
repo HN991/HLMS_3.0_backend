@@ -26,16 +26,16 @@
 function local_report_emails_menu() {
 
         return array(
-            'emails' => array(
-                'category' => 'Reports',
-                'tab' => 8,
-                'name' => get_string('pluginname', 'local_report_emails'),
-                'url' => '/local/report_emails/index.php',
-                'cap' => 'local/report_emails:view',
-                'icondefault' => 'report',
-                'style' => 'report',
-                'icon' => 'fa-envelope',
-                'iconsmall' => 'fa-bar-chart-o',
-            ),
+            // 'emails' => array(
+            //     'category' => 'Reports',
+            //     'tab' => 8,
+            //     'name' => get_string('pluginname', 'local_report_emails'),
+            //     'url' => '/local/report_emails/index.php',
+            //     'cap' => 'local/report_emails:view',
+            //     'icondefault' => 'report',
+            //     'style' => 'report',
+            //     'icon' => 'fa-envelope',
+            //     'iconsmall' => 'fa-bar-chart-o',
+            // ),
         );
 }

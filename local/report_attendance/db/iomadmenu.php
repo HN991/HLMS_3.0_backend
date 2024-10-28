@@ -26,16 +26,16 @@
 function local_report_attendance_menu() {
 
         return array(
-            'attendance' => array(
-                'category' => 'Reports',
-                'tab' => 8,
-                'name' => get_string('pluginname', 'local_report_attendance'),
-                'url' => '/local/report_attendance/index.php',
-                'cap' => 'local/report_attendance:view',
-                'icondefault' => 'report',
-                'style' => 'report',
-                'icon' => 'fa-clock-o',
-                'iconsmall' => 'fa-bar-chart-o',
-            ),
+            // 'attendance' => array(
+            //     'category' => 'Reports',
+            //     'tab' => 8,
+            //     'name' => get_string('pluginname', 'local_report_attendance'),
+            //     'url' => '/local/report_attendance/index.php',
+            //     'cap' => 'local/report_attendance:view',
+            //     'icondefault' => 'report',
+            //     'style' => 'report',
+            //     'icon' => 'fa-clock-o',
+            //     'iconsmall' => 'fa-bar-chart-o',
+            // ),
         );
 }

@@ -26,16 +26,16 @@
 function local_report_license_usage_menu() {
 
         return array(
-            'licenseusage' => array(
-                'category' => 'Reports',
-                'tab' => 8,
-                'name' => get_string('pluginname', 'local_report_license_usage'),
-                'url' => '/local/report_license_usage/index.php',
-                'cap' => 'local/report_license_usage:view',
-                'icondefault' => 'report',
-                'style' => 'report',
-                'icon' => 'fa-legal',
-                'iconsmall' => 'fa-bar-chart-o',
-            ),
+            // 'licenseusage' => array(
+            //     'category' => 'Reports',
+            //     'tab' => 8,
+            //     'name' => get_string('pluginname', 'local_report_license_usage'),
+            //     'url' => '/local/report_license_usage/index.php',
+            //     'cap' => 'local/report_license_usage:view',
+            //     'icondefault' => 'report',
+            //     'style' => 'report',
+            //     'icon' => 'fa-legal',
+            //     'iconsmall' => 'fa-bar-chart-o',
+            // ),
         );
 }

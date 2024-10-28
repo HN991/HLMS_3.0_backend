@@ -26,16 +26,16 @@
 function local_report_companies_menu() {
 
         return array(
-            'companies' => array(
-                'category' => 'Reports',
-                'tab' => 8,
-                'name' => get_string('pluginname', 'local_report_companies'),
-                'url' => '/local/report_companies/index.php',
-                'cap' => 'local/report_companies:view',
-                'icondefault' => 'report',
-                'style' => 'report',
-                'icon' => 'fa-building',
-                'iconsmall' => 'fa-bar-chart-o',
-            ),
+            // 'companies' => array(
+            //     'category' => 'Reports',
+            //     'tab' => 8,
+            //     'name' => get_string('pluginname', 'local_report_companies'),
+            //     'url' => '/local/report_companies/index.php',
+            //     'cap' => 'local/report_companies:view',
+            //     'icondefault' => 'report',
+            //     'style' => 'report',
+            //     'icon' => 'fa-building',
+            //     'iconsmall' => 'fa-bar-chart-o',
+            // ),
         );
 }
