@@ -305,7 +305,7 @@ class local_iomad_socialwall_external extends external_api {
 
         // Find the learning path.
         if (!$path = $DB->get_record('local_social_wall_postcommnt', array('id' => $params['commentid'], 'created_by' => $params['userid']))) {
-            throw new invalid_parameter_exception("Socialwall post comment with id = $postid does not exist");
+            throw new invalid_parameter_exception("Socialwall post comment with id = $commentid does not exist");
         }
 
         $status = false;
@@ -339,6 +339,17 @@ class local_iomad_socialwall_external extends external_api {
             new external_single_structure(
                 array(
                     'LikeCount' => new external_value(PARAM_TEXT, 'Name'),
+                    'likeInfo' => new external_multiple_structure(
+                        new external_single_structure(
+                                array(
+                                    'id' => new external_value(PARAM_INT, 'step id'),
+                                    'likes' => new external_value(PARAM_INT, 'step name'),
+                                    'userId' => new external_value(PARAM_INT, 'duration'),
+                                    'userId' => new external_value(PARAM_TEXT, 'duration'),
+                                    'time' => new external_value(PARAM_TEXT, 'duration')
+                                )
+                        )
+                                ),
                     'commentList' => new external_multiple_structure(
                         new external_single_structure(
                                 array(
@@ -375,8 +386,9 @@ class local_iomad_socialwall_external extends external_api {
         }
 
         $comments = $DB->get_records('local_social_wall_postcommnt', ["postid" => $postid]);
-        $like = $DB->get_records("local_social_wall_post_like", ["postid" => $postid]);
+        $likes = $DB->get_records("local_social_wall_post_like", ["postid" => $postid]);
         $commentDetails=[];
+        $likeDetails = [];
         $commentInfo=[];
         $details= new stdClass;
         foreach ($comments as $val) {
@@ -388,7 +400,16 @@ class local_iomad_socialwall_external extends external_api {
             $comment->time =  date('Y-m-d H:i:s',$val->created);
             $commentDetails[] = $comment;
         }
-        $details->LikeCount= count($like);    
+        foreach ($likes as $val) {
+            $like = new stdClass;
+            $like->id = $val->id;
+            $like->likes = $val->likes;
+            $like->userId = $val->created_by;
+            $like->time =  date('Y-m-d H:i:s',$val->created);
+            $likeDetails[] = $like;
+        }
+        $details->LikeCount= count($likes); 
+        $details->likeInfo= $likeDetails;      
         $details->commentList= $commentDetails;       
         $commentInfo[] = $details;
         return $commentInfo;
