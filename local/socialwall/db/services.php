@@ -79,7 +79,7 @@ $functions = array(
     ),
     'local_iomad_socialwall_profileimage' => array(
         'classname' => 'local_iomad_socialwall_external',
-        'methodname' => 'profile image',
+        'methodname' => 'profileimage',
         'classpath' => 'local/socialwall/externallib.php',
         'description' => 'profile images to socialwall',
         'type' => 'read',
