@@ -415,4 +415,43 @@ class local_iomad_socialwall_external extends external_api {
         return $commentInfo;
     }
 
+
+    public static function profileimage_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                    'userid' => new external_value(PARAM_INT, 'User id'),
+                    'userpic' => new external_value(PARAM_TEXT, 'user image')
+                )
+            )
+        );
+    }
+
+    public static function profileimage_parameters() {
+        return new external_function_parameters(
+            array(
+                'userid' => new external_value(PARAM_INT, 'User id'),
+            )
+        );
+    }
+
+    public static function profileimage($userid) {
+        global $DB,$PAGE;
+        $params = self::validate_parameters(self::profileimage_parameters(), ['userid' => $userid]);
+        // Find the learning path.
+        $userDetails = $DB->get_record('user', array('id' => $params['userid']));
+        if (!$userDetails) {
+            throw new invalid_parameter_exception("User id = $userid does not exist");
+        }
+        $data = new stdClass;
+        $images = [];
+        $userpicture = new user_picture($userDetails);
+        $userpicture->size = 1; 
+        $profileimageurl = $userpicture->get_url($PAGE);
+        $data->userpic = $profileimageurl->out(false);
+        $data->userid = $userid;
+        $images[] = $data;
+        return $images;
+    }
+
 }
