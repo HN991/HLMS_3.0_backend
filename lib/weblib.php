@@ -872,6 +872,35 @@ class moodle_url {
         return $urlbase.$path;
     }
 
+    public static function make_pluginfile_url_socialwall($contextid, $component, $area, $itemid, $pathname, $filename,
+    $forcedownload = false, $includetoken = false) {
+        global $CFG, $USER;
+
+        $path = [];
+
+        if ($includetoken) {
+        $urlbase = "$CFG->wwwroot/tokenpluginfile.php";
+        $userid = $includetoken === true ? $USER->id : $includetoken;
+        $token = get_user_key('core_files', $userid);
+        if ($CFG->slasharguments) {
+        $path[] = $token;
+        }
+        } else {
+        $urlbase = "$CFG->wwwroot/pluginfile.php";
+        }
+        $path[] = $contextid;
+        $path[] = $component;
+        $path[] = $area;
+
+        if ($itemid !== null) {
+        $path[] = $itemid;
+        }
+
+        $path = "/" . implode('/', $path) . "{$pathname}{$filename}";
+
+        return $urlbase.$path;
+    }
+
     /**
      * Factory method for creation of url pointing to plugin file.
      * This method is the same that make_pluginfile_url but pointing to the webservice pluginfile.php script.

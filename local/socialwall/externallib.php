@@ -454,4 +454,40 @@ class local_iomad_socialwall_external extends external_api {
         return $images;
     }
 
+    public static function socialwallimage_returns() {
+        return new external_multiple_structure(
+            new external_single_structure(
+                array(
+                    'postid' => new external_value(PARAM_INT, 'post id'),
+                    'image' => new external_value(PARAM_TEXT, 'post image')
+                )
+            )
+        );
+    }
+
+    public static function  socialwallimage_parameters() {
+        return new external_function_parameters(
+            array(
+                'postid' => new external_value(PARAM_INT, 'Post id'),
+            )
+        );
+    }
+
+    public static function socialwallimage($postid) {
+        global $DB,$PAGE;
+        $params = self::validate_parameters(self::socialwallimage_parameters(), ['postid' => $postid]);
+        $context =context_system::instance();
+        $fs = get_file_storage();
+        $files = $fs->get_area_files(1, 'local_socialwall', 'socialwall', $postid, 'sortorder', false);
+        $files = array_values($files);
+        $url = '';
+        $array =[];
+        foreach ($files as $file) {
+            $url = moodle_url::make_pluginfile_url_socialwall($context->id, 'local_socialwall', 'socialwall', $file->get_itemid(), $file->get_filepath(), $file->get_filename());
+            $array[]=["image"=>$url,"postid"=>$postid];
+        }
+       return $array;
+    }
+
+
 }
