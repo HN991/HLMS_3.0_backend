@@ -84,6 +84,14 @@ $functions = array(
         'description' => 'profile images to socialwall',
         'type' => 'read',
         'ajax' => true,
+    ),
+    'local_iomad_socialwall_image' => array(
+        'classname' => 'local_iomad_socialwall_external',
+        'methodname' => 'socialwallimage',
+        'classpath' => 'local/socialwall/externallib.php',
+        'description' => 'Post images to socialwall',
+        'type' => 'read',
+        'ajax' => true,
     )
 
 
