@@ -719,7 +719,7 @@ class local_iomad_learningpath_external extends external_api {
                         $timeArray = explode(",", $end);
                         $lastTime = end($timeArray);
                         $startDate  = $lastTime;
-                        $startDateSet = date('Y-m-d',$lastTime);
+                        $startDateSet = date('Y-m-d H:i:s',$lastTime);
                         $endDate = strtotime($startDateSet .' +'.$val->duration .' days');
                         $endT = ",".$endDate;
                     
@@ -734,9 +734,9 @@ class local_iomad_learningpath_external extends external_api {
 
                 }else{
                     $startDate = time();
-                    $toDate = date('Y-m-d',time());
+                    $toDate = date('Y-m-d H:i:s',time());
                     $endDate = strtotime($toDate .' +'.$val->duration .' days');
-                    $endT = $endDate;
+                    $endT = ",".$endDate;
                 }  
 
                     $duration = $val->duration;
@@ -751,8 +751,8 @@ class local_iomad_learningpath_external extends external_api {
 
 
                 $info = $DB->get_record('user_enrolments', array('userid' => $userids[0], 'enrolid' => $val->id));
+                $enrolled = new stdClass;
                 if (empty($info)) {
-                    $enrolled = new stdClass;
                     $enrolled->userid = $userids[0];
                     $enrolled->enrolid = $val->id;
                     $enrolled->status = 0;
@@ -762,6 +762,14 @@ class local_iomad_learningpath_external extends external_api {
                     $enrolled->timecreated = time();
                     $enrolled->timemodified = time();
                     $DB->insert_record( 'user_enrolments', $enrolled );
+                }else{
+
+                    $enrolled->id = $info->id;
+                    $enrolled->modifierid = $USER->id;
+                    $enrolled->timeend = $endTime;
+                    $enrolled->timemodified = time();
+                    $DB->update_record('user_enrolments', $enrolled);
+
                 }     
 
             }
@@ -974,6 +982,7 @@ class local_iomad_learningpath_external extends external_api {
             FROM {iomad_learningpath} lp
             JOIN {iomad_learningpathuser} lu ON lp.id = lu.pathid
            WHERE lu.userid = :userid AND lp.company = :companyid AND lp.enrolmethod =:enrolmethod  ORDER BY lp.id ASC";
+        $fs = get_file_storage();
 
         $params = ['userid' => $userid, 'companyid' => $companyid, 'enrolmethod' => 0];
         $path = $DB->get_records_sql($sql, $params);
@@ -981,9 +990,24 @@ class local_iomad_learningpath_external extends external_api {
             if (!empty($path)) {
             $list = [];
             $udetail = [];
+
+            $context = context_system::instance();
+
             foreach ($path as $val) {
                 $list = new stdClass;
                 $list->id = $val->id;
+
+
+                $thumb = $fs->get_file($context->id, 'local_iomad_learningpath', 'thumbnail', $val->id, '/', 'thumbnail.png');
+                $val->linkedit = new \moodle_url('/local/iomad_learningpath/editpath.php', ['id' => $val->id]);
+
+                if ($thumb) {
+                    $linkthumbnail = \moodle_url::make_pluginfile_url_learningpath($thumb->get_contextid(), $thumb->get_component(), $thumb->get_filearea(),
+                        $thumb->get_itemid(), $thumb->get_filepath(), $thumb->get_filename());
+                } else {
+                    $linkthumbnail = "";
+                }
+
             $stepDetails =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val->id]);
             $path = [];
             $paths= [];
@@ -1041,7 +1065,7 @@ class local_iomad_learningpath_external extends external_api {
                 $list->description = strip_tags($val->description);
                 $list->enrolMethod = $val->enrolmethod;
                 $list->status = $val->active;
-                $list->img = "";
+                $list->img = $linkthumbnail;
                 $lists[] = $list;
             }
 
@@ -1062,6 +1086,18 @@ class local_iomad_learningpath_external extends external_api {
             foreach ($path_openaccess as $val_op) {
                 $list_op = new stdClass;
                 $list_op->id = $val_op->id;
+
+
+                $thumb = $fs->get_file($context->id, 'local_iomad_learningpath', 'thumbnail', $val_op->id, '/', 'thumbnail.png');
+                $val_op->linkedit = new \moodle_url('/local/iomad_learningpath/editpath.php', ['id' => $val_op->id]);
+
+                if ($thumb) {
+                    $linkthumbnail_op = \moodle_url::make_pluginfile_url_learningpath($thumb->get_contextid(), $thumb->get_component(), $thumb->get_filearea(),
+                        $thumb->get_itemid(), $thumb->get_filepath(), $thumb->get_filename());
+                } else {
+                    $linkthumbnail_op = "";
+                }
+                
             $stepDetails_op =    $DB->get_records('iomad_learningpathgroup', ['learningpath' => $val_op->id]);
             $path_op = [];
             $paths_op= [];
@@ -1119,7 +1155,7 @@ class local_iomad_learningpath_external extends external_api {
                 $list_op->description = strip_tags($val_op->description);
                 $list_op->enrolMethod = $val_op->enrolmethod;
                 $list_op->status = $val_op->active;
-                $list_op->img = "";
+                $list_op->img = $linkthumbnail_op;
                 $lists[] = $list_op;
             }
 
@@ -1194,7 +1230,7 @@ class local_iomad_learningpath_external extends external_api {
                             $lastTime = end($timeArray);
 
                             $startDate  = $lastTime;
-                            $startDateSet = date('Y-m-d',$lastTime);
+                            $startDateSet = date('Y-m-d H:i:s',$lastTime);
                             $endDate = strtotime($startDateSet .' +'.$val->duration .' days');
                             $endT = ",".$endDate;
                         
@@ -1208,7 +1244,7 @@ class local_iomad_learningpath_external extends external_api {
                     }
                     }else{
                         $startDate = time();
-                        $toDate = date('Y-m-d',time());
+                        $toDate = date('Y-m-d H:i:s',time());
                         $endDate = strtotime($toDate .' +'.$val->duration .' days');
                         $endT = $endDate;
                     }  
@@ -1224,14 +1260,10 @@ class local_iomad_learningpath_external extends external_api {
                     $group['start'] = $startDate;  
                     $group['end'] = $endDate;  
                     $groups[]= $group;
-
-                    //var_dump($val->groupid.">>>".$startTime."-----".$endTime);
-
                                     $info = $DB->get_record('user_enrolments', array('userid' => $userid, 'enrolid' => $val->id));
                                     $completion = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->courseid));
-                                
+                                    $enrolled = new stdClass;
                                     if (empty($info)) {
-                                        $enrolled = new stdClass;
                                         $enrolled->userid = $userid;
                                         $enrolled->enrolid = $val->id;
                                         $enrolled->status = 0;
@@ -1247,17 +1279,21 @@ class local_iomad_learningpath_external extends external_api {
                                             $courseEnrolled->course = $val->courseid;
                                             $courseEnrolled->timeenrolled = time();
                                             $DB->insert_record( 'course_completions', $courseEnrolled );
-                                            $status = true;
-                                            
+                                            $status = true; 
                                         }     
-                                    }     
+                                    }else{
+                                        $enrolled->id = $info->id;
+                                        $enrolled->modifierid = $userid;
+                                        $enrolled->timeend = $endTime;
+                                        $enrolled->timemodified = time();
+                                        $DB->update_record('user_enrolments', $enrolled);
+                                        $status = true; 
+                                    }
                                 }
-                              
+
                                 $enrolledInfo->status = $status;
                                 $details[] = $enrolledInfo;
                             return $details;
                         }
-
-
 
 }

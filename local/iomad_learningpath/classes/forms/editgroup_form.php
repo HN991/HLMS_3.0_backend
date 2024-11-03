@@ -55,7 +55,10 @@ class editgroup_form extends moodleform {
         $mform->setType('name', PARAM_TEXT);
         $mform->addHelpButton('name', 'groupname', 'local_iomad_learningpath');
         $mform->addRule('name', get_string('required'), 'required');
-        $mform->addElement('selectyesno', 'sequence', get_string('sequential', 'local_iomad_learningpath'));
+        
+        //$mform->addElement('selectyesno', 'sequence', get_string('sequential', 'local_iomad_learningpath'));
+        $mform->addElement('hidden', 'sequence', '0');
+
 
         
         $mform->addElement('text', 'duration', 'Duration', 'maxlength="3" size="2" minlength="1"');
