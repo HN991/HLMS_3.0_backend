@@ -99,15 +99,38 @@ if (!empty($user)) {
     external_log_token_request($token);
 
     $siteadmin = has_capability('moodle/site:config', $systemcontext, $USER->id);
-
+   
     $usertoken = new stdClass;
     $usertoken->token = $token->token;
+    // Initialize to null explicitly
+    $usertoken->getstreamtoken = null;
+       // Fetch department and company ID from mdl_company_user table
+       $companyUser = $DB->get_record('company_users', ['userid' =>$user->id ], 'departmentid, companyid');
+
+       if ($companyUser) {
+           // If a record was found, you can add these to the user token
+           $usertoken->departmentid = $companyUser->departmentid;
+           $usertoken->companyid = $companyUser->companyid;
+       } else {
+           // Handle the case where no record is found if necessary
+           $usertoken->departmentid = null; // or some default value
+           $usertoken->companyid = null; // or some default value
+       }
+      
+       $getstream = $DB->get_record('company', ['id' => $usertoken->company_id], 'custom1, custom2');
+
+       if(!empty($getstream->custom1) && !empty($getstream->custom2)) {
+            $client =  new GetStream\Stream\Client($getStream->custom1, $getStream->custom2);
+            $usertoken->getstreamtoken = $client->createUserSessionToken($user->id);
+       }
+
     // Private token, only transmitted to https sites and non-admin users.
     if (is_https() and !$siteadmin) {
         $usertoken->privatetoken = $privatetoken;
     } else {
         $usertoken->privatetoken = null;
     }
+   
     echo json_encode($usertoken);
 } else {
     throw new moodle_exception('invalidlogin');

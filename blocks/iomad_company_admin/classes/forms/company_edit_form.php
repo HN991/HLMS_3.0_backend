@@ -308,15 +308,15 @@ class company_edit_form extends \company_moodleform {
         $mform->setType('paymentaccount', PARAM_INT);
         $mform->setType('templates', PARAM_RAW);
 
-        // // Add custom fields.
-        // $mform->addElement('text', 'custom1',
-        //                     get_string('custom1', 'block_iomad_company_admin'),
-        //                     'maxlength="255" size="50"');
-        // $mform->setType('custom1', PARAM_NOTAGS);
-        // $mform->addElement('text', 'custom2',
-        //                     get_string('custom2', 'block_iomad_company_admin'),
-        //                     'maxlength="255" size="50"');
-        // $mform->setType('custom2', PARAM_NOTAGS);
+        // Add custom fields.
+        $mform->addElement('text', 'custom1',
+                            get_string('custom1', 'block_iomad_company_admin'),
+                            'maxlength="255" size="50"');
+        $mform->setType('custom1', PARAM_NOTAGS);
+        $mform->addElement('text', 'custom2',
+                            get_string('custom2', 'block_iomad_company_admin'),
+                            'maxlength="255" size="50"');
+        $mform->setType('custom2', PARAM_NOTAGS);
         // $mform->addElement('text', 'custom3',
         //                     get_string('custom3', 'block_iomad_company_admin'),
         //                     'maxlength="255" size="50"');

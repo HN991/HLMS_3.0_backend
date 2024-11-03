@@ -40,7 +40,8 @@
         "ext-intl": "*",
         "ext-json": "*",
         "ext-hash": "*",
-        "ext-fileinfo": "*"
+        "ext-fileinfo": "*",
+        "get-stream/stream": "^7.1"
     },
     "suggest": {
         "ext-mysqli": "Needed when Moodle uses MySQL or MariaDB database.",
