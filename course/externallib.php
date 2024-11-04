@@ -3191,7 +3191,7 @@ class core_course_external extends external_api {
                 list ($courses, $warnings) = external_util::validate_courses($courseids, [],
                         false, true);
             }else if(isset($CFG->autoenrol_companyid) && ($CFG->autoenrol_courseid) && ($CFG->autoenrol_companyid==iomad::get_my_companyid(context_system::instance()))){
-                $autoEnrolCourse = $DB->get_record('course', array('id' => $CFG->autoenrol_courseid,$params['field'] => $value),  '*', IGNORE_MULTIPLE);
+                $autoEnrolCourse = $DB->get_record('course', array('id' => $CFG->autoenrol_courseid),  '*', IGNORE_MULTIPLE);
                 $progress = \core_completion\progress::get_course_progress_percentage($autoEnrolCourse,$params['userid']);
       
                 if($progress < 100){
