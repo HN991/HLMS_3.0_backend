@@ -356,6 +356,7 @@ class local_iomad_socialwall_external extends external_api {
                                     'id' => new external_value(PARAM_INT, 'step id'),
                                     'postid' => new external_value(PARAM_INT, 'step name'),
                                     'userId' => new external_value(PARAM_INT, 'duration'),
+                                    'name' => new external_value(PARAM_TEXT, 'duration'),
                                     'comment' => new external_value(PARAM_TEXT, 'duration'),
                                     'time' => new external_value(PARAM_TEXT, 'duration')
                                 )
@@ -385,8 +386,15 @@ class local_iomad_socialwall_external extends external_api {
             throw new invalid_parameter_exception("Socialwall Post with id = $postid does not exist");
         }
 
-        $comments = $DB->get_records('local_social_wall_postcommnt', ["postid" => $postid]);
+        $sql = "SELECT co.*, u.firstname, u.lastname
+          FROM {local_social_wall_postcommnt} co
+          inner JOIN {user} u ON co.created_by = u.id
+         WHERE co.postid = :postid ORDER BY co.id ASC";
+            $params_co = ['postid' => $postid ];
+            $comments = $DB->get_records_sql($sql, $params_co);
         $likes = $DB->get_records("local_social_wall_post_like", ["postid" => $postid]);
+
+
         $commentDetails=[];
         $likeDetails = [];
         $commentInfo=[];
@@ -395,6 +403,8 @@ class local_iomad_socialwall_external extends external_api {
             $comment = new stdClass;
             $comment->id = $val->id;
             $comment->postid = $val->postid;
+            $comment->name = $val->firstname." ".$val->lastname;
+
             $comment->comment = $val->comment;
             $comment->userId = $val->created_by;
             $comment->time =  date('Y-m-d H:i:s',$val->created);
