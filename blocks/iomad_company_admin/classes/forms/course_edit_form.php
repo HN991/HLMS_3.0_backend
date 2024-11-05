@@ -25,6 +25,8 @@ namespace block_iomad_company_admin\forms;
 
 defined('MOODLE_INTERNAL') || die;
 
+require_once($CFG->dirroot.'/course/classes/category.php');
+
 use \iomad;
 use \company;
 use \moodle_url;
@@ -33,6 +35,8 @@ use \context_system;
 use \context_coursecat;
 use \DateTime;
 use \core_course;
+use \core_course_category;
+
 
 class course_edit_form extends moodleform {
     protected $title = '';
@@ -103,18 +107,21 @@ class course_edit_form extends moodleform {
 
                         $mform->addElement('html', '</div>');
 
+                       
 
-                        foreach ($this->category as $key => $cat){
+                        // foreach ($this->category as $key => $cat){
                           
-                            $selectcat[$key] = $cat->name;
+                        //     $selectcat[$key] = $cat->name;
                            
-                        }
+                        // }
 
                         $mform->addElement('html', '<div class="form-group">');
                         $mform->addElement('html','<label>Category Name &nbsp;<span style="color: red;">*</span></label>');
-                        $select = &$mform->addElement('select', 'category','category',
-                        $selectcat);
-                        $mform->addRule('category', 'category', 'required', null, 'client');
+                        
+                        $displaylist = core_course_category::make_categories_list('moodle/course:create');
+                        $mform->addElement('autocomplete', 'category', get_string('coursecategory'), $displaylist);
+                        $mform->addRule('category', null, 'required', null, 'client');                        
+                        $mform->addHelpButton('category', 'coursecategory');
                         $mform->addElement('html', '</div>');
 
 
