@@ -48,7 +48,7 @@ class core_course_editcategory_form extends moodleform {
         // Get list of categories to use as parents, with site as the first one.
         $options = array();
         if (has_capability('moodle/category:manage', context_system::instance()) || $parent == 0) {
-            $options[0] = get_string('top');
+            //$options[0] = get_string('top');
         }
         if ($categoryid) {
             // Editing an existing category.
@@ -118,9 +118,13 @@ class core_course_editcategory_form extends moodleform {
         $mform->addElement('hidden', 'id', 0);
         $mform->setType('id', PARAM_INT);
         $mform->setDefault('id', $categoryid);
+//                 $mform->addElement('html', '<div style="text-align:right; margin-bottom: 20px; position: relative; z-index: 1;">
+//     <a href="https://www.example.com" class="btn btn-primary" style="margin-right: 995px;margin-bottom: -101px;text-decoration:none;position: relative; z-index: 0;">
+//         Create and go to Category
+//     </a>
+// </div>');
 
         $this->add_action_buttons(true, $strsubmit);
-
         $mform->addElement('html', '</div></div>');
         $mform->addElement('html', ' </div>');
 
