@@ -72,20 +72,18 @@ $editoroptions = array('maxfiles' => EDITOR_UNLIMITED_FILES,
                        'noclean' => true);
 
 $mform = new block_iomad_company_admin\forms\course_edit_form($PAGE->url, $companyid, $editoroptions);
+
 if ($mform->is_cancelled()) {
     redirect($dashboardurl);
 
 } else if ($data = $mform->get_data()) {
-
     $data->userid = $USER->id;
 
     // Merge data with course defaults.
     $company = $DB->get_record('company', array('id' => $companyid));
 
- 
-
     if (!empty($company->category)) {
-        $data->category = $company->category;
+        $data->category = $data->category;
     } else {
         $data->category = $CFG->defaultrequestcategory;
     }
