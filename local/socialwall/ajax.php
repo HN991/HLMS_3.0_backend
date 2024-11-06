@@ -218,7 +218,7 @@ switch ($action) {
                         curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
                 
                         curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_2TLS);
-                        curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={5}&start={$start}&end={$end}");
+                        curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
                  
                 
                         $response = curl_exec($curl);
