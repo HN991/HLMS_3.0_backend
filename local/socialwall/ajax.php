@@ -31,20 +31,9 @@ switch ($action) {
         $nodes = required_param('nodes', PARAM_TEXT);
         $nodes = array_unique($nodes);
         $link = optional_param('link', '', PARAM_TEXT);
+        $companyid = optional_param('companyid', '', PARAM_TEXT);
         $mimetype = "";
         if ($postType == "attachment") {
-//            $tempFile = $_FILES['attachmentfile']['tmp_name'];          //3
-//            $targetPath = $CFG->dataroot . '/temp/'; //4
-//            $file_name = $_FILES['attachmentfile']['name'];
-//            $targetFile = $targetPath . $_FILES['attachmentfile']['name'];  //5
-//            $LOGGER->info("=================");
-//            $LOGGER->info(json_encode($targetFile));
-//            $LOGGER->info(json_encode($title));
-//            $LOGGER->info(json_encode($postType));
-//            $LOGGER->info(json_encode($nodes));
-//            $LOGGER->info(json_encode($link));
-//            $LOGGER->info("=================");
-////            if (move_uploaded_file($tempFile, $targetFile)) {
                 $data = new stdClass();
                 $data->title = $title;
                 $data->type = "attachment";
@@ -53,23 +42,11 @@ switch ($action) {
                 $data->created_by = $USER->id;
                 $data->created = time();
                 $data->updated = time();
+                $data->companyid = $companyid;
                 $rep = $DB->insert_record('local_social_wall_post', $data);
-
-//                $fs = get_file_storage();
-//                $draftitemid = file_get_submitted_draft_itemid('socialwall');
-//
-//                $context = context_system::instance();
-//                $file_record = array('contextid' => $context->id, 'component' => 'local_socialwall', 'filearea' => 'socialwall',
-//                    'itemid' => $rep, 'filepath' => '/', 'filename' => 'attachement',
-//                    'timecreated' => time(), 'timemodified' => time());
-//                $fs->create_file_from_pathname($file_record, $targetFile);
                 $outcome->response = true;
                 $outcome->outcome = $rep;
                 $outcome->error = false;
-//            } else {
-//                $rep = false;
-//                $outcome->error = true;
-//            }
         } else if ($postType != 'attachment') {
             $data = new stdClass();
             $data->title = $title;
@@ -218,6 +195,7 @@ switch ($action) {
         break;
 
     case 'getpost':
+
         $nodeid = required_param('nodeid', PARAM_INT);
         $end = required_param('end', PARAM_INT);
         $start = required_param('start', PARAM_INT);
