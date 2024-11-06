@@ -121,7 +121,7 @@ if (!empty($user)) {
 
        if(!empty($getstream->custom1) && !empty($getstream->custom2)) {
             $client =  new GetStream\Stream\Client($getStream->custom1, $getStream->custom2);
-            $usertoken->getstreamtoken = $client->createUserSessionToken($user->id);
+            $usertoken->getstreamtoken = $client->createUserSessionToken($usertoken->departmentid);
        }
 
     // Private token, only transmitted to https sites and non-admin users.
