@@ -11,6 +11,7 @@
 
 //require_once($CFG->dirroot.'/local/leaderboard/lib.php');
 require_once($CFG->dirroot.'/user/lib.php');
+
 function get_post($postid)
 {
     global $DB;
@@ -18,7 +19,7 @@ function get_post($postid)
     return $data;
 }
 
-function get_post_list($start, $perpage, $search, $order)
+function get_post_list($start, $perpage, $search, $order, $companyid = 0)
 {
     global $DB;
 
@@ -29,26 +30,24 @@ function get_post_list($start, $perpage, $search, $order)
     if ($order) {
         $sort = $tmp[$order[0]['column']] . " " . $order[0]['dir'];
     }
-
-
     if ($search != "") {
         $search = "%$search%";
-        $data = $DB->get_records_select('local_social_wall_post', 'deleted=0 AND title like ?', [$search], $sort, '*', $start, $perpage);
+        $data = $DB->get_records_select('local_social_wall_post', 'deleted=0 AND companyid = '."$companyid".' AND title like ?', [$search], $sort, '*', $start, $perpage);
     } else {
-        $data = $DB->get_records_select('local_social_wall_post', "deleted=0", [], $sort, '*', $start, $perpage);
+        $data = $DB->get_records_select('local_social_wall_post', "deleted=0 AND companyid = ".$companyid."", [], $sort, '*', $start, $perpage);
     }
     return $data;
 }
 
-function get_post_list_count($search)
+function get_post_list_count($search, $companyid = 0)
 {
     global $DB;
     if ($search != "") {
 
         $search = "%$search%";
-        $data = $DB->get_records_select('local_social_wall_post', 'deleted=0 AND title like ?', [$search]);
+        $data = $DB->get_records_select('local_social_wall_post', 'deleted=0 AND companyid = '."$companyid".' AND title like ?', [$search]);
     } else {
-        $data = $DB->get_records_select('local_social_wall_post', "deleted=0");
+        $data = $DB->get_records_select('local_social_wall_post', "deleted=0 AND companyid = ".$companyid."");
     }
     return sizeof($data);
 }

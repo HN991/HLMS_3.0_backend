@@ -16,6 +16,9 @@ $action = required_param('action', PARAM_ALPHA);
 
 
 $context = context_system::instance();
+$companyid = iomad::get_my_companyid($context);
+$company = new company($companyid);
+
 require_sesskey();
 $PAGE->set_context(context_system::instance());
 
@@ -114,22 +117,18 @@ switch ($action) {
         $search = optional_param("search", '', PARAM_TEXT);
         $search = $search["value"];
         $page = $start / $length;
-
+        $companyid = $company->id;
         //$order = optional_param_array("order", false, PARAM_TEXT);
           $order = null;
 
-        $getdata = get_post_list($start, $length, $search, $order);
+        $getdata = get_post_list($start, $length, $search, $order, $companyid);
         $data = [];
         foreach ($getdata as $d) {
             $d->sync_status = $d->sync_status == 1 ? "Post sent" : "Pending";
             $d->created = date("Y-m-d H:i", $d->created);
-//            $tmp=[];
-//            foreach ($d as $q){
-//                $tmp[]= $q;
-//            }
             $data[] = $d;
         }
-        $count = get_post_list_count($search);
+        $count = get_post_list_count($search, $companyid);
         $outcome->error = false;
         $outcome->draw = $draw;
         $outcome->recordsTotal = $count;
@@ -218,11 +217,8 @@ switch ($action) {
                         curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
                 
                         curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_2TLS);
-                        curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
-                 
-                
+                        curl_setopt($curl, CURLOPT_POSTFIELDS,"?nodeid={$nodeid}&start={$start}&end={$end}");
                         $response = curl_exec($curl);
-                
                         $feed_post = json_decode($response, true);
 
         foreach ($feed_post as &$post){
