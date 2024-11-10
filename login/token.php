@@ -120,7 +120,7 @@ if (!empty($user)) {
        $getstream = $DB->get_record('company', ['id' => $usertoken->companyid], 'custom1, custom2');
 
        if(!empty($getstream->custom1) && !empty($getstream->custom2)) {
-            $client =  new GetStream\Stream\Client($getStream->custom1, $getStream->custom2);
+            $client =  new GetStream\Stream\Client($getstream->custom1, $getstream->custom2);
             $usertoken->getstreamtoken = $client->createUserSessionToken($usertoken->departmentid);
        }
 
