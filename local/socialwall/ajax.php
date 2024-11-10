@@ -16,6 +16,9 @@ $action = required_param('action', PARAM_ALPHA);
 
 
 $context = context_system::instance();
+$companyid = iomad::get_my_companyid($context);
+$company = new company($companyid);
+
 require_sesskey();
 $PAGE->set_context(context_system::instance());
 
@@ -31,20 +34,9 @@ switch ($action) {
         $nodes = required_param('nodes', PARAM_TEXT);
         $nodes = array_unique($nodes);
         $link = optional_param('link', '', PARAM_TEXT);
+        $companyid = optional_param('companyid', '', PARAM_TEXT);
         $mimetype = "";
         if ($postType == "attachment") {
-//            $tempFile = $_FILES['attachmentfile']['tmp_name'];          //3
-//            $targetPath = $CFG->dataroot . '/temp/'; //4
-//            $file_name = $_FILES['attachmentfile']['name'];
-//            $targetFile = $targetPath . $_FILES['attachmentfile']['name'];  //5
-//            $LOGGER->info("=================");
-//            $LOGGER->info(json_encode($targetFile));
-//            $LOGGER->info(json_encode($title));
-//            $LOGGER->info(json_encode($postType));
-//            $LOGGER->info(json_encode($nodes));
-//            $LOGGER->info(json_encode($link));
-//            $LOGGER->info("=================");
-////            if (move_uploaded_file($tempFile, $targetFile)) {
                 $data = new stdClass();
                 $data->title = $title;
                 $data->type = "attachment";
@@ -53,23 +45,11 @@ switch ($action) {
                 $data->created_by = $USER->id;
                 $data->created = time();
                 $data->updated = time();
+                $data->companyid = $companyid;
                 $rep = $DB->insert_record('local_social_wall_post', $data);
-
-//                $fs = get_file_storage();
-//                $draftitemid = file_get_submitted_draft_itemid('socialwall');
-//
-//                $context = context_system::instance();
-//                $file_record = array('contextid' => $context->id, 'component' => 'local_socialwall', 'filearea' => 'socialwall',
-//                    'itemid' => $rep, 'filepath' => '/', 'filename' => 'attachement',
-//                    'timecreated' => time(), 'timemodified' => time());
-//                $fs->create_file_from_pathname($file_record, $targetFile);
                 $outcome->response = true;
                 $outcome->outcome = $rep;
                 $outcome->error = false;
-//            } else {
-//                $rep = false;
-//                $outcome->error = true;
-//            }
         } else if ($postType != 'attachment') {
             $data = new stdClass();
             $data->title = $title;
@@ -137,22 +117,18 @@ switch ($action) {
         $search = optional_param("search", '', PARAM_TEXT);
         $search = $search["value"];
         $page = $start / $length;
-
+        $companyid = $company->id;
         //$order = optional_param_array("order", false, PARAM_TEXT);
           $order = null;
 
-        $getdata = get_post_list($start, $length, $search, $order);
+        $getdata = get_post_list($start, $length, $search, $order, $companyid);
         $data = [];
         foreach ($getdata as $d) {
             $d->sync_status = $d->sync_status == 1 ? "Post sent" : "Pending";
             $d->created = date("Y-m-d H:i", $d->created);
-//            $tmp=[];
-//            foreach ($d as $q){
-//                $tmp[]= $q;
-//            }
             $data[] = $d;
         }
-        $count = get_post_list_count($search);
+        $count = get_post_list_count($search, $companyid);
         $outcome->error = false;
         $outcome->draw = $draw;
         $outcome->recordsTotal = $count;
@@ -218,6 +194,7 @@ switch ($action) {
         break;
 
     case 'getpost':
+
         $nodeid = required_param('nodeid', PARAM_INT);
         $end = required_param('end', PARAM_INT);
         $start = required_param('start', PARAM_INT);
@@ -240,11 +217,8 @@ switch ($action) {
                         curl_setopt($curl, CURLOPT_RETURNTRANSFER, TRUE);
                 
                         curl_setopt($curl, CURLOPT_HTTP_VERSION , CURL_HTTP_VERSION_2TLS);
-                        curl_setopt($curl, CURLOPT_POSTFIELDS,"nodeid={$nodeid}&start={$start}&end={$end}");
-                 
-                
+                        curl_setopt($curl, CURLOPT_POSTFIELDS,"?nodeid={$nodeid}&start={$start}&end={$end}");
                         $response = curl_exec($curl);
-                
                         $feed_post = json_decode($response, true);
 
         foreach ($feed_post as &$post){

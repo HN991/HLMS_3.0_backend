@@ -42,9 +42,9 @@ $departmentslist = company::get_all_departments($company->id);
 $parentlevel = company::get_company_parentnode($companyid);
 $departmenttree = company::get_all_subdepartments_raw($parentlevel->id);
 
-$sql = "SELECT * FROM {course}";
-
-$courses = $DB->get_records_sql($sql);
+$sql = "SELECT c.* FROM {company_course} as cc INNER JOIN {course} as c ON c.id = cc.courseid WHERE cc.companyid= :companyid";
+$params_com = ['companyid' => $company->id ];
+$courses = $DB->get_records_sql($sql, $params_com);
 
 
 echo $OUTPUT->header();
@@ -642,7 +642,8 @@ $("#add-post").click(function () {
             post:posetTitle,
             postType:postType,
             nodes:values,
-            link:link
+            link:link,
+            companyid:<?php echo $company->id ?> 
         }
         callfop("/local/socialwall/ajax.php","createpost",data,function (rep) {
             if(!rep.error){

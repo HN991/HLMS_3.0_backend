@@ -64,6 +64,14 @@ function xmldb_local_socialwall_upgrade($oldversion)
             if (!$dbman->field_exists($table, $field11)) $dbman->add_field($table, $field11);
         }
     }
+
+    if ($oldversion < 2024110518){
+        $table = new xmldb_table('local_social_wall_post');
+        $field = new xmldb_field('companyid', XMLDB_TYPE_INTEGER, '10', null, null, false, null, 'updated');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+    }
     
     return true;
 }
