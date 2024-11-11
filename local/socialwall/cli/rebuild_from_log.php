@@ -18,8 +18,6 @@ $getconfig = get_config('local_socialwall', 'socialwall.last');
 
 echo "=================================";
 
-
-
 if ($getconfig == "") {
     $rs = $DB->get_recordset_sql('SELECT * FROM {logstore_standard_log} 
                                             WHERE eventname LIKE "%course_assgined" OR eventname LIKE "%badge_awarded" 
@@ -51,7 +49,7 @@ if ($rs) {
 //         socialwall_helper::postCreate($cetificate, 0);
 //     }
 // }
-echo "==============cetificates===================";
+echo "==============local_social_wall_post===================";
 
 $socialwall = $DB->get_records('local_social_wall_post', ["sync_status" => 0, "deleted" => 0]);
 
@@ -85,7 +83,7 @@ if ($socialwall) {
 $nodes = $DB->get_records('local_social_wall_post_nodes', ["sync_status" => 1, "deleted" => 1]);
 if (sizeof($nodes) > 0) {
     foreach ($nodes as $node) {
-        $rep = socialwall_helper::postDelete($node->sync_id, $node->node);
+        $rep = socialwall_helper::postDelete($node->sync_id, $node->node, $nodes->companyid);
 
         if ($rep) {
             $node->deleted = 2;

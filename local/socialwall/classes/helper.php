@@ -24,11 +24,10 @@ class socialwall_helper
     public static function postCreate($event, $time = 0)
     {
         global $DB, $LOGGER, $CFG;
-
         $data = [];
         $node = 0;
         $user = false;
-       
+        $companyId = 0;
         switch ($event->eventname) {
             case '\core\event\course_assgined':
                 $getcourse = get_course($event->courseid);
@@ -120,13 +119,14 @@ class socialwall_helper
                         $getcourse = get_course($event->link);
                         $data["course"] = $getcourse->fullname;
                     }
-
+                    $companyId = $event->companyid;
                     $node = $event->node;
                     $user = $_by;
                 }
                 break;
         }
-        $rep = self::add_stream($data, $user, $node);
+        
+        $rep = self::add_stream($data, $user, $node, $companyId);
         if ($rep) {
             switch ($event->eventname) {
                 case '\core\event\user_graded':
@@ -183,10 +183,11 @@ class socialwall_helper
         return $rep;
     }
 
-    public static function postDelete($id, $node)
+    public static function postDelete($id, $node, $companyId)
     {
         global $DB, $LOGGER, $USER, $CFG;
-        $client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
+        //$client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
+        $client = self::getClient($companyId);
 
         if ($node && $id) {
             $feed = $client->feed('node', $node);
@@ -195,12 +196,11 @@ class socialwall_helper
         return $return;
     }
 
-    private static function add_stream($data, $user, $node = 0)
+    private static function add_stream($data, $user, $node = 0, $companyId)
     {
         global $CFG;
-        // $client = new GetStream\Stream\Client($CFG->getStream["key"], $CFG->getStream["secret"]);
-        $client = new GetStream\Stream\Client('64yjwf9ykdbg', '9sjjkpgjzzhb3d78p7dbmq5j9bs3r8m8vrtdfafsk65r9qgfqsk8faum4hpnzdn3');
-
+       //$client = new GetStream\Stream\Client('64yjwf9ykdbg', '9sjjkpgjzzhb3d78p7dbmq5j9bs3r8m8vrtdfafsk65r9qgfqsk8faum4hpnzdn3');
+        $client = self::getClient($companyId);
         $return = false;
         if ($node == 0) {
             $h = explode('/', $user->hierarchy);
@@ -261,21 +261,25 @@ class socialwall_helper
         }
         
         $limit = $end - $start;
-        $client = new GetStream\Stream\Client('64yjwf9ykdbg', '9sjjkpgjzzhb3d78p7dbmq5j9bs3r8m8vrtdfafsk65r9qgfqsk8faum4hpnzdn3');
-
+        $client = new GetStream\Stream\Client('sxwaqbrvy3b4', 'u7ppkw8s4meha267b54m8hz2qw4p5acdd8f87ccu7yw55htgzsvfrw99dcurnqse');
         $userToken = $client->createUserSessionToken(9);
-       
-       
-
-        
-
-
         $feed = $client->feed('node', 9);
-       
-        
         $data = $feed->getActivities($start,$limit);
-       
         echo json_encode($data['results']);
 
+    }
+
+    private static function getClient($companyId)
+    {
+        global $DB;
+        $client = 0;
+        $keyString = $DB->get_record('company', ["id" => $companyId]);
+        if(!empty($keyString)){
+            $s_key = $keyString->custom1;
+            $c_key = $keyString->custom2;
+            $client = new GetStream\Stream\Client($s_key, $c_key);
+        }
+        return $client;
+       
     }
 }
