@@ -59,6 +59,7 @@ switch ($action) {
             $data->created_by = $USER->id;
             $data->created = time();
             $data->updated = time();
+            $data->companyid = $companyid;
             $rep = $DB->insert_record('local_social_wall_post', $data);
             $outcome->error = false;
         } else {
@@ -77,6 +78,7 @@ switch ($action) {
                     $nodeData->created_by = $USER->id;
                     $nodeData->created = time();
                     $nodeData->updated = time();
+                    $nodeData->companyid = $companyid;
                     $DB->insert_record('local_social_wall_post_nodes', $nodeData);
                 }
             }
