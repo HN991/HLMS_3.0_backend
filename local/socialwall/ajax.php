@@ -143,13 +143,15 @@ switch ($action) {
         $postid = required_param('postid', PARAM_INT);
         $post = $DB->get_record('local_social_wall_post', ["id" => $postid]);
         if ($post) {
-            // $nodes = $DB->get_records('local_social_wall_post_nodes', ["postid" => $post->id]);
-            // if ($nodes) {
-            //     foreach ($nodes as $node) {
-            //         $node->deleted = 1;
-            //         $DB->update_record('local_social_wall_post_nodes', $node);
-            //     }
-            // }
+
+            $nodes = $DB->get_records('local_social_wall_post_nodes', ["postid" => $post->id]);
+            if ($nodes) {
+                foreach ($nodes as $node) {
+                    $node->deleted = 1;
+                    $DB->update_record('local_social_wall_post_nodes', $node);
+                }
+            }
+
             $post->deleted = 1;
             $DB->update_record('local_social_wall_post', $post);
             $outcome->outcome = true;

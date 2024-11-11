@@ -83,8 +83,7 @@ if ($socialwall) {
 $nodes = $DB->get_records('local_social_wall_post_nodes', ["sync_status" => 1, "deleted" => 1]);
 if (sizeof($nodes) > 0) {
     foreach ($nodes as $node) {
-        $rep = socialwall_helper::postDelete($node->sync_id, $node->node, $nodes->companyid);
-
+        $rep = socialwall_helper::postDelete($node->sync_id, $node->node, $node->companyid);
         if ($rep) {
             $node->deleted = 2;
             $node->post_updated = 0;
