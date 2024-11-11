@@ -427,7 +427,7 @@ $("#add-post").click(function () {
                     "render": function (data, type, row) {
                         var html = "<div  class='btn-action-div'>";
                         //html = html + '<a href="#" id="editPost" data-toggle="tooltip" title="User edit"><span class="glyphicon glyphicon-edit" ></span></a>' +
-                        html = html + '<a href="#" id="deletePost" style="margin: 33px;" data-toggle="tooltip" title="Post delete"><span class="glyphicon glyphicon-trash" ></span>EDIT</a>' +
+                        html = html + '<a href="#" id="deletePost" style="margin: 33px;" data-toggle="tooltip" title="Post delete"><span class="glyphicon glyphicon-trash" ></span>DELETE</a>' +
                             '<a href="#" id="viewPost" style="margin: 33px;" data-toggle="tooltip" title="view"><span class="glyphicon glyphicon-eye-open" >VIEW</span></a>' +
                             '</div>';
 
