@@ -47,7 +47,7 @@ class message_popup_external extends external_api {
     public static function get_popup_notifications_parameters() {
         return new external_function_parameters(
             array(
-                'userid' => new external_value(PARAM_INT, 'the user id who received the message, 0 for current user'),
+                'useridto' => new external_value(PARAM_INT, 'the user id who received the message, 0 for current user'),
                 'newestfirst' => new external_value(
                     PARAM_BOOL, 'true for ordering by newest first, false for oldest first',
                     VALUE_DEFAULT, true),
@@ -75,7 +75,7 @@ class message_popup_external extends external_api {
         $params = self::validate_parameters(
             self::get_popup_notifications_parameters(),
             array(
-                'userid' => $useridto,
+                'useridto' => $useridto,
                 'newestfirst' => $newestfirst,
                 'limit' => $limit,
                 'offset' => $offset,
@@ -85,7 +85,7 @@ class message_popup_external extends external_api {
         $context = context_system::instance();
         self::validate_context($context);
 
-        $useridto = $params['userid'];
+        $useridto = $params['useridto'];
         $newestfirst = $params['newestfirst'];
         $limit = $params['limit'];
         $offset = $params['offset'];
@@ -184,7 +184,7 @@ class message_popup_external extends external_api {
     public static function get_unread_popup_notification_count_parameters() {
         return new external_function_parameters(
             array(
-                'userid' => new external_value(PARAM_INT, 'the user id who received the message, 0 for any user', VALUE_REQUIRED),
+                'useridto' => new external_value(PARAM_INT, 'the user id who received the message, 0 for any user', VALUE_REQUIRED),
             )
         );
     }
@@ -203,13 +203,13 @@ class message_popup_external extends external_api {
 
         $params = self::validate_parameters(
             self::get_unread_popup_notification_count_parameters(),
-            array('userid' => $useridto)
+            array('useridto' => $useridto)
         );
 
         $context = context_system::instance();
         self::validate_context($context);
 
-        $useridto = $params['userid'];
+        $useridto = $params['useridto'];
 
         if (!empty($useridto)) {
             if (core_user::is_real_user($useridto)) {
@@ -223,6 +223,7 @@ class message_popup_external extends external_api {
         if ($useridto != $USER->id and !has_capability('moodle/site:readallmessages', $context)) {
             throw new moodle_exception('accessdenied', 'admin');
         }
+
         return array(
             'unreadcount' => \message_popup\api::count_unread_popup_notifications($useridto),
         );
