@@ -275,4 +275,58 @@ class external extends \external_api {
     public static function get_certificate_returns() {
         return new \external_value(PARAM_BOOL, 'True if successful, false otherwise');
     }
+
+    public static function get_certificate_gradebook_parameters() {
+        return new \external_function_parameters(
+            array(
+                'userid' => new \external_value(PARAM_INT, 'The issue id')
+            )
+        );
+    }
+
+    /**
+     * Handles get_certificate_gradebook a customcert issue.
+     *
+     * @param int $certificateid The certificate id.
+     * @param int $issueid The issue id.
+     * @return bool
+     */
+    public static function get_certificate_gradebook($userid) {
+        global $DB;
+
+        $params = [
+            'userid' => $userid
+        ];
+        self::validate_parameters(self::get_certificate_gradebook_parameters(), $params);
+
+        $sql = "SELECT me.courseid FROM {user_enrolments} ue
+        JOIN {enrol} me ON ue.enrolid = me.id
+            WHERE ue.userid = $userid AND ue.timestart <> 0 AND ue.timeend <> 0";
+        $enrolment = $DB->get_records_sql($sql);
+        $array = [];
+        
+        foreach($enrolment as $val){
+        $module = $DB->get_record('course_modules', ['course' => $val->courseid, 'module' => 28]);
+        if(!empty($module)){
+            $id = $module->id;
+            $cm = get_coursemodule_from_id('customcert', $id, 0, false, MUST_EXIST);
+            $course = $DB->get_record('course', array('id' => $cm->course), '*', MUST_EXIST);
+            $customcert = $DB->get_record('customcert', array('id' => $cm->instance), '*', MUST_EXIST);
+            $template = $DB->get_record('customcert_templates', array('id' => $customcert->templateid), '*', MUST_EXIST);
+            $template = new \mod_customcert\template($template);
+            $array[]=$template->generate_pdf(false, $userid);
+        }else{
+            $array[] = "";
+        }
+    }
+    return $array;
+    }
+    /**
+     * Returns the get_certificate_gradebook result value.
+     *
+     * @return \external_value
+     */
+    public static function get_certificate_gradebook_returns() {
+        return new \external_value(PARAM_BOOL, 'True if successful, false otherwise');
+    }
 }
