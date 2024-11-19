@@ -143,30 +143,30 @@ class message_popup_external extends external_api {
                     new external_single_structure(
                         array(
                             'id' => new external_value(PARAM_INT, 'Notification id (this is not guaranteed to be unique
-                                within this result set)'),
-                            'useridfrom' => new external_value(PARAM_INT, 'User from id'),
-                            'useridto' => new external_value(PARAM_INT, 'User to id'),
+                             within this result set)'),
+                            // 'useridfrom' => new external_value(PARAM_INT, 'User from id'),
+                            // 'useridto' => new external_value(PARAM_INT, 'User to id'),
                             'subject' => new external_value(PARAM_TEXT, 'The notification subject'),
-                            'shortenedsubject' => new external_value(PARAM_TEXT, 'The notification subject shortened
-                                with ellipsis'),
+                            // 'shortenedsubject' => new external_value(PARAM_TEXT, 'The notification subject shortened
+                            //     with ellipsis'),
                             'text' => new external_value(PARAM_RAW, 'The message text formated'),
-                            'fullmessage' => new external_value(PARAM_RAW, 'The message'),
-                            'fullmessageformat' => new external_format_value('fullmessage'),
-                            'fullmessagehtml' => new external_value(PARAM_RAW, 'The message in html'),
-                            'smallmessage' => new external_value(PARAM_RAW, 'The shorten message'),
-                            'contexturl' => new external_value(PARAM_RAW, 'Context URL'),
-                            'contexturlname' => new external_value(PARAM_TEXT, 'Context URL link name'),
-                            'timecreated' => new external_value(PARAM_INT, 'Time created'),
-                            'timecreatedpretty' => new external_value(PARAM_TEXT, 'Time created in a pretty format'),
-                            'timeread' => new external_value(PARAM_INT, 'Time read'),
+                            // 'fullmessage' => new external_value(PARAM_RAW, 'The message'),
+                            // 'fullmessageformat' => new external_format_value('fullmessage'),
+                            // 'fullmessagehtml' => new external_value(PARAM_RAW, 'The message in html'),
+                            // 'smallmessage' => new external_value(PARAM_RAW, 'The shorten message'),
+                            // 'contexturl' => new external_value(PARAM_RAW, 'Context URL'),
+                            // 'contexturlname' => new external_value(PARAM_TEXT, 'Context URL link name'),
+                            // 'timecreated' => new external_value(PARAM_INT, 'Time created'),
+                            // 'timecreatedpretty' => new external_value(PARAM_TEXT, 'Time created in a pretty format'),
+                            // 'timeread' => new external_value(PARAM_INT, 'Time read'),
                             'read' => new external_value(PARAM_BOOL, 'notification read status'),
-                            'deleted' => new external_value(PARAM_BOOL, 'notification deletion status'),
-                            'iconurl' => new external_value(PARAM_URL, 'URL for notification icon'),
-                            'component' => new external_value(PARAM_TEXT, 'The component that generated the notification',
-                                VALUE_OPTIONAL),
-                            'eventtype' => new external_value(PARAM_TEXT, 'The type of notification', VALUE_OPTIONAL),
-                            'customdata' => new external_value(PARAM_RAW, 'Custom data to be passed to the message processor.
-                                The data here is serialised using json_encode().', VALUE_OPTIONAL),
+                            // 'deleted' => new external_value(PARAM_BOOL, 'notification deletion status'),
+                            // 'iconurl' => new external_value(PARAM_URL, 'URL for notification icon'),
+                            // 'component' => new external_value(PARAM_TEXT, 'The component that generated the notification',
+                            //     VALUE_OPTIONAL),
+                            // 'eventtype' => new external_value(PARAM_TEXT, 'The type of notification', VALUE_OPTIONAL),
+                            // 'customdata' => new external_value(PARAM_RAW, 'Custom data to be passed to the message processor.
+                            //     The data here is serialised using json_encode().', VALUE_OPTIONAL),
                         ), 'message'
                     )
                 ),
