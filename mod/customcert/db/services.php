@@ -58,4 +58,12 @@ $functions = array(
         'type'        => 'read',
         'ajax'        => true
     ),
+    'mod_customcert_get_certificate_for_gradebook' => array(
+        'classname'   => 'mod_customcert\external',
+        'methodname'  => 'get_certificate_gradebook',
+        'classpath'   => '',
+        'description' => 'Returns the HTML to display for an certificate',
+        'type'        => 'read',
+        'ajax'        => true
+    ),
 );
