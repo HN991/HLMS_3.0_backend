@@ -157,9 +157,9 @@ echo $OUTPUT->header();
                     <label class="radio-inline">
                         <input type="radio" style="margin-left:10px;" name="optradio" class="radio-link" value="youtube">Youtube
                     </label>
-                    <label class="radio-inline">
+                    <!-- <label class="radio-inline">
                         <input type="radio" style="margin-left:10px;" name="optradio" class="radio-link" value="course">Course
-                    </label>
+                    </label> -->
                 </div>
                 <div class="form-group">
                     <label for="post-title">Post </label>

@@ -467,6 +467,13 @@ class local_iomad_learningpath_external extends external_api {
             $DB->update_record('iomad_learningpathcourse', $oldcourse);
         }
 
+        $users = $DB->get_records('iomad_learningpathuser', ['pathid' => $params['pathid']]);
+        if(!empty($users)){
+            foreach ($users as $val) {
+              $info = self::add_enroled($val->userid, $params['pathid']);
+            }
+
+        }
         return true;
     }
 
@@ -945,7 +952,10 @@ class local_iomad_learningpath_external extends external_api {
                                                     'timecompleted' => new external_value(PARAM_TEXT, 'timecompleted'),
                                                     'enrolled' => new external_value(PARAM_INT, 'enrolled'),
                                                     'started' => new external_value(PARAM_INT, 'started'),
-                                                    'completed' => new external_value(PARAM_INT, 'completed')
+                                                    'completed' => new external_value(PARAM_INT, 'completed'),
+                                                    'courseEnrolledTime' => new external_value(PARAM_TEXT, 'courseEnrolledTime'),
+                                                    'courseStartTime' => new external_value(PARAM_TEXT, 'courseStartTime'),
+                                                    'courseEndTime' => new external_value(PARAM_TEXT, 'courseEndTime')
                                                 )
                                         )
                                 )
@@ -1032,12 +1042,18 @@ class local_iomad_learningpath_external extends external_api {
                                     JOIN {user_enrolments} u ON e.id = u.enrolid
                                    WHERE e.courseid = :courseid AND u.userid = :userid AND u.status = 0";
                                            $params_en = ['courseid' => $pro->course, 'userid' => $userid];
-                                           $enrolledinfo = $DB->get_records_sql($sql_en, $params_en);
+                                           $enrolledinfo = $DB->get_record_sql($sql_en, $params_en);
 
                                            if(!empty($enrolledinfo)){
                                             $timeenrolled = 1;
+                                            $timeStart= ($enrolledinfo->timestart != 0) ? date('Y-m-d H:i:s',$enrolledinfo->timestart) : 0; 
+                                            $timeEnd = ($enrolledinfo->timeend != 0) ? date('Y-m-d H:i:s',$enrolledinfo->timeend) : 0; 
+                                            $timeCreated = ($enrolledinfo->timecreated != 0) ? date('Y-m-d H:i:s',$enrolledinfo->timecreated) : 0; 
                                            }else{
                                             $timeenrolled = 0;
+                                            $timeStart= 0;
+                                            $timeEnd = 0;
+                                            $timeCreated = 0;
                                            }
                                            
 
@@ -1048,6 +1064,11 @@ class local_iomad_learningpath_external extends external_api {
                                     $udetail->timeenrolled = $courseProgress->timeenrolled;
                                     $udetail->timestarted = $courseProgress->timestarted;
                                     $udetail->timecompleted = $courseProgress->timecompleted;
+
+                                    $udetail->courseEnrolledTime = $timeCreated;
+                                    $udetail->courseStartTime = $timeStart;
+                                    $udetail->courseEndTime = $timeEnd;
+
                                     $udetail->enrolled = $timeenrolled;
                                     $udetail->started = ($courseProgress->timestarted != 0) ?  1 : 0 ;
                                    // $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
@@ -1122,14 +1143,19 @@ class local_iomad_learningpath_external extends external_api {
                                     JOIN {user_enrolments} u ON e.id = u.enrolid
                                    WHERE e.courseid = :courseid AND u.userid = :userid AND u.status = 0";
                                            $params_en_op = ['courseid' => $pro_op->course, 'userid' => $userid];
-                                           $enrolledinfo_op = $DB->get_records_sql($sql_en_op, $params_en_op);
+                                           $enrolledinfo_op = $DB->get_record_sql($sql_en_op, $params_en_op);
 
                                            if(!empty($enrolledinfo_op)){
                                             $timeenrolled_op = 1;
+                                            $timeStart_op= ($enrolledinfo_op->timestart != 0) ? date('Y-m-d H:i:s',$enrolledinfo_op->timestart) : 0;
+                                            $timeEnd_op = ($enrolledinfo_op->timeend != 0) ? date('Y-m-d H:i:s',$enrolledinfo_op->timeend) : 0; 
+                                            $timeCreated_op = ($enrolledinfo_op->timecreated != 0) ? date('Y-m-d H:i:s',$enrolledinfo_op->timecreated) : 0; 
                                            }else{
                                             $timeenrolled_op = 0;
-                                           }
-                                           
+                                            $timeStart_op= 0;
+                                            $timeEnd_op = 0;
+                                            $timeCreated_op = 0;
+                                           }                                 
 
                                     $udetail_op = new stdClass;
                                     $udetail_op->courseId = $pro_op->course;
@@ -1139,6 +1165,11 @@ class local_iomad_learningpath_external extends external_api {
                                     $udetail_op->timestarted = $courseProgress_op->timestarted;
                                     $udetail_op->timecompleted = $courseProgress_op->timecompleted;
                                     $udetail_op->enrolled = $timeenrolled_op;
+
+                                    $udetail_op->courseEnrolledTime = $timeCreated_op;
+                                    $udetail_op->courseStartTime = $timeStart_op;
+                                    $udetail_op->courseEndTime = $timeEnd_op;
+
                                     $udetail_op->started = ($courseProgress_op->timestarted != 0) ?  1 : 0 ;
                                    // $udetail->completed = ($courseProgress->timecompleted != 0) ? 1 : 0 ;
                                     $completed_op = \core_completion\progress::get_course_progress_percentage($courseInfo_op, $userid);
@@ -1173,11 +1204,6 @@ class local_iomad_learningpath_external extends external_api {
         );
     }
 
-
-
-    // public static function enrolled_returns() {
-    //     return new external_value(PARAM_BOOL, 'True if users enrolled correctly');
-    // }
 
     public static function enrolled_returns() {
         return new external_multiple_structure(
@@ -1295,5 +1321,102 @@ class local_iomad_learningpath_external extends external_api {
                                 $details[] = $enrolledInfo;
                             return $details;
                         }
+
+            public static function add_enroled($userid, $pathid) {
+            global $DB;
+
+                $sql = "SELECT me.*,lp.groupid,lg.duration
+                FROM {iomad_learningpath} l
+                JOIN {iomad_learningpathcourse} lp ON l.id = lp.path
+                JOIN {iomad_learningpathgroup} lg ON lp.groupid = lg.id
+                JOIN {enrol} me ON lp.course = me.courseid
+                WHERE l.id = :pathid AND me.enrol = 'manual'  ORDER BY l.id ASC";
+                $params_en = ['pathid' => $pathid ];
+                $enrolments = $DB->get_records_sql($sql, $params_en);
+                
+                if (!$enrolments) {
+                    return true;
+                }
+                $setarray =[];
+                $group = [];
+                $enrolled = [];
+                //$enrolledInfo=[];
+                $enrolledInfo = new stdClass;
+                $status = false;
+                $end="";
+                        foreach ($enrolments as $val) {               
+                        if(!empty($setarray)){
+
+                            if(!in_array($val->groupid, $setarray)){
+
+                                $timeArray = explode(",", $end);
+                                $lastTime = end($timeArray);
+
+                                $startDate  = $lastTime;
+                                $startDateSet = date('Y-m-d H:i:s',$lastTime);
+                                $endDate = strtotime($startDateSet .' +'.$val->duration .' days');
+                                $endT = ",".$endDate;
+                            
+                            }else{
+                                foreach ($groups as $inf) {
+                                    if($inf["id"] == $val->groupid){
+                                        $startDate = $inf['start'];
+                                        $endDate = $inf['end'];
+                                    }
+                                }
+                        }
+                        }else{
+                            $startDate = time();
+                            $toDate = date('Y-m-d H:i:s',time());
+                            $endDate = strtotime($toDate .' +'.$val->duration .' days');
+                            $endT = $endDate;
+                        }  
+
+                        
+
+                        $duration = $val->duration;
+                        $startTime =  $startDate;
+                        $endTime =  $endDate;
+                        $end .= $endT;
+                        $setarray[] = $val->groupid;
+                        $group['id'] = $val->groupid;  
+                        $group['start'] = $startDate;  
+                        $group['end'] = $endDate;  
+                        $groups[]= $group;
+                                        $info = $DB->get_record('user_enrolments', array('userid' => $userid, 'enrolid' => $val->id));
+                                        $completion = $DB->get_record('course_completions', array('userid' => $userid, 'course' => $val->courseid));
+                                        $enrolled = new stdClass;
+                                        if (empty($info)) {
+                                            $enrolled->userid = $userid;
+                                            $enrolled->enrolid = $val->id;
+                                            $enrolled->status = 0;
+                                            $enrolled->timestart = $startTime;
+                                            $enrolled->timeend = $endTime;
+                                            $enrolled->modifierid = $userid;
+                                            $enrolled->timecreated = time();
+                                            $enrolled->timemodified = time();
+                                            $saveData = $DB->insert_record( 'user_enrolments', $enrolled );
+                                            if (empty($completion) && $saveData) {
+                                                $courseEnrolled = new stdClass;
+                                                $courseEnrolled->userid = $userid;
+                                                $courseEnrolled->course = $val->courseid;
+                                                $courseEnrolled->timeenrolled = time();
+                                                $DB->insert_record( 'course_completions', $courseEnrolled );
+                                                $status = true; 
+                                            }     
+                                        }else{
+                                            $enrolled->id = $info->id;
+                                            $enrolled->modifierid = $userid;
+                                            $enrolled->timeend = $endTime;
+                                            $enrolled->timemodified = time();
+                                            $DB->update_record('user_enrolments', $enrolled);
+                                            $status = true; 
+                                        }
+                                    }
+
+                                    $enrolledInfo->status = $status;
+                                    $details[] = $enrolledInfo;
+                                return $details;
+        }
 
 }
