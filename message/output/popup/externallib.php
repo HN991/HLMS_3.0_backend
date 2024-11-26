@@ -240,4 +240,60 @@ class message_popup_external extends external_api {
             'unreadcount' => new external_value(PARAM_INT) 
         ]);
     }
+
+      /**
+     * Get read notification parameters id.
+     *
+     * @return external_function_parameters
+     * @since 3.2
+     */
+    public static function read_popup_notification_parameters() {
+        return new external_function_parameters(
+            array(
+                'id' => new external_value(PARAM_INT, 'the notification id', VALUE_REQUIRED),
+            )
+        );
+    }
+
+    /**
+     * Get read notification function.
+     *
+     * @since  3.2
+     * @throws invalid_parameter_exception
+     * @throws moodle_exception
+     * @param  int      $id       the user id who received the message
+     * @return external_description
+     */
+    public static function read_popup_notification($id) {
+        global $DB;
+
+        $params = self::validate_parameters(
+            self::read_popup_notification_parameters(),
+            array('id' => $id)
+        );
+        $data = new stdClass();
+        $data->id = $id;
+        $data->timeread = time();
+        $rep = $DB->update_record('notifications', $data);
+            if ($rep) {
+                $status = true;
+            } else {
+                $status = false;
+            }
+        return array(
+            'status' => $status,
+        );
+    }
+
+    /**
+     * Get read popup notification return status.
+     *
+     * @return external_single_structure
+     * @since 3.2
+     */
+    public static function read_popup_notification_returns() {
+        return new external_single_structure([
+            'status' => new external_value(PARAM_BOOL) 
+        ]);
+    }
 }

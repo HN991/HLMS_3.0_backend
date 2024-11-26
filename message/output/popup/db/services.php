@@ -43,4 +43,14 @@ $functions = array(
         'services' => array(MOODLE_OFFICIAL_MOBILE_SERVICE),
         'readonlysession' => true,
     ),
+    'message_popup_read_popup_notification' => array(
+        'classname' => 'message_popup_external',
+        'methodname' => 'read_popup_notification',
+        'classpath' => 'message/output/popup/externallib.php',
+        'description' => 'Retrieve the count of unread popup notifications for a given user',
+        'type' => 'read',
+        'ajax' => true,
+        'services' => array(MOODLE_OFFICIAL_MOBILE_SERVICE),
+        'readonlysession' => true,
+    ),
 );
