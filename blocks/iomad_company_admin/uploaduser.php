@@ -30,6 +30,9 @@ require_once($CFG->libdir.'/csvlib.class.php');
 require_once($CFG->dirroot.'/user/profile/lib.php');
 require_once('uploaduser_form.php');
 
+$isadmin = is_siteadmin($USER);
+
+
 $iid         = optional_param('iid', '', PARAM_INT);
 $previewrows = optional_param('previewrows', 10, PARAM_INT);
 $readcount   = optional_param('readcount', 0, PARAM_INT);
@@ -71,7 +74,6 @@ $choices = array(UU_ADDNEW    => get_string('uuoptype_addnew', 'tool_uploaduser'
 raise_memory_limit(MEMORY_EXTRA);
 
 require_login();
-$isadmin = is_siteadmin($USER);
 iomad::require_capability('block/iomad_company_admin:user_upload', context_system::instance());
 
 // Correct the navbar .
@@ -887,16 +889,16 @@ if ($mform->is_cancelled()) {
               
                 if (!empty($user->department)) {
 
-                    if (!$department = $DB->get_record('department', array('company' => $company->id,
-                                            'shortname' => $user->department))) {
-                        $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                        $upt->track('status', $strusernotaddederror, 'error');
-                        $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                        $errornum++;
-                        $userserrors++;
-                        $erroredusers[] = $line;
-                        continue;
-                        }
+                    // if (!$department = $DB->get_record('department', array('company' => $company->id,
+                    //                         'name' => $user->department))) {
+                    //     $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                    //     $upt->track('status', $strusernotaddederror, 'error');
+                    //     $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                    //     $errornum++;
+                    //     $userserrors++;
+                    //     $erroredusers[] = $line;
+                    //     continue;
+                    //     }
                      // Make sure the user can manage this department.
                     //  if (!company::can_manage_department($department->id)) {
                     //     $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
@@ -907,9 +909,6 @@ if ($mform->is_cancelled()) {
                     //     $erroredusers[] = $line;
                     //     continue;
                     // }    
-
-                    // if (!$department = $DB->get_record('department', array('company' => $company->id,
-                    //                                                        'name' => $user->department))) {
 
                     if (!$department = $DB->get_record('department', array('company' => $company->id,
                     'shortname' => $user->department))) {                                                             
@@ -946,15 +945,15 @@ if ($mform->is_cancelled()) {
                     }
                     // Make sure the user can manage this department.
 
-                    if (!company::can_manage_department($department->id)) {
-                        $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                        $upt->track('status', $strusernotaddederror, 'error');
-                        $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                        $errornum++;
-                        $userserrors++;
-                        $erroredusers[] = $line;
-                        continue;
-                    }
+                    // if (!company::can_manage_department($department->id)) {
+                    //     $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                    //     $upt->track('status', $strusernotaddederror, 'error');
+                    //     $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                    //     $errornum++;
+                    //     $userserrors++;
+                    //     $erroredusers[] = $line;
+                    //     continue;
+                    // }
 
                     if (!company::can_manage_department($department->id)) {
                         $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
@@ -1103,32 +1102,32 @@ if ($mform->is_cancelled()) {
                     if (empty($user->{'department'.$i})) {
                         continue;
                     }
-                   // $name = $user->{'department'.$i};
+                    $shortname = $user->{'department'.$i};
 
-                    if (!$department = $DB->get_record('department', array('company' => $company->id,
-                    'shortname' => $shortname))) {
-                        $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                        $upt->track('status', $strusernotaddederror, 'error');
-                        $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                        $errornum++;
-                        $userserrors++;
-                        $erroredusers[] = $line;
-                        continue;
-                        }
+                    // if (!$department = $DB->get_record('department', array('company' => $company->id,
+                    // 'shortname' => $shortname))) {
+                    //     $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                    //     $upt->track('status', $strusernotaddederror, 'error');
+                    //     $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                    //     $errornum++;
+                    //     $userserrors++;
+                    //     $erroredusers[] = $line;
+                    //     continue;
+                    //     }
                         // Make sure the user can manage this department.
 
 
-                    if (!company::can_manage_department($department->id)) {
-                    $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                    $upt->track('status', $strusernotaddederror, 'error');
-                    $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                    $errornum++;
-                    $userserrors++;
-                    $erroredusers[] = $line;
-                    continue;
-                    }
+                    // if (!company::can_manage_department($department->id)) {
+                    // $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                    // $upt->track('status', $strusernotaddederror, 'error');
+                    // $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                    // $errornum++;
+                    // $userserrors++;
+                    // $erroredusers[] = $line;
+                    // continue;
+                    // }
 
-                    $shortname = $user->{'department'.$i};
+
                     if (!$department = $DB->get_record('department', array('company' => $company->id,
                                                                            'shortname' => $shortname))) {
                         $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
@@ -1520,6 +1519,10 @@ if ($haserror) {
                             'block_iomad_company_admin');
 }
 ?>
+<?php if($isadmin){ ?>
+
+
+<?php } ?>
 <script type="text/javascript">
 Y.on('change', submit_form, '#licenseidselector');
  function submit_form() {
