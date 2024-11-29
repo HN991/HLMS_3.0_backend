@@ -30,9 +30,6 @@ require_once($CFG->libdir.'/csvlib.class.php');
 require_once($CFG->dirroot.'/user/profile/lib.php');
 require_once('uploaduser_form.php');
 
-$isadmin = is_siteadmin($USER);
-
-
 $iid         = optional_param('iid', '', PARAM_INT);
 $previewrows = optional_param('previewrows', 10, PARAM_INT);
 $readcount   = optional_param('readcount', 0, PARAM_INT);
@@ -1519,10 +1516,6 @@ if ($haserror) {
                             'block_iomad_company_admin');
 }
 ?>
-<?php if($isadmin){ ?>
-
-
-<?php } ?>
 <script type="text/javascript">
 Y.on('change', submit_form, '#licenseidselector');
  function submit_form() {
