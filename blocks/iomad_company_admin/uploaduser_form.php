@@ -261,6 +261,11 @@ class admin_uploaduser_form2 extends company_moodleform {
         }
 
         // Get the department list.
+
+        $isadmin = is_siteadmin($USER);
+
+
+        if($isadmin){
         $company = new company($companyid);
         $systemcontext = context_system::instance();
         $parentlevel = company::get_company_parentnode($companyid);
@@ -312,6 +317,7 @@ class admin_uploaduser_form2 extends company_moodleform {
             }
             $mform->addElement('html', "</div></div>");
         }
+    }
 
         $this->add_action_buttons(true, get_string('uploadusers', 'tool_uploaduser'));
     }
