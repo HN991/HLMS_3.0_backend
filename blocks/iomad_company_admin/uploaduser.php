@@ -887,16 +887,16 @@ if ($mform->is_cancelled()) {
               
                 if (!empty($user->department)) {
 
-                    // if (!$department = $DB->get_record('department', array('company' => $company->id,
-                    //                         'name' => $user->department))) {
-                    //     $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                    //     $upt->track('status', $strusernotaddederror, 'error');
-                    //     $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                    //     $errornum++;
-                    //     $userserrors++;
-                    //     $erroredusers[] = $line;
-                    //     continue;
-                    //     }
+                    if (!$department = $DB->get_record('department', array('company' => $company->id,
+                                            'shortname' => $user->department))) {
+                        $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                        $upt->track('status', $strusernotaddederror, 'error');
+                        $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                        $errornum++;
+                        $userserrors++;
+                        $erroredusers[] = $line;
+                        continue;
+                        }
                      // Make sure the user can manage this department.
                     //  if (!company::can_manage_department($department->id)) {
                     //     $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
@@ -946,15 +946,15 @@ if ($mform->is_cancelled()) {
                     }
                     // Make sure the user can manage this department.
 
-                    // if (!company::can_manage_department($department->id)) {
-                    //     $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                    //     $upt->track('status', $strusernotaddederror, 'error');
-                    //     $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                    //     $errornum++;
-                    //     $userserrors++;
-                    //     $erroredusers[] = $line;
-                    //     continue;
-                    // }
+                    if (!company::can_manage_department($department->id)) {
+                        $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                        $upt->track('status', $strusernotaddederror, 'error');
+                        $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                        $errornum++;
+                        $userserrors++;
+                        $erroredusers[] = $line;
+                        continue;
+                    }
 
                     if (!company::can_manage_department($department->id)) {
                         $upt->track('department', get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
@@ -1103,32 +1103,32 @@ if ($mform->is_cancelled()) {
                     if (empty($user->{'department'.$i})) {
                         continue;
                     }
-                    $shortname = $user->{'department'.$i};
+                   // $name = $user->{'department'.$i};
 
-                    // if (!$department = $DB->get_record('department', array('company' => $company->id,
-                    // 'shortname' => $shortname))) {
-                    //     $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                    //     $upt->track('status', $strusernotaddederror, 'error');
-                    //     $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                    //     $errornum++;
-                    //     $userserrors++;
-                    //     $erroredusers[] = $line;
-                    //     continue;
-                    //     }
+                    if (!$department = $DB->get_record('department', array('company' => $company->id,
+                    'shortname' => $shortname))) {
+                        $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                        $upt->track('status', $strusernotaddederror, 'error');
+                        $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                        $errornum++;
+                        $userserrors++;
+                        $erroredusers[] = $line;
+                        continue;
+                        }
                         // Make sure the user can manage this department.
 
 
-                    // if (!company::can_manage_department($department->id)) {
-                    // $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
-                    // $upt->track('status', $strusernotaddederror, 'error');
-                    // $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
-                    // $errornum++;
-                    // $userserrors++;
-                    // $erroredusers[] = $line;
-                    // continue;
-                    // }
+                    if (!company::can_manage_department($department->id)) {
+                    $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
+                    $upt->track('status', $strusernotaddederror, 'error');
+                    $line[] = get_string('invaliddepartment', 'block_iomad_company_admin');
+                    $errornum++;
+                    $userserrors++;
+                    $erroredusers[] = $line;
+                    continue;
+                    }
 
-
+                    $shortname = $user->{'department'.$i};
                     if (!$department = $DB->get_record('department', array('company' => $company->id,
                                                                            'shortname' => $shortname))) {
                         $upt->track('department'.$i, get_string('invaliddepartment', 'block_iomad_company_admin'), 'error');
