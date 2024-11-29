@@ -265,7 +265,7 @@ class admin_uploaduser_form2 extends company_moodleform {
         $isadmin = is_siteadmin($USER);
 
 
-        if(!$isadmin){
+        if($isadmin){
         $company = new company($companyid);
         $systemcontext = context_system::instance();
         $parentlevel = company::get_company_parentnode($companyid);
